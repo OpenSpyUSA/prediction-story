@@ -140,17 +140,20 @@ export function runBayesianInference(
   }
 
   let states = buildPriorJointStates(pack, cpt, rootOverrides);
+  const naturalMarginals = computeMarginals(states, order);
 
-  // Align all 6 observed market marginals via IPF unless user overrode CPT directly
+  // Run IPF only when customCpt is inactive AND at least one explicit baseMarginal
+  // (e.g., a direct live child market) deviates from pure forward DAG propagation (>0.004).
   const hasCustomCpt = customCpt && Object.keys(customCpt).length > 0;
   if (!hasCustomCpt) {
-    const allBaselineTargets = {};
-    for (const id of order) {
-      if (Number.isFinite(baseMarginals[id])) {
-        allBaselineTargets[id] = baseMarginals[id];
-      }
-    }
-    if (Object.keys(allBaselineTargets).length > 0) {
+    const explicitEntries = order.filter((id) => Number.isFinite(baseMarginals[id]));
+    const needsChildIpf = explicitEntries.some(
+      (id) => Math.abs(baseMarginals[id] - naturalMarginals[id]) > 0.004
+    );
+    if (needsChildIpf) {
+      const allBaselineTargets = Object.fromEntries(
+        explicitEntries.map((id) => [id, baseMarginals[id]])
+      );
       states = applyIPF(states, allBaselineTargets, {}, 24);
     }
   }

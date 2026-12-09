@@ -19,7 +19,7 @@
         "en": "By 2029, does AI automation drive structural white-collar unemployment or sharp entry-level hiring contraction (>1.5pp jump in US college-grad unemployment)?",
         "zh": "2029 年前，AI 自动化是否引发美国显著白领失业或应届高学历群体失业率结构性跃升（>1.5 个百分点）？"
       },
-      "url": "https://manifold.markets/",
+      "url": "https://www.metaculus.com/questions/11245/",
       "manifoldSearch": {
         "terms": ["AI unemployment 2028", "AI job loss 2029", "white collar AI"],
         "mustMatch": "(unemployment|job|layoff).*(AI|automation).*(2027|2028|2029|2030)",
@@ -57,7 +57,7 @@
         "en": "Over 2027–2028, does US Core PCE remain sticky above 3.2% annualized due to tariffs, reshoring capex, and tight energy/grid supply?",
         "zh": "2027–2028 年期间，关税、制造业回流与能源供电紧张是否使美国核心 PCE 通胀长期粘在 3.2% 以上？"
       },
-      "url": "https://polymarket.com/",
+      "url": "https://fred.stlouisfed.org/series/PCEPILFE",
       "manifoldSearch": {
         "terms": ["US inflation 2027", "CPI above 3 2027"],
         "mustMatch": "(inflation|CPI|PCE).*(2027|2028|above 3|over 3)",
@@ -95,8 +95,15 @@
         "en": "Before 2030, do bond vigilantes push the 10-year US Treasury yield above 5.5% or trigger an acute Treasury auction tail crisis?",
         "zh": "2030 年前，债市义警是否将 10 年期美债收益率推破 5.5% 或引发国债拍卖流动性危机？"
       },
-      "url": "https://polymarket.com/",
-      "snapshotProbability": 0.36,
+      "url": "https://fred.stlouisfed.org/series/DGS10",
+      "manifoldSearch": {
+        "terms": ["10 year Treasury yield", "US debt crisis 2028", "Treasury yield 5%"],
+        "mustMatch": "(Treasury|10-year|10 year|yield|US debt).*(2027|2028|2029|2030|5%|6%|default|crisis)",
+        "excludeMatch": "(before 2026|2024|2025)",
+        "minBettors": 10,
+        "searchInvert": false
+      },
+      "snapshotProbability": 0.357,
       "snapshotDate": "2026-12-08",
       "resolutionDate": "2029-12-31",
       "resolved": null,
@@ -126,7 +133,7 @@
         "en": "In the 2028 US election, does an anti-status-quo populist/interventionist coalition sweep the Presidency and Congress?",
         "zh": "2028 年美国大选中，主张强财政干预与反建制的阵营是否同时拿下白宫与国会多数？"
       },
-      "url": "https://polymarket.com/",
+      "url": "https://polymarket.com/predictions/elections",
       "manifoldSearch": {
         "terms": ["2028 presidential election", "2028 election"],
         "mustMatch": "(2028).*(president|election|sweep|Congress|White House)",
@@ -134,7 +141,7 @@
         "minBettors": 25,
         "searchInvert": false
       },
-      "snapshotProbability": 0.44,
+      "snapshotProbability": 0.444,
       "snapshotDate": "2026-12-08",
       "resolutionDate": "2028-11-15",
       "resolved": null,
@@ -164,8 +171,15 @@
         "en": "By 2030, does the Federal Reserve abandon strict 2% inflation targeting via emergency rate cuts, balance-sheet expansion, or implicit Treasury yield caps?",
         "zh": "2030 年前，美联储是否因失业冲击或美债流动性危机放弃 2% 通胀铁律，重启大幅降息或隐性收益率控制？"
       },
-      "url": "https://polymarket.com/",
-      "snapshotProbability": 0.47,
+      "url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+      "manifoldSearch": {
+        "terms": ["Federal Reserve QE", "Fed cut rates 2027", "Fed inflation target"],
+        "mustMatch": "(Fed|Federal Reserve|FOMC|interest rate|QE).*(2027|2028|2029|cut|target|yield)",
+        "excludeMatch": "(before 2026|2024|2025)",
+        "minBettors": 10,
+        "searchInvert": false
+      },
+      "snapshotProbability": 0.485,
       "snapshotDate": "2026-12-08",
       "resolutionDate": "2030-06-30",
       "resolved": null,
@@ -195,8 +209,15 @@
         "en": "By 2031, does the US enact a federal levy on automated compute/corporate capital rents earmarked for household dividends or wage-replacement accounts?",
         "zh": "2031 年前美国是否立法对高集中自动化资本/算力租金征税，并专项用于家庭现金分红或转型账户？"
       },
-      "url": "https://www.metaculus.com/",
-      "snapshotProbability": 0.29,
+      "url": "https://www.metaculus.com/questions/19298/",
+      "manifoldSearch": {
+        "terms": ["universal basic income US 2030", "AI tax US", "wealth tax US 2028"],
+        "mustMatch": "(UBI|basic income|AI tax|compute tax|wealth tax).*(US|U\\.S\\.|United States|2028|2029|2030)",
+        "excludeMatch": "(before 2026|2024|2025)",
+        "minBettors": 10,
+        "searchInvert": false
+      },
+      "snapshotProbability": 0.291,
       "snapshotDate": "2026-12-08",
       "resolutionDate": "2031-01-01",
       "resolved": null,
@@ -227,7 +248,7 @@
         "en": "Will the US enter an officially declared NBER recession before the end of 2026?",
         "zh": "美国是否在 2026 年底前正式进入 NBER 认定的经济衰退？"
       },
-      "url": "https://polymarket.com/",
+      "url": "https://polymarket.com/predictions/economy",
       "snapshotProbability": 0.0,
       "peakProbability": 0.38,
       "snapshotDate": "2026-12-08",

@@ -3,34 +3,25 @@ import { computeMultiverse, getPackDefaultProbs } from './probability.js';
 
 export const FUTURE_STEPS = [
   {
-    id: '2027-Q4',
-    date: '2027-Q4',
-    label: { en: '2027 Sim', zh: '2027 模拟' },
-    alpha: 0.35,
-    note: {
-      en: 'Early 2027 indicators resolve: leading branches separate from low-probability noise while tail scenarios shrink.',
-      zh: '2027 年先行实证信号陆续落地：主流与核心竞争路径开始拉开身位，低概率噪音收窄。',
-    },
+    id: '2028-GATE',
+    date: '2028-12',
+    cutoff: '2028-12-31',
+    minResolvedCount: 1,
+    label: { en: '2028 Gate', zh: '2028 结算门' },
   },
   {
-    id: '2028-Q4',
-    date: '2028-Q4',
-    label: { en: '2028 Sim', zh: '2028 模拟' },
-    alpha: 0.65,
-    note: {
-      en: 'Mid-horizon bottleneck collapse: incompatible macro-political paths steepen exponentially as cumulative evidence arrives.',
-      zh: '中期硬约束检验兑现：大量累积实证推动后验急速向 1–2 个主导体制收敛。',
-    },
+    id: '2029-GATE',
+    date: '2029-12',
+    cutoff: '2029-12-31',
+    minResolvedCount: 3,
+    label: { en: '2029 Gate', zh: '2029 结算门' },
   },
   {
-    id: '2030-Q4',
-    date: '2030-Q4',
-    label: { en: '2030 Sim', zh: '2030 模拟' },
-    alpha: 0.92,
-    note: {
-      en: 'Late-decade path lock-in: near-resolved Bayesian trajectory with tiny (<1.5%) branches pruned to 0.0%.',
-      zh: '十年代末期路径锁死：高概率主流分支进入事实定型，低于 1.5% 的边缘分支被时间剪枝排除。',
-    },
+    id: '2031-GATE',
+    date: '2031-01',
+    cutoff: '2031-12-31',
+    minResolvedCount: 6,
+    label: { en: '2031 Resolved', zh: '2031 终局门' },
   },
 ];
 
@@ -114,92 +105,99 @@ export function computeHistoricalMultiverse(pack, historyPoint, currentBaselineM
 }
 
 /**
- * Simulate future sequential evidence accumulation & time-collapse pruning along the frontier.
- * Recomputes regimes strictly as exact sums of their child worlds (sum = 1.000).
+ * Date-Gated Sequential MAP Causal Resolution:
+ * Orders markets chronologically by their real `resolutionDate`, and at each future gate
+ * conditions due variables sequentially onto their current modal outcome (p >= 0.5 -> YES, else NO)
+ * via exact Bayesian inference on the 64-state causal DAG.
  */
-export function computeFutureSimulatedMultiverse(pack, baseMultiverse, futureStep) {
-  const alpha = Math.min(1, Math.max(0.05, futureStep.alpha || 0.5));
-  const power = 1 + alpha * 4.2;
+export function computeFutureSimulatedMultiverse(
+  pack,
+  baseMultiverse,
+  futureStep,
+  {
+    whatIfTargets = {},
+    baselineProbs = {},
+    evidenceStates = {},
+    locks = {},
+    customCpt = {},
+  } = {}
+) {
+  const marketsSorted = [...(pack.marketsSnapshot?.markets || [])].sort((a, b) =>
+    String(a.resolutionDate || '2030-12-31').localeCompare(String(b.resolutionDate || '2030-12-31'))
+  );
 
-  const rawWeights = baseMultiverse.livingWorlds.map((w) => {
-    if (w.dynamicallyCollapsed || w.probability <= 1e-9) return 0;
-    return Math.pow(w.probability, power);
-  });
-
-  let sumRaw = rawWeights.reduce((acc, v) => acc + v, 0) || 1;
-  let probs = rawWeights.map((v) => v / sumRaw);
-
-  // Late-horizon pruning of vanishing (<1.5%) outlier worlds
-  if (alpha >= 0.85) {
-    const pruned = probs.map((p) => (p < 0.015 ? 0 : p));
-    const prunedSum = pruned.reduce((acc, v) => acc + v, 0);
-    if (prunedSum > 0) {
-      probs = pruned.map((p) => p / prunedSum);
+  const dueIds = [];
+  for (const m of marketsSorted) {
+    if (
+      String(m.resolutionDate || '2030-12-31') <= futureStep.cutoff ||
+      dueIds.length < (futureStep.minResolvedCount || 1)
+    ) {
+      dueIds.push(m.id);
     }
   }
 
-  const annotated = baseMultiverse.livingWorlds.map((w, idx) => {
-    const prob = probs[idx];
-    const collapsed = prob < 1e-9;
-    return {
-      ...w,
-      probability: prob,
-      delta: prob - w.probability,
-      collapsed,
-      dynamicallyCollapsed: collapsed,
-    };
-  });
+  const runningLocks = { ...locks };
+  let runningMv = baseMultiverse;
+  const resolvedChips = [];
 
-  const sortedByProb = [...annotated].sort((a, b) => b.probability - a.probability);
-  const topId = sortedByProb[0]?.id;
-  const rankMap = new Map(sortedByProb.map((item, idx) => [item.id, idx + 1]));
+  for (const varId of dueIds) {
+    if (runningLocks[varId] === 0 || runningLocks[varId] === 1) {
+      resolvedChips.push(`${pack.shortCodes[varId]}=${runningLocks[varId] === 1 ? 'YES' : 'NO'}`);
+      continue;
+    }
+    const postP = runningMv.inputs[varId] ?? 0.5;
+    const modalBit = postP >= 0.5 ? 1 : 0;
+    runningLocks[varId] = modalBit;
+    resolvedChips.push(`${pack.shortCodes[varId]}=${modalBit === 1 ? 'YES' : 'NO'}`);
 
-  const livingWorlds = annotated.map((w) => ({
+    runningMv = computeMultiverse(whatIfTargets, baselineProbs, {
+      pack,
+      evidenceStates,
+      locks: runningLocks,
+      customCpt,
+    });
+  }
+
+  const chipsStr = resolvedChips.join(', ');
+  const eventNote = {
+    en: `Modal Resolution Gate (${futureStep.date}): Sequential Bayesian conditioning settles [${chipsStr}] by contract resolution date → H(W) drops to ${runningMv.entropyBits.toFixed(2)} bits.`,
+    zh: `最可能路径结算门（${futureStep.date}）：按合约到期日依次沿最高后验结算 [${chipsStr}] → 未来熵收敛至 ${runningMv.entropyBits.toFixed(2)} bits。`,
+  };
+
+  const livingWorlds = runningMv.livingWorlds.map((w, idx) => ({
     ...w,
-    rank: rankMap.get(w.id),
-    isMainstream: w.id === topId && !w.dynamicallyCollapsed,
-    tier: w.dynamicallyCollapsed
-      ? 'collapsed'
-      : w.id === topId
-      ? 'mainstream'
-      : w.probability < 0.12
-      ? 'tail'
-      : 'contender',
+    delta: w.probability - (baseMultiverse.livingWorlds[idx]?.probability ?? w.probability),
   }));
 
-  const regimes = baseMultiverse.regimes.map((r) => {
-    const childSum = livingWorlds
-      .filter((w) => w.regimeId === r.id)
-      .reduce((acc, w) => acc + w.probability, 0);
-    return {
-      ...r,
-      probability: childSum,
-      delta: childSum - r.probability,
-    };
-  });
-
-  const entropyBits = computeEntropy(livingWorlds.map((w) => w.probability));
+  const regimes = runningMv.regimes.map((r, idx) => ({
+    ...r,
+    delta: r.probability - (baseMultiverse.regimes[idx]?.probability ?? r.probability),
+  }));
 
   return {
-    ...baseMultiverse,
+    ...runningMv,
     regimes,
     livingWorlds,
     sortedLivingWorlds: [...livingWorlds].sort((a, b) => b.probability - a.probability),
-    allWorlds: [...livingWorlds, baseMultiverse.collapsedWorld],
-    mainstreamWorld: livingWorlds.find((w) => w.id === topId) || livingWorlds[0],
-    entropyBits,
-    entropyRatio: entropyBits / baseMultiverse.maxEntropyBits,
+    allWorlds: [...livingWorlds, runningMv.collapsedWorld],
+    mainstreamWorld:
+      livingWorlds.find((w) => w.id === runningMv.mainstreamWorld.id) || livingWorlds[0],
     timelineMode: 'future-sim',
     timelineLabel: futureStep.date,
-    timelineEventNote: futureStep.note,
-    simAlpha: alpha,
+    timelineEventNote: eventNote,
+    resolvedGateChips: resolvedChips,
   };
 }
 
 /**
- * Build unified timeline entries: [historical seeds + GitHub Actions daily snapshots + NOW + Future Sim steps].
+ * Build unified timeline entries: [historical seeds + GitHub Actions daily snapshots + NOW + Date-Gated Resolution steps].
  */
-export function buildTimelineCatalog(pack, liveHistoryEntries = [], currentMultiverse) {
+export function buildTimelineCatalog(
+  pack,
+  liveHistoryEntries = [],
+  currentMultiverse,
+  inferenceContext = {}
+) {
   const seeds = PACK_HISTORY_SEEDS[pack.manifest.id] || [];
   const defaults = getPackDefaultProbs(pack);
 
@@ -217,7 +215,6 @@ export function buildTimelineCatalog(pack, liveHistoryEntries = [], currentMulti
     };
   });
 
-  // Merge any post-2026-12-08 daily records fetched by GitHub Actions
   const existingDates = new Set(seedPoints.map((s) => s.date));
   const dailyPoints = (liveHistoryEntries || [])
     .filter((entry) => entry?.date && entry.date > '2026-12-08' && !existingDates.has(entry.date))
@@ -262,15 +259,14 @@ export function buildTimelineCatalog(pack, liveHistoryEntries = [], currentMulti
   };
 
   const futurePoints = FUTURE_STEPS.map((fs) => {
-    const mv = computeFutureSimulatedMultiverse(pack, currentMultiverse, fs);
+    const mv = computeFutureSimulatedMultiverse(pack, currentMultiverse, fs, inferenceContext);
     return {
       id: fs.id,
       kind: 'future-sim',
       date: fs.date,
       label: fs.label,
-      eventNote: fs.note,
+      eventNote: mv.timelineEventNote,
       w0Prob: 0,
-      alpha: fs.alpha,
       multiverse: mv,
     };
   });

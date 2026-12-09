@@ -11,8 +11,8 @@ export const ACTORS = [
     },
     entities: 'Google DeepMind / OpenAI / Anthropic / ByteDance Seed',
     baseline2026: {
-      en: 'By late 2026, AlphaEvolve found faster 4×4 complex matrix multiplication algorithms, Aletheia computed classic-group eigenweights, Anchored GDA co-searched proofs, ByteDance Seed released Prover 1.5 / Protenix / GR-RL, and RL controllers ran on fusion devices—yet general wet-lab automation and full-stack cost drops remain unproven (H02).',
-      zh: '截至 2026 年末，AlphaEvolve 给出 4×4 复矩阵乘法新精确算法、Aletheia 算出经典群 eigenweights、Anchored GDA 实现算法与证明联合搜索、ByteDance Seed 发布 Prover 1.5 / Protenix / GR-RL，散射光学原语与聚变实机 RL 控制已进入物理平台；但通用湿实验全自动闭环与全流程降本仍未规模化证成（研究工作台 H02）。',
+      en: 'By late 2026, AlphaEvolve found faster 4×4 complex matrix multiplication algorithms, Aletheia computed classic-group eigenweights, Anchored GDA co-searched proofs, ByteDance Seed released Prover 1.5 / Protenix / GR-RL, and RL controllers ran on fusion devices—yet general wet-lab automation and full-stack cost drops remain unproven.',
+      zh: '截至 2026 年末，AlphaEvolve 给出 4×4 复矩阵乘法新精确算法、Aletheia 算出经典群 eigenweights、Anchored GDA 实现算法与证明联合搜索、ByteDance Seed 发布 Prover 1.5 / Protenix / GR-RL，散射光学原语与聚变实机 RL 控制已进入物理平台；但通用湿实验全自动闭环与全流程降本仍未规模化证成。',
     },
     bottleneck: {
       en: 'Proposing molecules or proofs does not automatically translate into wet-lab reproducibility, synthesis yield, or power-grid delivery.',
@@ -113,8 +113,8 @@ export const ACTORS = [
     },
     entities: 'ASML / TSMC / NVIDIA / HV Transformer & Substation Chains',
     baseline2026: {
-      en: 'ASML EUV/High-NA and TSMC advanced logic/packaging form the physical bottleneck for compute silicon, while Workbench H01 shows hyperscale deployments increasingly stalling on grid interconnection, HV transformers, and cooling water.',
-      zh: 'ASML EUV/High-NA 与跨国光学网络及 TSMC 先进逻辑/封装构成全球算力的物理入口（工作台 09）；与此同时，研究工作台 H01 追踪显示大型算力项目的核心延期约束正从纯粹的芯片供应向并网排期、高压变压器交期与冷却水/热负荷转移。',
+      en: 'ASML EUV/High-NA and TSMC advanced logic/packaging form the physical bottleneck for compute silicon, while LBNL and PJM/ERCOT filings show hyperscale deployments increasingly stalling on grid interconnection, HV transformers, and cooling water.',
+      zh: 'ASML EUV/High-NA 与跨国光学网络及 TSMC 先进逻辑/封装构成全球算力的硅基入口；与此同时，LBNL 与 PJM/ERCOT 并网队列显示大型算力项目的核心延期约束正从纯粹的芯片供应向并网排期、高压变压器交期与冷却水/热负荷转移。',
     },
     bottleneck: {
       en: 'Grain-oriented electrical steel, 500kV transformers, and substation buildouts enforce rigid 24–40 month physical lead times.',
@@ -159,8 +159,8 @@ export const ACTORS = [
           zh: '胜出：拥有自主特高压、核电/储能基荷与完整本土装备链的经济体；受损：缺电、缺制造节点的纯软件国家。',
         },
         keyMetric: {
-          en: 'Share of H01-tracked compute delays caused by power/grid vs. silicon.',
-          zh: '中美欧大型数据中心因电网/变压器延期占比（工作台 H01 核心判定口径）。',
+          en: 'Share of 500MW+ compute delays caused by power/grid vs. silicon.',
+          zh: '中美欧大型数据中心因电网/变压器延期占比（LBNL/PJM 并网口径）。',
         },
       },
       {
@@ -215,8 +215,8 @@ export const ACTORS = [
     },
     entities: 'SpaceX (Starship / Starlink) / Orbital Solar & Radiative Cooling Systems',
     baseline2026: {
-      en: 'Workbench 03 physics check: at 1,361 W/m² solar irradiance and 30% efficiency, 1 MW requires ~2,450 m² solar array (pre-degradation/storage); rejecting 1 MW via 400 K radiators (ε=0.9) requires ~766 m² effective area (~2,420 m² at 300 K).',
-      zh: 'SpaceX 已完成资本与业务结构整合（工作台 03），正在把运载从单次任务推向可复用基础设施；同时研究工作台给出不可绕过的物理定量：近地太阳常数 1361 W/m²、按 30% 效率算 1 MW 电力需 ~2450 m² 有效电池翼（不含储能与衰减）；400 K 表面排 1 MW 热需 ~766 m² 有效深空辐射面积（300 K 则需 ~2420 m²）。',
+      en: 'Stefan–Boltzmann orbital physics: at 1,361 W/m² solar irradiance and 30% efficiency, 1 MW requires ~2,450 m² solar array (pre-degradation/storage); rejecting 1 MW via 400 K radiators (ε=0.9) requires ~766 m² effective area (~2,420 m² at 300 K).',
+      zh: 'SpaceX 正把重型运载从单次任务推向高频复用基础设施；同时近地轨道面临不可绕过的热力学硬账：太阳常数 1361 W/m²、按 30% 效率算 1 MW 电力需 ~2450 m² 有效电池翼（不含储能与衰减）；400 K 表面排 1 MW 热需 ~766 m² 有效深空辐射面积（300 K 则需 ~2420 m²）。',
     },
     bottleneck: {
       en: 'Rapid full-reuse cadence, atomic-oxygen/micrometeoroid degradation of thin arrays, two-phase thermal loops, and orbital robotic servicing.',
@@ -298,8 +298,8 @@ export const ACTORS = [
     },
     entities: 'Blackstone & QTS / JPMorganChase / Sovereign & Public Funds',
     baseline2026: {
-      en: 'Workbench 02 maps how Blackstone/QTS and JPMorgan-led syndicates securitize unbuilt compute campuses via 10–15 yr take-or-pay leases, splitting model IP, real estate, and power equity across distinct balance sheets.',
-      zh: '工作台 02 清晰拆解了当前资本机制：Blackstone 及其数据中心平台 QTS、JPMorganChase 组织的银团/项目融资，正通过 10–15 年期长期租约把未建成的算力集群证券化为可抵押信用；同时模型所有权、数据中心产权与土地电力权益可由完全不同的主体持有。',
+      en: 'Project-finance mechanics: Blackstone/QTS and JPMorgan-led syndicates securitize unbuilt compute campuses via 10–15 yr take-or-pay leases, splitting model IP, real estate, and power equity across distinct balance sheets.',
+      zh: '算力资本化结构：Blackstone 及其数据中心平台 QTS、JPMorganChase 组织的银团与项目融资，正通过 10–15 年期照付不议租约把未建成的算力集群证券化为可抵押信用；同时模型所有权、数据中心产权与电力权益由不同资产负债表隔离持有。',
     },
     bottleneck: {
       en: 'Capital commitments and refinancing do not conjure transformers or megawatts—and 3-year silicon depreciation clashes with 30-year grid debt.',
@@ -400,8 +400,8 @@ export const ACTORS = [
     },
     entities: 'US / China / EU / UK·DE·FR·JP·NL·TW·KR Nodes',
     baseline2026: {
-      en: 'Workbench 01 & Metaculus #39149 (~10% treaty odds) show US and China locked in parallel competition; UK leads AI discovery tools, Germany precision engineering, France nuclear, Japan regen medicine, while NL/TW/KR anchor lithography, fabs, and memory.',
-      zh: '研究工作台 01 指出：美中作为跨领域主轴几乎不具备达成可核查 AGI 限制协议的现实条件（Metaculus #39149 ~10%）；英国聚焦 AI 发现方法、德国精密工程、法国核能大科学、日本再生医学、荷台韩掌控光刻/先进制程/存储节点。',
+      en: 'Metaculus #39149 (~10% treaty odds) shows the US and China locked in parallel competition; UK leads AI discovery tools, Germany precision engineering, France nuclear baseload, Japan regen medicine, while NL/TW/KR anchor lithography, fabs, and memory.',
+      zh: 'Metaculus #39149（双边条约仅 ~10% YES）显示美中几乎不具备达成可核查 AGI 限制协议的现实条件；英国聚焦 AI 科学发现、德国精密制造、法国核电基荷、日本再生医学、荷台韩掌控光刻/先进制程/存储核心节点。',
     },
     bottleneck: {
       en: 'Domestic voters simultaneously demand cheap energy, generous healthcare dividends, local grid veto power, and sovereign control over critical tech.',
@@ -446,8 +446,8 @@ export const ACTORS = [
           zh: '胜出：拥有能源自给与完整制造闭环的大陆型经济体；受损：高度依赖单边供应链的中间国家。',
         },
         keyMetric: {
-          en: 'Workbench H03: non-single-source procurement switches within 180 days of new export rules.',
-          zh: '工作台 H03 触发指标：出口管制实施 180 天内独立采购主体的实质替代认证数量。',
+          en: 'Non-single-source procurement switches within 180 days of new export rules.',
+          zh: '出口管制实施 180 天内跨国采购主体的实质替代认证数量。',
         },
       },
       {
@@ -502,8 +502,8 @@ export const ACTORS = [
     },
     entities: 'Stem-Cell Islets / Engineered Myocardium / Xenografts / Public & Private Payers',
     baseline2026: {
-      en: 'Workbench 06 exact denominators: 10/12 full-dose islet patients insulin-independent at 1 yr (on immunosuppression); primate myocardium functional recovery; pig kidney failed at day 271. Scaling requires immune evasion plus GMP batch consistency.',
-      zh: '研究工作台 06 记录当前严格分母：国际干细胞来源胰岛 12 名全剂量受试者中 10 名一年脱离外源胰岛素（但仍需免疫抑制）；日本条件限期许可不等于长期疗效确认；德国工程心肌有猕猴功能证据与人体组织学；猪肾移植 271 天后失功。离普及还差“免终身排异”与“无菌批次产能”两道坎。',
+      en: 'Clinical trial denominators (Vertex VX-880 & academic cohorts): 10/12 full-dose islet patients insulin-independent at 1 yr (on immunosuppression); primate myocardium functional recovery; pig kidney failed at day 271. Scaling requires immune evasion plus GMP batch consistency.',
+      zh: '临床试验严格分母（Vertex VX-880 等多中心队列）：12 名全剂量干细胞来源胰岛受试者中 10 名一年脱离外源胰岛素（但仍需免疫抑制）；工程心肌取得猕猴功能证据；异种猪肾移植于第 271 天失功。距普及仍差“免终身排异”与“无菌批次产能”两道硬坎。',
     },
     bottleneck: {
       en: 'Cell maturation biology, aged host microenvironments, and multi-year safety follow-ups cannot be compressed at software speed.',

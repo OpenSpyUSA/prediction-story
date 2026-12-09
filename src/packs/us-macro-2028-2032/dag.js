@@ -291,42 +291,42 @@ export const JOINT_FORECAST_DEFS = [
 export const PRESET_SCENARIOS = [
   {
     id: 'baseline',
-    name: { en: 'Dec 2026 Macro Baseline', zh: '2026-12 宏观基准' },
+    name: { en: 'Market Consensus', zh: '市场共识基准' },
     subtitle: {
-      en: 'Baseline US macro & 2028 election priors',
-      zh: '当前通胀、就业与 2028 选举赔率基准',
+      en: '48% AI job shock × 52% sticky tariff inflation',
+      zh: '48% 白领替代冲击 × 52% 粘性关税通胀基准',
     },
     probs: {},
     locks: {},
   },
   {
     id: 'bond_vigilantes',
-    name: { en: '2027 Treasury Yield Shock', zh: '2027 美债收益率冲击' },
+    name: { en: 'What if 10Y yields break 5.5%?', zh: '若 10 年期美债冲破 5.5%？' },
     subtitle: {
-      en: 'Lock P3=YES (>5.5% 10Y) & P2=82%',
-      zh: '锁定 10Y 美债冲击（P3=YES），观测美联储与大选联动',
+      en: 'Lock P3=YES → Bond vigilantes force Fed dilemma',
+      zh: '锁定 P3=YES → 债市罢买逼宫美联储与财政部',
     },
-    probs: { P2_TARIFF_INFLATION: 0.82 },
+    probs: {},
     locks: { P3_BOND_SHOCK: 1 },
   },
   {
     id: 'ai_new_deal',
-    name: { en: 'AI Labor Shock + New Deal', zh: 'AI 就业冲击与分红新政' },
+    name: { en: 'What if AI layoffs force a New Deal?', zh: '若白领失业潮倒逼算力税新政？' },
     subtitle: {
-      en: 'Lock P1=YES & P4=YES (2028 sweep)',
-      zh: '锁定 AI 白领失业与 2028 大胜，拉动资本税立法',
+      en: 'Lock P1=YES & P4=YES → Compute dividend compact',
+      zh: '锁定 P1=YES & P4=YES → 2028 改写资本征税契约',
     },
-    probs: { P6_CAPITAL_TAX: 0.72 },
+    probs: { P6_CAPITAL_TAX: 0.74 },
     locks: { P1_AI_LABOR: 1, P4_POPULIST_SWEEP: 1 },
   },
   {
     id: 'soft_landing',
-    name: { en: 'Productivity Soft Landing', zh: '温和生产力软着陆' },
+    name: { en: 'What if AI lifts productivity softly?', zh: '若 AI 温和增效且通胀回落？' },
     subtitle: {
-      en: 'Disinflation + gradual AI adoption',
-      zh: '通胀回落且 AI 平滑渗透，无暴力替代',
+      en: 'Lock P1=NO, P2=NO, P3=NO → Disinflation boom',
+      zh: '锁定无失业潮、无粘性通胀与无美债危机 → 软着陆',
     },
-    probs: { P1_AI_LABOR: 0.16, P2_TARIFF_INFLATION: 0.18, P3_BOND_SHOCK: 0.12 },
-    locks: {},
+    probs: {},
+    locks: { P1_AI_LABOR: 0, P2_TARIFF_INFLATION: 0, P3_BOND_SHOCK: 0 },
   },
 ];

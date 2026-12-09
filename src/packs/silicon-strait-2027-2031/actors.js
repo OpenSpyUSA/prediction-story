@@ -105,7 +105,7 @@ export const ACTORS = [
           zh: '限制精炼镓锗与稀土出口推高海外制造成本，同时本土进入全产业链自给攻坚。',
         },
         winnerOrLoser: { en: 'Painful global inflation; accelerates non-Chinese mineral refining buildouts.', zh: '引发全球制造业涨价，同时迫使美澳日加速建设替代精炼厂。' },
-        keyMetric: { en: 'Spot price of refined gallium/rare earths & H03 substitution timelines.', zh: '精炼镓/稀土现货价格与海外替代认证周期。' },
+        keyMetric: { en: 'Spot price of refined gallium/rare earths & non-single-source qualification lead times.', zh: '精炼镓/稀土现货价格与海外替代认证周期。' },
       },
       {
         worldId: 'W4',

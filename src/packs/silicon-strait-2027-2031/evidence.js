@@ -79,16 +79,16 @@ export const EVIDENCE_SENSORS = [
     id: 'E05',
     code: 'E05',
     window: '2027–2028',
-    category: { en: 'Critical Minerals (H03)', zh: '关键矿物加工链（H03）' },
+    category: { en: 'Critical Minerals Supply', zh: '关键矿物加工链' },
     title: {
       en: 'Refined gallium, germanium, or rare-earth export halts cause OEM factory downtime',
       zh: '精炼镓、锗或稀土磁材全面断供导致海外芯片/军工/汽车厂出现实质停线',
     },
     criterion: {
-      en: 'Workbench H03 triggers: ≥2 global industrial/chip buyers report production cuts or >50% spot price spikes on refined mineral inputs.',
-      zh: '研究工作台 H03 触发：至少两家跨国半导体或制造业龙头公告因关键矿物/特气断供减产。',
+      en: 'Supply disruption threshold: ≥2 global industrial/chip buyers report production cuts or >50% spot price spikes on refined mineral inputs.',
+      zh: '供应链断层触发：至少两家跨国半导体或制造业龙头公告因关键矿物/特气断供减产或现货飙升超 50%。',
     },
-    workbenchRef: { en: 'Workbench H03 · IEA Critical Minerals', zh: '工作台 H03 · IEA 关键矿物追踪' },
+    workbenchRef: { en: 'IEA Critical Minerals & USGS Data', zh: 'IEA 关键矿物与 USGS 供需追踪' },
     impacts: [{ marketId: 'S5_MINERAL_SHOCK', lrConfirm: 3.8, lrFalsify: 0.36 }],
   },
   {
@@ -104,7 +104,7 @@ export const EVIDENCE_SENSORS = [
       en: 'Verified commercial deliveries from Australian/Canadian/European/Japanese gallium & rare-earth refining plants replace single-source bottlenecks.',
       zh: '澳洲、北美、欧洲与日本新建高纯加工与回收线向晶圆厂实现稳定商业交货。',
     },
-    workbenchRef: { en: 'IEA Refining Capacity · H03', zh: 'IEA 精炼产能数据 · H03' },
+    workbenchRef: { en: 'IEA Refining Capacity Outlook', zh: 'IEA 全球精炼产能追踪' },
     impacts: [{ marketId: 'S5_MINERAL_SHOCK', lrConfirm: 0.35, lrFalsify: 1.45 }],
   },
   {

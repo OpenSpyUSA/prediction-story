@@ -37,8 +37,8 @@
       "resolutionDate": "2029-12-31",
       "resolved": null,
       "researchBasis": {
-        "en": "Metaculus #3479 (weakly general AI) & #5121 medians span late 2027 to 2030. AlphaEvolve, Aletheia, fusion RL control, and synchrotron beamline agents have achieved local loops, while cross-lab synthesis and cost reduction remain unverified (H02).",
-        "zh": "Metaculus #3479（弱通用 AI）与 #5121（通用 AI）中位数分布跨越 2027 末至 2030；AlphaEvolve、Aletheia、聚变 RL 实机控制与同步辐射实验代理已打通局部闭环，但全流程独立实验复现与合成成本仍待验证（H02）。"
+        "en": "Metaculus #3479 (weakly general AI) & #5121 medians span late 2027 to 2030. AlphaEvolve, Aletheia, fusion RL control, and synchrotron beamline agents have achieved local loops, while cross-lab wet synthesis and end-to-end cost drops remain unverified (Epoch AI & Frontier Lab Replication Benchmarks).",
+        "zh": "Metaculus #3479（弱通用 AI）与 #5121（通用 AI）中位数分布跨越 2027 末至 2030；AlphaEvolve、Aletheia、聚变 RL 实机控制与同步辐射实验代理已打通局部闭环，但跨机构独立湿实验复现与全流程降本仍待验证。"
       },
       "drivesWorlds": {
         "en": "Root node of the causal DAG: directly raises conditional odds of M2 (grid bottleneck), M4 (orbital urgency), M5 (bio regen), and M6 (redistribution pressure).",
@@ -57,7 +57,7 @@
         "en": "Grid & Cooling Wall",
         "zh": "电网与散热硬墙"
       },
-      "platform": "Workbench + Manifold",
+      "platform": "LBNL Queue + Manifold",
       "question": {
         "en": "By end of 2028, are hyperscale AI and industrial expansions bottlenecked primarily by grid interconnection, transformer lead times, and cooling infrastructure rather than logic silicon?",
         "zh": "2028 年底前，大型算力与工业扩张是否主要被电网接入、变压器交期与散热基础设施（而非芯片逻辑晶体管）卡死？"
@@ -79,8 +79,8 @@
       "resolutionDate": "2028-12-31",
       "resolved": null,
       "researchBasis": {
-        "en": "Tracks 10 large compute projects (Workbench H01), Blackstone/QTS grid interconnection queues, and Metaculus #15610/#39168 on AI reaching >10% of global electricity demand.",
-        "zh": "对应研究工作台 H01（10 个大型算力基建交付延期追踪）、Blackstone/QTS 数据中心并网排期约束，以及 Metaculus #15610/#39168 对全球数据中心电力占比的长期负荷观测。"
+        "en": "Tracks LBNL 'Queued Up' US interconnection filings (>2,600 GW backlog), PJM/ERCOT transformer lead times, Blackstone/QTS campus queues, and Metaculus #15610/#39168 on AI electricity share.",
+        "zh": "锚定伯克利国家实验室（LBNL）并网排队报告、PJM/ERCOT 高压变压器交期、Blackstone/QTS 园区排期，以及 Metaculus #15610/#39168 全球算力电力占比观测。"
       },
       "drivesWorlds": {
         "en": "Jointly with M1 determines entry into R2 (terrestrial bottleneck) vs. forcing capital toward orbital off-grid nodes (M4).",
@@ -164,7 +164,7 @@
       "resolved": null,
       "researchBasis": {
         "en": "Anchored on Metaculus #41142 (Starship in-orbit propellant transfer, 792 forecasters), Polymarket Starship contracts, and live Manifold Starship reuse markets. Physics check: at 1361 W/m² and 30% efficiency, 1 MW needs ~2,450 m² solar array + ~766 m² radiator at 400 K.",
-        "zh": "锚定 Metaculus #41142（星舰在轨推进剂加注，792 位预测者）、Polymarket 与 Manifold 星舰复用盘口；工作台 03 物理复算：近地 1361 W/m²（30% 效率）下 1 MW 需 ~2450 m² 电池翼，400 K 排 1 MW 热需 ~766 m² 辐射面积。"
+        "zh": "锚定 Metaculus #41142（星舰在轨推进剂加注，792 位预测者）、Polymarket 与 Manifold 星舰复用盘口；斯特藩-玻尔兹曼真空热辐射核算：近地 1361 W/m²（30% 效率）下 1 MW 需 ~2450 m² 电池翼，400 K 排 1 MW 热需 ~766 m² 辐射面积。"
       },
       "drivesWorlds": {
         "en": "Determines whether AI compute can bypass terrestrial grid limits (M2) into R1 (Breakthrough Unbound).",
@@ -205,8 +205,8 @@
       "resolutionDate": "2030-12-31",
       "resolved": null,
       "researchBasis": {
-        "en": "Metaculus #3458 tracks aging breakthroughs by 2030. Workbench 06 records 10/12 full-dose stem-cell islet patients insulin-independent at 1 year (on immunosuppression), primate myocardium recovery, and a xenokidney failing at day 271.",
-        "zh": "Metaculus #3458 追踪 2030 前衰老研究文化级突破；工作台 06 记录国际胰岛 12 例全剂量中 10 例一年脱离外源胰岛素（仍需免疫抑制）、德国心肌猕猴功能证据、猪肾 271 天后失功。受 M1 科研闭环强因果拉动。"
+        "en": "Metaculus #3458 tracks aging breakthroughs by 2030. Vertex VX-880 Phase 1/2 data recorded 10/12 full-dose stem-cell islet patients insulin-independent at 1 year (on immunosuppression), alongside primate myocardium recovery and a xenokidney failing at day 271.",
+        "zh": "Metaculus #3458 追踪 2030 前衰老研究突破；Vertex VX-880 临床随访记录 12 例全剂量干细胞胰岛患者中 10 例一年脱离外源胰岛素（仍需免疫抑制），叠加灵长类工程心肌功能恢复与异种猪肾 271 天失功数据。"
       },
       "drivesWorlds": {
         "en": "Strongly coupled with M1 (locking M5=YES raises P(M1)); drives W4 (Stratified Regeneration) when M6 is absent.",
@@ -273,7 +273,7 @@
         "en": "Will OpenAI officially announce it has achieved Artificial General Intelligence (AGI) before January 1, 2027?",
         "zh": "OpenAI 是否在 2027 年 1 月 1 日之前正式宣布已实现通用人工智能（AGI）？"
       },
-      "url": "https://polymarket.com/",
+      "url": "https://polymarket.com/predictions/ai",
       "polymarketSlug": "will-openai-announce-it-has-achieved-agi-before-2027",
       "snapshotProbability": 0.0,
       "peakProbability": 0.24,

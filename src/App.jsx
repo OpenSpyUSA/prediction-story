@@ -88,7 +88,7 @@ export default function App() {
   const [lang, setLang] = useState(initial.lang);
   const [activePackId, setActivePackId] = useState(initial.activePackId);
   const [baselineByPack, setBaselineByPack] = useState(() =>
-    buildPackDict((p) => getPackDefaultProbs(p))
+    buildPackDict(() => ({}))
   );
   const [whatIfByPack, setWhatIfByPack] = useState(initial.whatIfByPack);
   const [locksByPack, setLocksByPack] = useState(initial.locksByPack);
@@ -111,7 +111,7 @@ export default function App() {
   const [showDuelModal, setShowDuelModal] = useState(Boolean(initial.incomingChallenge));
 
   const activePack = PACK_MAP[activePackId] || DEFAULT_PACK;
-  const baselineProbs = baselineByPack[activePackId] || getPackDefaultProbs(activePack);
+  const baselineProbs = baselineByPack[activePackId] || {};
   const whatIfTargets = whatIfByPack[activePackId] || {};
   const locks = locksByPack[activePackId] || {};
   const evidenceStates = evidenceByPack[activePackId] || {};
@@ -155,8 +155,15 @@ export default function App() {
   );
 
   const timelineCatalog = useMemo(
-    () => buildTimelineCatalog(activePack, historyByPack[activePackId], multiverse),
-    [activePack, historyByPack, activePackId, multiverse]
+    () =>
+      buildTimelineCatalog(activePack, historyByPack[activePackId], multiverse, {
+        whatIfTargets,
+        baselineProbs,
+        evidenceStates,
+        locks,
+        customCpt,
+      }),
+    [activePack, historyByPack, activePackId, multiverse, whatIfTargets, baselineProbs, evidenceStates, locks, customCpt]
   );
 
   const displayMultiverse = useMemo(() => {
@@ -222,7 +229,7 @@ export default function App() {
         const pack = PACK_MAP[pid];
         if (!pack || !Array.isArray(rep?.markets)) continue;
         const metaMap = Object.fromEntries(pack.marketsSnapshot.markets.map((m) => [m.id, m]));
-        const nextBase = { ...(next[pid] || getPackDefaultProbs(pack)) };
+        const nextBase = { ...(next[pid] || {}) };
         let packChanged = false;
 
         for (const item of rep.markets) {
@@ -573,6 +580,7 @@ export default function App() {
               activeLocksCount={activeLocksCount}
               activeEvidenceCount={activeEvidenceCount}
               locks={locks}
+              whatIfTargets={whatIfTargets}
               evidenceStates={evidenceStates}
               hasCustomCpt={hasCustomCpt}
               timelineCatalog={timelineCatalog}
@@ -663,7 +671,7 @@ export default function App() {
         <YouVsMarketModal
           lang={lang}
           pack={activePack}
-          baselineProbs={baselineProbs}
+          baselineProbs={multiverse.baselineMarginals}
           incomingChallenge={incomingChallenge}
           onApplyMyModel={handleApplyDuelModel}
           onClose={handleCloseDuel}

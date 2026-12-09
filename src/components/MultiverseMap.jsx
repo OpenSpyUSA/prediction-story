@@ -5,22 +5,22 @@ import LiveDispatch from './LiveDispatch.jsx';
 import TimelineScrubber from './TimelineScrubber.jsx';
 
 const REGIME_POS = {
-  R1: { x: 400, y: 118 },
-  R2: { x: 400, y: 270 },
-  R3: { x: 400, y: 422 },
+  R1: { x: 400, y: 98 },
+  R2: { x: 400, y: 248 },
+  R3: { x: 400, y: 398 },
 };
 
 const WORLD_POS = {
-  W1: { x: 745, y: 66 },
-  W2: { x: 745, y: 158 },
-  W3: { x: 745, y: 250 },
-  W4: { x: 745, y: 342 },
-  W5: { x: 745, y: 434 },
-  W6: { x: 745, y: 526 },
-  W0: { x: 400, y: 564 },
+  W1: { x: 745, y: 60 },
+  W2: { x: 745, y: 140 },
+  W3: { x: 745, y: 220 },
+  W4: { x: 745, y: 300 },
+  W5: { x: 745, y: 380 },
+  W6: { x: 745, y: 460 },
+  W0: { x: 400, y: 500 },
 };
 
-const ORIGIN_POS = { x: 118, y: 270 };
+const ORIGIN_POS = { x: 118, y: 248 };
 
 function tierColor(tier) {
   if (tier === 'mainstream') return '#F5B749';
@@ -53,6 +53,7 @@ export default function MultiverseMap({
   activeLocksCount,
   activeEvidenceCount,
   locks = {},
+  whatIfTargets = {},
   evidenceStates = {},
   hasCustomCpt = false,
   timelineCatalog = null,
@@ -84,11 +85,8 @@ export default function MultiverseMap({
 
   return (
     <section className="map-stage-card" aria-label={t(lang, 'mapTitle')}>
-      <div className="stage-header">
-        <div>
-          <h1 className="stage-title">{pickText(pack?.manifest?.title, lang) || t(lang, 'mapTitle')}</h1>
-          <p className="stage-desc">{pickText(pack?.manifest?.description, lang) || t(lang, 'mapDesc')}</p>
-        </div>
+      <div className="stage-header stage-header-compact">
+        <h1 className="stage-title">{pickText(pack?.manifest?.title, lang) || t(lang, 'mapTitle')}</h1>
 
         <div className="legend-row">
           <span className="legend-item">
@@ -123,12 +121,13 @@ export default function MultiverseMap({
         pack={pack}
         multiverse={multiverse}
         locks={locks}
+        whatIfTargets={whatIfTargets}
         evidenceStates={evidenceStates}
         hasCustomCpt={hasCustomCpt}
       />
 
       <div className="svg-wrap">
-        <svg viewBox="0 0 920 610" className="multiverse-svg" role="img" aria-label="Multiverse SVG">
+        <svg viewBox="0 0 920 538" className="multiverse-svg" role="img" aria-label="Multiverse SVG">
           <defs>
             <filter id="glow-amber" x="-25%" y="-25%" width="150%" height="150%">
               <feGaussianBlur stdDeviation="4" result="blur" />
@@ -152,21 +151,21 @@ export default function MultiverseMap({
           </defs>
 
           {/* Subtle Astronomical Observatory Coordinate Grid */}
-          <rect x="0" y="0" width="920" height="610" fill="url(#obs-nebula)" pointerEvents="none" />
+          <rect x="0" y="0" width="920" height="538" fill="url(#obs-nebula)" pointerEvents="none" />
           <g stroke="rgba(148, 163, 184, 0.07)" strokeWidth="1" fill="none" pointerEvents="none">
             <circle cx={ORIGIN_POS.x} cy={ORIGIN_POS.y} r="285" strokeDasharray="3 7" />
             <circle cx={ORIGIN_POS.x} cy={ORIGIN_POS.y} r="495" strokeDasharray="2 9" />
-            <line x1="255" y1="42" x2="255" y2="590" strokeDasharray="2 6" />
-            <line x1="560" y1="42" x2="560" y2="590" strokeDasharray="2 6" />
+            <line x1="255" y1="34" x2="255" y2="526" strokeDasharray="2 6" />
+            <line x1="560" y1="34" x2="560" y2="526" strokeDasharray="2 6" />
           </g>
 
-          <text x="118" y="28" textAnchor="middle" fill="#66738A" fontSize="10.5" fontFamily="monospace">
+          <text x="118" y="21" textAnchor="middle" fill="#66738A" fontSize="10.5" fontFamily="monospace">
             {t(lang, 'colOrigin')}
           </text>
-          <text x="400" y="28" textAnchor="middle" fill="#66738A" fontSize="10.5" fontFamily="monospace">
+          <text x="400" y="21" textAnchor="middle" fill="#66738A" fontSize="10.5" fontFamily="monospace">
             {t(lang, 'colRegimes')}
           </text>
-          <text x="745" y="28" textAnchor="middle" fill="#66738A" fontSize="10.5" fontFamily="monospace">
+          <text x="745" y="21" textAnchor="middle" fill="#66738A" fontSize="10.5" fontFamily="monospace">
             {t(lang, 'colWorlds', pack?.manifest?.horizon)}
           </text>
 
@@ -407,9 +406,9 @@ export default function MultiverseMap({
               >
                 <rect
                   x="-134"
-                  y="-34"
+                  y="-32"
                   width="268"
-                  height="68"
+                  height="64"
                   rx="11"
                   fill={isSelected || isLineageHit ? '#1A2438' : '#101624'}
                   stroke={color}
@@ -425,7 +424,7 @@ export default function MultiverseMap({
                 </text>
                 <text
                   x="-118"
-                  y="9"
+                  y="8"
                   fill="#EDE9DF"
                   fontSize={lang === 'en' ? '13' : '14'}
                   fontWeight="700"
@@ -435,7 +434,7 @@ export default function MultiverseMap({
                 {showDelta && (
                   <text
                     x="118"
-                    y="9"
+                    y="8"
                     textAnchor="end"
                     fill={world.delta >= 0 ? '#34D399' : '#FB7185'}
                     fontSize="11"
@@ -446,7 +445,7 @@ export default function MultiverseMap({
                     {deltaPct}%
                   </text>
                 )}
-                <text x="-118" y="25" fill="#7D8BA1" fontSize="9.5" fontFamily="monospace">
+                <text x="-118" y="23" fill="#7D8BA1" fontSize="9.5" fontFamily="monospace">
                   {world.equationNote}
                 </text>
               </g>
@@ -467,9 +466,9 @@ export default function MultiverseMap({
           >
             <rect
               x="-120"
-              y="-30"
+              y="-27"
               width="240"
-              height="60"
+              height="54"
               rx="10"
               fill={selectedWorld.id === 'W0' ? '#171E2C' : '#0B0F18'}
               stroke={isW0Alive ? '#F5B749' : '#64748B'}
@@ -482,14 +481,60 @@ export default function MultiverseMap({
             <text x="104" y="-7" textAnchor="end" fill={isW0Alive ? '#F5B749' : '#94A3B8'} fontSize="12.5" fontWeight="700" fontFamily="monospace">
               {(w0Prob * 100).toFixed(1)}%
             </text>
-            <text x="-104" y="15" fill="#CBD5E1" fontSize="13" fontWeight="600">
+            <text x="-104" y="14" fill="#CBD5E1" fontSize="13" fontWeight="600">
               {pickText(multiverse.collapsedWorld.title, lang)}
             </text>
-            <text x="104" y="15" textAnchor="end" fill="#64748B" fontSize="9.5" fontFamily="monospace">
+            <text x="104" y="14" textAnchor="end" fill="#64748B" fontSize="9.5" fontFamily="monospace">
               {lang === 'zh' ? `峰值 ~${peakPct}%` : `Peak ~${peakPct}%`}
             </text>
           </g>
         </svg>
+      </div>
+
+      {/* Above-the-Fold Selected World Spotlight + Future Artifact Quote */}
+      <div className={`selected-preview ${selectedWorld.collapsed ? 'is-collapsed' : ''}`}>
+        <div>
+          <div className="preview-meta">
+            <span className={`badge badge-${selectedWorld.tier}`}>
+              {selectedWorld.collapsed ? <Archive size={11} /> : <Sparkles size={11} />}
+              {selectedWorld.code} · {tierLabel(selectedWorld, lang)}
+            </span>
+            <span className="badge badge-snapshot">
+              {t(lang, 'probLabel')} {(selectedWorld.probability * 100).toFixed(1)}%
+            </span>
+            <span className="badge badge-snapshot">{selectedWorld.equationNote}</span>
+            {selectedWorld.regimeId && (
+              <span className="badge badge-snapshot">
+                {t(lang, 'regimeLabel')}: {pickText(regimeMap[selectedWorld.regimeId].name, lang)} (
+                {(regimeMap[selectedWorld.regimeId].probability * 100).toFixed(1)}%)
+              </span>
+            )}
+          </div>
+
+          <h3 className="preview-title">
+            {selectedWorld.code} · {pickText(selectedScenario.title, lang)}{' '}
+            {lang === 'zh' ? `（${selectedScenario.horizon}）` : `(${selectedScenario.horizon})`}
+          </h3>
+          <p className="preview-question">{pickText(selectedScenario.coreThesis, lang)}</p>
+          {selectedArtifact && (
+            <div className="preview-artifact-teaser">
+              <Newspaper size={12} />
+              <span>
+                <strong>{pickText(selectedArtifact.publication, lang)}</strong> ·{' '}
+                {pickText(selectedArtifact.headline, lang)}
+              </span>
+            </div>
+          )}
+        </div>
+
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => onOpenStory(selectedWorld.id)}
+        >
+          <span>{t(lang, 'openDossierBtn')}</span>
+          <ArrowRight size={15} />
+        </button>
       </div>
 
       {timelineCatalog && onSelectStep && (
@@ -535,61 +580,6 @@ export default function MultiverseMap({
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Selected World Summary Bar */}
-      <div className={`selected-preview ${selectedWorld.collapsed ? 'is-collapsed' : ''}`}>
-        <div>
-          <div className="preview-meta">
-            <span className={`badge badge-${selectedWorld.tier}`}>
-              {selectedWorld.collapsed ? <Archive size={11} /> : <Sparkles size={11} />}
-              {selectedWorld.code} · {tierLabel(selectedWorld, lang)}
-            </span>
-            <span className="badge badge-snapshot">
-              {t(lang, 'probLabel')} {(selectedWorld.probability * 100).toFixed(1)}%
-            </span>
-            <span className="badge badge-snapshot">{selectedWorld.equationNote}</span>
-            {selectedWorld.regimeId && (
-              <span className="badge badge-snapshot">
-                {t(lang, 'regimeLabel')}: {pickText(regimeMap[selectedWorld.regimeId].name, lang)} (
-                {(regimeMap[selectedWorld.regimeId].probability * 100).toFixed(1)}%)
-              </span>
-            )}
-          </div>
-
-          <h3 className="preview-title">
-            {selectedWorld.code} · {pickText(selectedScenario.title, lang)}{' '}
-            {lang === 'zh' ? `（${selectedScenario.horizon}）` : `(${selectedScenario.horizon})`}
-          </h3>
-          <p className="preview-question">{pickText(selectedScenario.coreThesis, lang)}</p>
-          <p className="preview-causal">
-            {pickText(selectedScenario.causalSummary, lang)}
-            {firstIndicator
-              ? ` | ${t(lang, 'firstIndicatorPrefix')} (${firstIndicator.window}): ${pickText(
-                  firstIndicator.signal,
-                  lang
-                )}`
-              : ''}
-          </p>
-          {selectedArtifact && (
-            <div className="preview-artifact-teaser">
-              <Newspaper size={12} />
-              <span>
-                <strong>{pickText(selectedArtifact.publication, lang)}</strong> ·{' '}
-                {pickText(selectedArtifact.headline, lang)}
-              </span>
-            </div>
-          )}
-        </div>
-
-        <button
-          type="button"
-          className="btn-primary"
-          onClick={() => onOpenStory(selectedWorld.id)}
-        >
-          <span>{t(lang, 'openDossierBtn')}</span>
-          <ArrowRight size={15} />
-        </button>
       </div>
     </section>
   );

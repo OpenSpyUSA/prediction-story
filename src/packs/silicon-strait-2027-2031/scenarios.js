@@ -205,8 +205,8 @@ export const SCENARIOS = {
     earlyIndicators: [
       {
         signal: {
-          en: 'Allied DUV servicing ban followed within 180 days by refined mineral factory downtime (H03)',
-          zh: '荷日维保禁令落地后 180 天内出现关键矿物断供导致海外减产（H03）',
+          en: 'Allied DUV servicing ban followed within 180 days by refined mineral factory downtime',
+          zh: '荷日维保禁令落地后 180 天内出现关键矿物断供导致海外减产',
         },
         window: '2027–2028',
         direction: 'confirm',

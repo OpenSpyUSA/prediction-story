@@ -266,7 +266,7 @@ export default function EvidenceAndAudit({
 
                   <div className="market-diag">
                     <span>{diag?.note || `Snapshot ${item.snapshotDate}`}</span>
-                    <a href={item.url} target="_blank" rel="noreferrer">
+                    <a href={diag?.matchedUrl || item.url} target="_blank" rel="noreferrer">
                       {t(lang, 'sourceLink')} <ExternalLink size={11} style={{ verticalAlign: '-1px' }} />
                     </a>
                   </div>

@@ -222,9 +222,21 @@ describe('Multi-pack 64-state Bayesian multiverse engine', () => {
         }
       }
 
-      const sim2030 = catalog.points.find((p) => p.id === '2030-Q4');
-      expect(sim2030.multiverse.entropyBits).toBeLessThan(baseMv.entropyBits);
+      const simFinal = catalog.points.find((p) => p.id === '2031-GATE');
+      expect(simFinal).toBeTruthy();
+      expect(simFinal.multiverse.entropyBits).toBeLessThan(baseMv.entropyBits);
+      expect(simFinal.multiverse.resolvedGateChips.length).toBe(6);
     }
+  });
+
+  it('propagates a direct live root shift (M1=0.55) causally down the DAG without stale child pinning', () => {
+    const snapshotMv = computeMultiverse({}, {}, { pack: DEFAULT_PACK });
+    const liveRootMv = computeMultiverse({}, { M1_AGI_DISCOVERY: 0.55 }, { pack: DEFAULT_PACK });
+
+    expect(liveRootMv.inputs.M1_AGI_DISCOVERY).toBeCloseTo(0.55, 6);
+    expect(liveRootMv.inputs.M2_POWER_WALL).toBeLessThan(snapshotMv.inputs.M2_POWER_WALL);
+    expect(liveRootMv.inputs.M5_BIO_REGEN).toBeLessThan(snapshotMv.inputs.M5_BIO_REGEN);
+    expect(liveRootMv.inputs.M5_BIO_REGEN).toBeCloseTo(0.55 * 0.55 + 0.45 * 0.24, 5);
   });
 
   it('computes valid mutual information sensitivity and 4 bounded joint forecasts for all packs', () => {

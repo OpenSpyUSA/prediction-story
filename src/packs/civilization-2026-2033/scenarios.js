@@ -308,8 +308,8 @@ export const SCENARIOS = {
       zh: 'AI 科研能力确实足够强大，但它没有变成“空中楼阁”，而是与地面电网、高压变压器、EUV 光刻链及中美硬脱钩迎面相撞——每一千瓦时稳定基荷都变成零和地缘资产。',
     },
     causalSummary: {
-      en: 'Metaculus #39149 prices a US–China AGI treaty near ~10% (~76–90% decoupling), while Workbench H01 tracks compute delays shifting from silicon to power grids (M2 ~64%). AI breakthroughs (M1) without orbital bypass (M4=0) trap acceleration inside physical walls (R2).',
-      zh: 'Metaculus 给出美中 2030 前签署双边 AGI 限制条约的概率仅约 10%（意味着硬脱钩 M3 持续处于 ~76% 高位），叠加研究工作台 H01 揭示的地面电力与配套设施交付瓶颈（M2 ~64%），即使 AI 跨过科研闭环（M1 ~58%），也很难绕开物理与供应链双堵点（R2）。',
+      en: 'Metaculus #39149 prices a US–China AGI treaty near ~10% (~76–90% decoupling), while LBNL and PJM/ERCOT queue filings show compute delays shifting from silicon to power grids (M2 ~64%). AI breakthroughs (M1) without orbital bypass (M4=0) trap acceleration inside physical walls (R2).',
+      zh: 'Metaculus 给出美中 2030 前签署双边 AGI 限制条约的概率仅约 10%（意味着硬脱钩 M3 持续处于 ~76% 高位），叠加 LBNL 与 PJM/ERCOT 队列揭示的地面电力与变压器交付瓶颈（M2 ~64%），即使 AI 跨过科研闭环（M1 ~58%），也很难绕开物理与供应链双堵点（R2）。',
     },
     actors: ['compute-fab', 'geopolitics', 'ai-labs', 'capital-credit'],
     timeline: [
@@ -387,8 +387,8 @@ export const SCENARIOS = {
     earlyIndicators: [
       {
         signal: {
-          en: '≥6 of 10 H01 compute projects disclose delays from power/grid rather than chips',
-          zh: '工作台 H01 追踪的 10 个大型算力基建项目中，≥6 个明确披露因电力/接网/配套而非芯片原因延期',
+          en: '≥60% of 500MW+ compute campuses disclose delays from power/grid rather than chips',
+          zh: '北美与欧洲百兆瓦级大型算力基建项目中，≥60% 明确披露因电力/接网/变压器而非芯片原因延期',
         },
         window: '2027 Q1–Q4',
         direction: 'confirm',
@@ -399,8 +399,8 @@ export const SCENARIOS = {
       },
       {
         signal: {
-          en: 'Escalating US–China export controls on power gear, specialty materials & AI labs (H03)',
-          zh: '美中互征或升级针对电力设备、特种工业材料与 AI 实验平台的出口限制（工作台 H03）',
+          en: 'Escalating US–China export controls on power gear, specialty materials & AI labs',
+          zh: '美中互征或升级针对电力设备、特种工业材料与 AI 实验平台的出口限制',
         },
         window: '2027–2028',
         direction: 'confirm',
@@ -511,8 +511,8 @@ export const SCENARIOS = {
         label: { en: 'Organ Repair ≠ Immortality', zh: '局部替换 ≠ 全身永生' },
         value: { en: 'Brain & Microvessels Age', zh: '脑与微血管仍衰老' },
         implication: {
-          en: 'Workbench 06 warning: replacing islets or myocardium restores function, while systemic neural and microvascular aging persists.',
-          zh: '正如研究工作台 06 警示：胰岛、心肌或单器官替换能显著恢复功能，但中枢神经与微血管基质衰老仍限制无限延寿。',
+          en: 'Biological ceiling: replacing islets or myocardium restores organ function, while systemic neural and microvascular aging persists.',
+          zh: '生理边界约束：胰岛、心肌或单器官替换能显著恢复功能，但中枢神经与微血管基质衰老仍限制无限延寿。',
         },
       },
       {
@@ -617,7 +617,7 @@ export const SCENARIOS = {
         },
         detail: {
           en: 'AI dramatically boosts coding and search, yet enterprises refuse 10× software markups for tools that still require human sign-off. Falling inference prices compress gross margins while 3-year GPU depreciation accelerates.',
-          zh: '研究工作台所区分的三本账（资本动员、再融资、新增实际需求）开始显影：AI 确实大幅改善了编码、检索与局部设计效率，但企业不愿为仍需人类兜底复核的系统支付十倍订阅费，推理单价暴跌吞噬边际利润。',
+          zh: '资本动员、债务再融资与新增终端需求三本账开始分化：AI 确实大幅改善了编码、检索与局部设计效率，但企业不愿为仍需人类兜底复核的系统支付十倍订阅费，推理单价暴跌吞噬边际利润。',
         },
       },
       {
@@ -683,8 +683,8 @@ export const SCENARIOS = {
     earlyIndicators: [
       {
         signal: {
-          en: 'H02 AI discovery replication stays <3/10 while hyperscalers cut 2028 capex guidance',
-          zh: '工作台 H02 追踪的材料与科学发现项目中，投入与真实商业成本改善比例长期不达预期（<3/10）',
+          en: 'Independent AI wet-lab discovery replication stays <30% while hyperscalers cut 2028 capex guidance',
+          zh: '跨机构 AI 材料与科学发现项目的独立湿实验复现与真实商业降本比例长期低于 30%',
         },
         window: '2027–2028',
         direction: 'confirm',
@@ -765,7 +765,7 @@ export const SCENARIOS = {
         },
         detail: {
           en: 'As preprints and codebases absorb unlabeled synthetic errors, independent checkers (Lean proofs, physical metrology labs) uncover high-profile non-reproducible claims, shifting regulation to provenance and control.',
-          zh: '由于大量科研预印本、代码仓库与商业数据混入未标注的 AI 合成误差，独立复核机构（如研究工作台所强调的 Lean 语义审计与湿实验独立复测）发现部分高调发表的发现无法在独立设备上重现，监管重心全面转向“溯源与可控”。',
+          zh: '由于大量科研预印本、代码仓库与商业数据混入未标注的 AI 合成误差，独立复核机构（通过 Lean 4 形式化语义审计与第三方湿实验独立复测）发现部分高调发表的发现无法在独立设备上重现，监管重心全面转向“溯源与可控”。',
         },
       },
       {
@@ -807,8 +807,8 @@ export const SCENARIOS = {
         label: { en: 'Auditing the Verifiers', zh: '复核工具本身也需审计' },
         value: { en: 'Formal Tooling Cost', zh: '形式化验证基建成本' },
         implication: {
-          en: 'Workbench 07/08 notes even Lean checkers have had soundness bugs; independent verification demands sustained human expertise.',
-          zh: '工作台 07/08 指出 Lean 等证明检查器本身曾暴露过缺陷；独立核验需要持续的人类专家与跨工具冗余，无法零成本自动化。',
+          en: 'Formal methods caveat: even Lean proof checkers require kernel audits; independent verification demands sustained human expertise.',
+          zh: '形式化边界警示：即便 Lean 等证明检查器本身也曾暴露内核边缘缺陷；独立核验仍依赖人类专家与跨工具冗余，无法零成本自动化。',
         },
       },
       {

@@ -21,7 +21,7 @@ export function computeMultiverse(
     customCpt = {},
   } = {}
 ) {
-  const effectiveBaseline = baselineReferenceProbs || getPackDefaultProbs(pack);
+  const effectiveBaseline = baselineReferenceProbs || {};
 
   const baselineInference = runBayesianInference(pack, {
     baseMarginals: effectiveBaseline,

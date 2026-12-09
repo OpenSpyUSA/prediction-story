@@ -287,53 +287,51 @@ export const JOINT_FORECAST_DEFS = [
 export const PRESET_SCENARIOS = [
   {
     id: 'baseline',
-    name: { en: 'Dec 2026 Baseline', zh: '2026-12 贝叶斯基准' },
+    name: { en: 'Market Consensus', zh: '市场共识基准' },
     subtitle: {
-      en: '64-state DAG calibrated to live market odds',
-      zh: '基于 64 态因果网络与当前预测市场校准赔率',
+      en: 'Live synced priors · see the Bifurcation Paradox',
+      zh: '当前市场先验 · 呈现 55% 突破率下的“分岔悖论”',
     },
     probs: {},
     locks: {},
   },
   {
     id: 'grid_crunch',
-    name: { en: '2027 Grid & Split Crunch', zh: '2027 电网与脱钩双紧缩' },
+    name: { en: 'What if AGI hits, but grids choke?', zh: '若 AI 突破，但地面电网锁死？' },
     subtitle: {
-      en: 'Transformer delays + zero US–CN treaty',
-      zh: '变压器与并网排队卡死地面扩张，美中条约归零',
+      en: 'Lock M1=YES, M2=YES, M4=NO → Switchboard War',
+      zh: '锁定 M1=YES, M2=YES, M4=NO → 配电盘战争爆发',
     },
-    probs: {
-      M2_POWER_WALL: 0.88,
-      M3_US_CN_SPLIT: 0.92,
-      M4_ORBITAL_REUSE: 0.15,
+    probs: {},
+    locks: {
+      M1_AGI_DISCOVERY: 1,
+      M2_POWER_WALL: 1,
+      M4_ORBITAL_REUSE: 0,
     },
-    locks: {},
   },
   {
     id: 'orbital_leap',
-    name: { en: 'Starship & R&D Breakout', zh: '星舰全复用与科研跃迁' },
+    name: { en: 'What if Starship cracks orbital power?', zh: '若星舰跑通轨道离岸算力？' },
     subtitle: {
-      en: 'AI R&D loop + orbital arrays bypass Earth grid',
-      zh: 'AI 自主科研闭环 + 星舰高频离地节点打通绕墙',
+      en: 'Lock M1=YES & M4=YES → LEO bypasses Earth grids',
+      zh: '锁定 M1=YES & M4=YES → 百兆瓦算力迁入近地轨道',
     },
     probs: {
-      M1_AGI_DISCOVERY: 0.84,
-      M4_ORBITAL_REUSE: 0.78,
-      M6_PUBLIC_COMPACT: 0.22,
+      M6_PUBLIC_COMPACT: 0.24,
     },
-    locks: {},
+    locks: {
+      M1_AGI_DISCOVERY: 1,
+      M4_ORBITAL_REUSE: 1,
+    },
   },
   {
     id: 'capex_winter',
-    name: { en: 'AI Capex Winter', zh: 'AI 资本开支泡沫退潮' },
+    name: { en: 'What if AI scaling stalls pre-2030?', zh: '若 2030 前自主科研闭环落空？' },
     subtitle: {
-      en: 'Lock M1=NO; $100B+ compute leases reprice',
-      zh: '锁定自主闭环落空（M1=NO），千亿基建长约触发信用重估',
+      en: 'Lock M1=NO → W1–W4 collapse; $600B debt reprices',
+      zh: '锁定 M1=NO → 四条突破支线归零，算力长约重估',
     },
-    probs: {
-      M2_POWER_WALL: 0.75,
-      M6_PUBLIC_COMPACT: 0.25,
-    },
+    probs: {},
     locks: { M1_AGI_DISCOVERY: 0 },
   },
 ];

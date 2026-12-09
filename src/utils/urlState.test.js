@@ -154,6 +154,21 @@ describe('All 3 Story Packs bilingual schema integrity', () => {
         expect(art.excerpt.zh).toBeTruthy();
         expect(art.keyFigure.value).toBeTruthy();
       }
+
+      const serialized = JSON.stringify({
+        manifest: pack.manifest,
+        markets: pack.marketsSnapshot,
+        scenarios: pack.scenarios,
+        actors: pack.actors,
+        sensors: pack.evidenceSensors,
+      });
+      expect(serialized).not.toMatch(/Workbench|工作台|H0[1-9]/);
+      for (const m of [
+        ...pack.marketsSnapshot.markets,
+        ...pack.marketsSnapshot.collapsedMarkets,
+      ]) {
+        expect(m.url).not.toMatch(/^https:\/\/(polymarket\.com|manifold\.markets|www\.metaculus\.com|www\.tsmc\.com)\/$/);
+      }
     }
   });
 });

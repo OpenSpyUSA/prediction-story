@@ -10,36 +10,37 @@
 
 ---
 
-![Prediction Story v4.0 Observatory Star-Map & Time-Collapse Scrubber](docs/assets/preview-en.png)
+![Prediction Story Observatory Star-Map](docs/assets/preview-en.png)
 
-## Why Prediction Story?
+## The Bifurcation Paradox: Why Isolated Odds Mislead You
 
-**Prediction markets** (Polymarket, Metaculus, Kalshi) are incredible at pricing **isolated binary questions**:
-- *"Will AI cross autonomous R&D loops before 2030?"*
-- *"Will the 2028 US Election & 10Y Treasury term premium trigger a Fed pivot?"*
-- *"How do Taiwan Strait chokepoints, EUV independence, and non-Taiwan fabs re-weight global compute?"*
+Open Polymarket, Metaculus, or Manifold today and look at **Autonomous AI R&D before 2030 (`M1`)**: markets give it a **~55% majority chance**.
 
-**The problem:** Reality doesn't resolve questions one by one in a vacuum. When AI R&D speeds up (`M1`), terrestrial power grid bottlenecks (`M2`) intensify; when grids bottleneck under US–China decoupling (`M3`), capital floods into orbital compute (`M4`); and if `M1` solves protein/scaffold loops, regenerative medicine (`M5`) jumps from 24% to 55%.
+Yet if you wire `M1` together with terrestrial power-grid bottlenecks (`M2`), US–China decoupling (`M3`), Starship orbital arrays (`M4`), regenerative medicine (`M5`), and compute-tax compacts (`M6`) inside an exact **64-state Causal Bayesian Network**, something counter-intuitive happens:
 
-**They are Prediction Market. We are Prediction Story.**
-Instead of staring at disconnected odds, Prediction Story connects live market priors into a **pack-agnostic 64-state Causal Bayesian Network**, enumerating every joint future ($2^6 = 64$ atomic worlds) across **3 built-in real-world Story Packs** and mapping them to falsifiable scenarios, historical evolution curves, primary-document artifacts from the future, quantitative physical constraints, and real actors.
+> **Even when AI R&D has a 55% edge, the #1 single most probable world in 2030 is still *W5: The Capex Winter* (~30.8%)—beating every single breakthrough timeline.**
 
-| Dimension | Prediction Market | Prediction Story v4.0 |
+**Why?** Because technological stagnation (`¬M1`, 45%) funnels probability mass into just **2 outcomes** (`W5` debt repricing vs. `W6` regulated enclaves), whereas an AI breakthrough (`M1`, 55%) **splinters across 4 violently different physical and political choke points** (`W1` Orbital Concession, `W2` Compute Compact, `W3` Switchboard Grid War, `W4` Stratified Regeneration).
+
+**Prediction markets price isolated numbers. Prediction Story computes the parallel worlds they actually imply.**
+Lock `M1 → YES` on the console and watch `W5` collapse to `0.0%` instantaneously; or lock downstream `M5 (Bio-Regeneration) → YES` and watch **Backward Bayesian Inference** force upstream `M1` from **55% → 73% (+18%)**.
+
+| Dimension | Prediction Market | Prediction Story |
 | :--- | :--- | :--- |
-| **Unit of output** | Isolated `YES/NO` contract prices | **Joint world-line distribution** across 64 atomic states ($\Sigma = 100\%$) |
-| **Observatory Star-Map** | Static order-book tables | **Astronomical coordinate canvas**, luminous probability particles & full-lineage hover focus |
-| **Time Dimension** | Single point-in-time odds | **Probability Evolution & Time-Collapse Scrubber** (`2025-11` W0 decay → `NOW` → `2030 Sim`) |
-| **Future Realism** | Dry probabilities only | **21 Institutional Artifacts from the Future** (*The Economist*, *FOMC*, *TSMC*, *FERC*) |
-| **Social Duel** | None | **You vs. Friend vs. Market** 3-way blind challenge + KL divergence + `1200×630` PNG |
-| **Feed hygiene** | Noisy proxy odds mixed together | **Strict `LIVE` vs `LIVE REF` split** + daily `public/markets-history.json` archive |
+| **Output** | Isolated `YES/NO` contract prices | **Joint 64-state distribution** ($\Sigma = 100\%$) across 3 real-world Story Packs |
+| **Causal Math** | Disconnected order books | **Pure Judea-Pearl DAG** — forward & backward conditioning + editable `CAUSAL_CPT` |
+| **Time Axis** | Point-in-time snapshot | **Historical W0 Collapse Replay (`2025-11 → NOW`) + Date-Gated MAP Resolution (`2028 → 2031`)** |
+| **Future Realism** | Dry tickers | **21 Institutional Artifacts from the Future** (*The Economist*, *FOMC*, *TSMC*, *FERC*) |
+| **Social Hook** | None | **You vs. Friend vs. Market** 3-way blind challenge (`?ch=...`) + KL divergence + `1200×630` PNG |
+| **Data Hygiene** | Noisy proxies lumped together | **Strict `LIVE` vs `LIVE REF` split** + daily `public/markets-history.json` archive |
 
 ---
 
 ## Core Capabilities
 
-1. **Observatory Artpiece Star-Map + Time-Collapse Scrubber (`src/engine/timeline.js`)**
-   - Watch historical falsified branches (e.g., `W0 2026 AGI Miracle` peaking at `24.0%`, `W0 2026 Hard Landing` at `38.0%`) decay smoothly to `0.0%`, replay `NOW`, and simulate future evidence accumulation (`2027 Sim` → `2028 Sim` → `2030 Sim`) with strict Bayesian conservation (`Σ = 100%`).
-   - Animated light-particles travel proportionally to edge weight along the astronomical Bezier graph; hovering any Regime or World illuminates its causal lineage across the observatory.
+1. **Observatory Star-Map + Date-Gated Time-Collapse Scrubber (`src/engine/timeline.js`)**
+   - Replay how falsified 2026 branches (`W0 2026 AGI Miracle` peaking at `24.0%`, `W0 2026 Hard Landing` at `38.0%`) decayed to `0.0%` by December 2026, or step through **Date-Gated MAP Resolution Gates** (`2028 Gate → 2029 Gate → 2031 Resolved`) where variables settle chronologically by their real `resolutionDate` via exact Bayesian conditioning.
+   - Luminous probability particles flow along astronomical Bezier curves proportional to branch weight; hovering any node illuminates its full causal lineage.
 
 2. **Three Built-In Real-World Story Packs (`src/packs/`)**
    - **Pack 1 — AI, Energy, Space & Bio-Regeneration (`2026–2033`)**: Tracks compute scaling, HV transformer walls, US–China tech decoupling, Starship orbital arrays, immune-evasive cell/organ regeneration, and automated-capital compacts (`W0`–`W6`).

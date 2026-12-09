@@ -3,18 +3,18 @@ export const EVIDENCE_SENSORS = [
     id: 'E01',
     code: 'E01',
     window: '2027 Q1–Q4',
-    category: { en: 'Grid & Compute Infra (H01)', zh: '电力与算力基建（H01）' },
+    category: { en: 'Grid & Compute Infra', zh: '电力与算力基建' },
     title: {
       en: 'Hyperscale data centers delayed primarily by grid interconnection & transformers',
       zh: '北美/欧洲超大型算力项目因并网与变压器交期大规模延期',
     },
     criterion: {
-      en: 'Of 10 pre-registered hyperscale compute projects (H01), ≥6 disclose delays attributed primarily to grid interconnection, substations, or HV transformers rather than chips.',
-      zh: '工作台 H01 追踪的 10 个大型公开算力项目中，≥6 个披露延期主要归因于并网排期、变电站或高压变压器交期，而非芯片供货。',
+      en: 'Across major tracked US/EU 500MW+ compute campuses, ≥60% disclose delays attributed primarily to grid interconnection, substations, or HV transformers rather than chips.',
+      zh: '北美与欧洲公开追踪的百兆瓦级大型算力园区中，≥60% 披露延期主要归因于并网排期、变电站或高压变压器交期，而非芯片供货。',
     },
     workbenchRef: {
-      en: 'Workbench H01 · Blackstone/QTS Grid Queue',
-      zh: '研究工作台 H01 · Blackstone/QTS 并网观测',
+      en: 'LBNL Queued Up & PJM/ERCOT Filings',
+      zh: 'LBNL 并网报告与 PJM/ERCOT 队列数据',
     },
     impacts: [
       { marketId: 'M2_POWER_WALL', lrConfirm: 2.8, lrFalsify: 0.42 },
@@ -25,18 +25,18 @@ export const EVIDENCE_SENSORS = [
     id: 'E02',
     code: 'E02',
     window: '2027–2028',
-    category: { en: 'AI for Science Loop (H02)', zh: 'AI for Science 闭环（H02）' },
+    category: { en: 'AI for Science Loop', zh: 'AI for Science 闭环' },
     title: {
       en: 'AI-discovered materials/molecules pass independent replication & cost drop',
       zh: 'AI 材料或分子发现项目完成跨实验室独立复现并降本',
     },
     criterion: {
-      en: 'At least 3 of 10 registered AI discovery projects (H02) achieve independent cross-lab physical replication AND real end-to-end synthesis cost reduction vs. baseline.',
-      zh: '工作台 H02 预登记项目中有 ≥3 个由非原团队独立复现成功，且证明全流程合成/制造总成本较传统基线实质下降。',
+      en: 'At least 3 major AI-discovered material or molecule candidates achieve independent cross-lab physical replication AND real end-to-end synthesis cost reduction vs. baseline.',
+      zh: '至少 3 个头部 AI 材料或分子发现项目由非原团队独立湿实验复现成功，且证明全流程合成/制造总成本较传统基线实质下降。',
     },
     workbenchRef: {
-      en: 'Workbench H02 · AlphaEvolve / Material Loop',
-      zh: '研究工作台 H02 · AlphaEvolve / 材料闭环追踪',
+      en: 'Epoch AI & Wet-Lab Replication Audits',
+      zh: 'Epoch AI 与跨实验室独立复现基准',
     },
     impacts: [
       { marketId: 'M1_AGI_DISCOVERY', lrConfirm: 3.1, lrFalsify: 0.45 },
@@ -57,8 +57,8 @@ export const EVIDENCE_SENSORS = [
       zh: '出现经独立核验（如 Lean 形式化或第三方湿实验平台）认可的、由 AI 代理自主提出并完成迭代的重大数学定理或新器件工艺。',
     },
     workbenchRef: {
-      en: 'Workbench 07/08 · Math & Physical Control',
-      zh: '工作台 07/08 · 数学与物理实机控制',
+      en: 'Lean 4 Formal Verification & Lab Telemetry',
+      zh: 'Lean 4 形式化证明与实机控制核验',
     },
     impacts: [{ marketId: 'M1_AGI_DISCOVERY', lrConfirm: 3.4, lrFalsify: 0.48 }],
   },
@@ -66,18 +66,18 @@ export const EVIDENCE_SENSORS = [
     id: 'E04',
     code: 'E04',
     window: '2027–2028',
-    category: { en: 'US–China Decoupling (H03)', zh: '中美供应链脱钩（H03）' },
+    category: { en: 'US–China Decoupling', zh: '中美供应链脱钩' },
     title: {
       en: 'Major buyers shift procurement within 180 days of new export controls',
       zh: '新一轮算力/特种材料出口管制后 180 天内多国采购切换',
     },
     criterion: {
-      en: 'Workbench H03 triggers: within 180 days of new controls, ≥2 independent buyers disclose binding alternative qualification or non-single-source chains.',
-      zh: '工作台 H03 触发：管制落地 180 天内 ≥2 个跨国大型采购方披露转向独立替代加工链或非单一来源认证，且无美中双边缓和条约迹象。',
+      en: 'Within 180 days of new export controls, ≥2 major cross-border buyers disclose binding alternative qualification or non-single-source chains.',
+      zh: '新一轮出口管制落地 180 天内，≥2 个跨国大型采购方披露转向独立替代加工链或非单一来源认证，且无美中双边缓和条约迹象。',
     },
     workbenchRef: {
-      en: 'Workbench H03 · Critical Minerals & ASML/TSMC',
-      zh: '研究工作台 H03 · 关键矿物与 ASML/TSMC 网络',
+      en: 'US BIS Rulings & IEA Critical Minerals',
+      zh: 'BIS 出口管制与 IEA 关键矿物追踪',
     },
     impacts: [
       { marketId: 'M3_US_CN_SPLIT', lrConfirm: 2.9, lrFalsify: 0.36 },
@@ -98,8 +98,8 @@ export const EVIDENCE_SENSORS = [
       zh: '同一助推器与飞船在 30 天内实现无大修快速复飞，同时完成百吨级在轨推进剂转移测试（对应 Metaculus #41142 实证延伸）。',
     },
     workbenchRef: {
-      en: 'Workbench 03 · SpaceX Launch & Orbital Infra',
-      zh: '工作台 03 · SpaceX 运载与轨道能源链路',
+      en: 'FAA / SpaceX Flight Cadence & Metaculus #41142',
+      zh: 'FAA 发射记录与 Metaculus #41142',
     },
     impacts: [{ marketId: 'M4_ORBITAL_REUSE', lrConfirm: 3.6, lrFalsify: 0.35 }],
   },
@@ -117,8 +117,8 @@ export const EVIDENCE_SENSORS = [
       zh: '公开轨道示范载荷验证 400K 级高可靠辐射排热板在轨稳定运行 ≥12 个月，且出现带有明确交付条款的商业轨道计算融资合同。',
     },
     workbenchRef: {
-      en: 'Workbench 03 · 2450 m²/MW Solar & 766 m²/MW Radiator',
-      zh: '工作台 03 · 2450 m²/MW 电池翼 & 766 m²/MW 辐射散热',
+      en: 'Stefan–Boltzmann 400K Radiator & Solar Telemetry',
+      zh: '斯特藩-玻尔兹曼 400K 辐射散热与在轨遥测',
     },
     impacts: [{ marketId: 'M4_ORBITAL_REUSE', lrConfirm: 3.2, lrFalsify: 0.42 }],
   },
@@ -136,8 +136,8 @@ export const EVIDENCE_SENSORS = [
       zh: '在 2026 年 12 例胰岛试验基础上，低免疫原性修饰细胞或组织工程移植物在免强免疫抑制条件下取得多中心两年以上稳定功能结局。',
     },
     workbenchRef: {
-      en: 'Workbench 06 · Islets, Myocardium & In-Vivo Editing',
-      zh: '研究工作台 06 · 胰岛/心肌与体内编辑追踪',
+      en: 'FDA CBER / Vertex VX-880 Clinical Registries',
+      zh: 'FDA CBER 与干细胞临床随访登记库',
     },
     impacts: [{ marketId: 'M5_BIO_REGEN', lrConfirm: 3.5, lrFalsify: 0.38 }],
   },
@@ -155,8 +155,8 @@ export const EVIDENCE_SENSORS = [
       zh: 'FDA/EMA/NMPA 因远期不可逆基质纤维化、免疫异常或致瘤信号，对头部商业再生医学管线发出临床暂停（Clinical Hold）。',
     },
     workbenchRef: {
-      en: 'Workbench 06 · Functional Recovery vs. Long-Term Risk',
-      zh: '工作台 06 · 局部功能恢复 vs 长期安全风险',
+      en: 'FDA / EMA Clinical Hold Bulletins',
+      zh: 'FDA / EMA 临床安全与暂停通告',
     },
     impacts: [{ marketId: 'M5_BIO_REGEN', lrConfirm: 0.32, lrFalsify: 1.85 }],
   },
@@ -193,8 +193,8 @@ export const EVIDENCE_SENSORS = [
       zh: '北美或欧洲超大规模算力基建专项债利差走阔超 250 bps，至少两家头部租户推迟扩张并重谈十年期算力租约。',
     },
     workbenchRef: {
-      en: 'Workbench 02 · Financing vs. Realized Capacity',
-      zh: '工作台 02 · 资本动员、再融资与实际产能三本账',
+      en: 'S&P / Moody\'s Data-Center CMBS Spreads',
+      zh: '标普/穆迪数据中心项目债利差追踪',
     },
     impacts: [
       { marketId: 'M1_AGI_DISCOVERY', lrConfirm: 0.36, lrFalsify: 1.9 },
@@ -215,8 +215,8 @@ export const EVIDENCE_SENSORS = [
       zh: '官方采购与监管细则正式规定医院、电网与精密制造不得仅依赖不可审计黑箱云模型，必须保留离线可控且可人工接管的独立链路。',
     },
     workbenchRef: {
-      en: 'Workbench 01/07 · EU/JP Resilience & Lean Audit',
-      zh: '工作台 01/07 · 德日荷欧制度防线与 Lean 审计',
+      en: 'EU AI Office & METI Critical Infra Rules',
+      zh: '欧盟 AI 办公室与日本经产省关键设施采购规范',
     },
     impacts: [
       { marketId: 'M6_PUBLIC_COMPACT', lrConfirm: 2.3, lrFalsify: 0.58 },

@@ -19,7 +19,7 @@
         "en": "Between 2027 and 2029, does a kinetic military clash, maritime quarantine, or acute shipping blockade erupt in the Taiwan Strait?",
         "zh": "2027–2029 年间，台海是否爆发急性海上封锁、海上检疫或实质军事冲突升级？"
       },
-      "url": "https://polymarket.com/",
+      "url": "https://polymarket.com/predictions/geopolitics",
       "manifoldSearch": {
         "terms": ["China Taiwan 2027", "China invade Taiwan 2028", "Taiwan blockade"],
         "mustMatch": "(China|Taiwan).*(invade|blockade|clash|war|military).*(2027|2028|2029|2030)",
@@ -58,6 +58,13 @@
         "zh": "2030 年前，中国本土半导体链能否在不依赖 ASML EUV 维保的前提下实现 <7nm 逻辑与高端封装商业良率？"
       },
       "url": "https://www.metaculus.com/questions/20466/",
+      "manifoldSearch": {
+        "terms": ["China semiconductor 2030", "SMIC Huawei chip", "China EUV lithography"],
+        "mustMatch": "(China|Chinese|SMIC|Huawei).*(chip|semiconductor|EUV|lithography|nm).*(2027|2028|2029|2030)",
+        "excludeMatch": "(before 2026|2024|2025)",
+        "minBettors": 10,
+        "searchInvert": false
+      },
       "snapshotProbability": 0.42,
       "snapshotDate": "2026-12-08",
       "resolutionDate": "2030-12-31",
@@ -88,8 +95,15 @@
         "en": "By 2030, do fabs in the US, Japan, and Europe deliver >25% of global leading-edge (<3nm) logic and CoWoS-equivalent packaging outside Taiwan?",
         "zh": "2030 年前，美国、日本与欧洲晶圆厂能否承担全球 25% 以上的 <3nm 先进制程与同级先进封装产能？"
       },
-      "url": "https://www.tsmc.com/",
-      "snapshotProbability": 0.38,
+      "url": "https://investor.tsmc.com/english/quarterly-results",
+      "manifoldSearch": {
+        "terms": ["TSMC Arizona", "Intel Foundry 2028", "US semiconductor manufacturing"],
+        "mustMatch": "(TSMC|Intel|fab|semiconductor).*(Arizona|US|Japan|2nm|3nm|2027|2028|2029|2030)",
+        "excludeMatch": "(before 2026|2024|2025|stock price)",
+        "minBettors": 10,
+        "searchInvert": false
+      },
+      "snapshotProbability": 0.382,
       "snapshotDate": "2026-12-08",
       "resolutionDate": "2030-12-31",
       "resolved": null,
@@ -119,7 +133,14 @@
         "en": "By 2029, do the US, Netherlands, and Japan enforce near-total freezes on installed DUV/EUV maintenance, EDA updates, and HBM exports to China?",
         "zh": "2029 年前，美荷日是否落地针对存量设备维保、EDA 更新与 HBM 存储芯片的近乎全面封锁？"
       },
-      "url": "https://www.asml.com/",
+      "url": "https://www.asml.com/en/investors",
+      "manifoldSearch": {
+        "terms": ["ASML China export", "US China chip ban", "NVIDIA China ban"],
+        "mustMatch": "(ASML|chip|semiconductor|NVIDIA|EUV).*(China|ban|export|embargo|control)",
+        "excludeMatch": "(before 2026|2024|2025)",
+        "minBettors": 10,
+        "searchInvert": false
+      },
       "snapshotProbability": 0.50,
       "snapshotDate": "2026-12-08",
       "resolutionDate": "2029-12-31",
@@ -145,19 +166,26 @@
         "en": "Mineral & Chem Shock",
         "zh": "关键矿物反制冲击"
       },
-      "platform": "IEA + Workbench H03",
+      "platform": "IEA Critical Minerals",
       "question": {
         "en": "By 2030, do Chinese export halts on refined gallium, germanium, rare earths, or battery precursors cause acute global non-defense manufacturing disruptions?",
         "zh": "2030 年前，针对精炼镓、锗、稀土与电池前驱体的出口反制是否引发全球工业制造实质性供应断层？"
       },
-      "url": "https://www.iea.org/",
-      "snapshotProbability": 0.36,
+      "url": "https://www.iea.org/topics/critical-minerals",
+      "manifoldSearch": {
+        "terms": ["China rare earth ban", "gallium export China", "China critical minerals"],
+        "mustMatch": "(China).*(rare earth|gallium|germanium|mineral|tariff|embargo)",
+        "excludeMatch": "(before 2026|2024|2025)",
+        "minBettors": 10,
+        "searchInvert": false
+      },
+      "snapshotProbability": 0.356,
       "snapshotDate": "2026-12-08",
       "resolutionDate": "2030-12-31",
       "resolved": null,
       "researchBasis": {
-        "en": "Grounded in IEA Global Critical Minerals Outlook 2026 and Workbench H03 procurement-switch tracking.",
-        "zh": "基于 IEA 2026 关键矿产报告与研究工作台 H03 跨国采购替代认证周期追踪。"
+        "en": "Grounded in IEA Global Critical Minerals Outlook (>80% Chinese refining share in gallium/rare earths) and BIS dual-use supply-switch lead times.",
+        "zh": "基于 IEA 全球关键矿产展望（精炼镓与稀土加工占比超 80%）及跨国晶圆厂特种材料替代认证周期。"
       },
       "drivesWorlds": {
         "en": "Determines whether R2 becomes a brutal Resource Attrition War (W3) vs. Parallel Cold War (W4).",
@@ -181,8 +209,15 @@
         "en": "Through 2031, do Washington, Beijing, and Tokyo maintain functional crisis hotlines and stable deterrence keeping Strait shipping open?",
         "zh": "2031 年前，中美与区域各方能否维持有效危机热线与威慑均衡，确保海峡航运与晶圆供应链不中断？"
       },
-      "url": "https://www.metaculus.com/",
-      "snapshotProbability": 0.62,
+      "url": "https://www.metaculus.com/questions/4958/",
+      "manifoldSearch": {
+        "terms": ["China Taiwan war 2030", "Taiwan invasion before 2030"],
+        "mustMatch": "(China|Taiwan).*(invade|war|blockade).*(2029|2030|2031)",
+        "excludeMatch": "(before 2026|2025|2026)",
+        "minBettors": 20,
+        "searchInvert": true
+      },
+      "snapshotProbability": 0.607,
       "snapshotDate": "2026-12-08",
       "resolutionDate": "2031-01-01",
       "resolved": null,
@@ -213,7 +248,7 @@
         "en": "Will China launch a military invasion of Taiwan before December 31, 2026?",
         "zh": "2026 年 12 月 31 日前是否发生台海全面军事入侵？"
       },
-      "url": "https://polymarket.com/",
+      "url": "https://polymarket.com/predictions/geopolitics",
       "snapshotProbability": 0.0,
       "peakProbability": 0.12,
       "snapshotDate": "2026-12-08",

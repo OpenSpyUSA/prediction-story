@@ -255,7 +255,7 @@ export async function probeMarketLive(market, env = process.env) {
   if (attempts.length === 0) {
     return {
       ...baseResult,
-      note: 'Workbench structural prior (snapshot)',
+      note: 'Calibrated structural prior (snapshot)',
     };
   }
 

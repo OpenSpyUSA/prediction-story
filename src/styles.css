@@ -163,7 +163,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: 245px;
+  max-width: 295px;
   min-width: 0;
   overflow: hidden;
   padding: 5px 10px;
@@ -248,14 +248,14 @@ a:hover {
   width: 100%;
   max-width: 1520px;
   margin: 0 auto;
-  padding: 20px 24px 36px;
+  padding: 12px 20px 32px;
 }
 
 /* Star-map + What-if Split Layout */
 .map-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 390px;
-  gap: 20px;
+  gap: 16px;
   align-items: start;
 }
 
@@ -263,10 +263,10 @@ a:hover {
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
-  padding: 18px 20px;
+  padding: 13px 16px 16px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .stage-header {
@@ -277,10 +277,15 @@ a:hover {
   gap: 12px;
 }
 
+.stage-header-compact {
+  align-items: center;
+  gap: 10px;
+}
+
 .stage-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.18rem;
   font-weight: 700;
 }
 
@@ -340,8 +345,10 @@ a:hover {
 
 .multiverse-svg {
   width: 100%;
+  max-height: 445px;
   height: auto;
   display: block;
+  margin: 0 auto;
 }
 
 .svg-node {
@@ -357,9 +364,9 @@ a:hover {
 .selected-preview {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
-  padding: 16px 18px;
+  padding: 12px 15px;
   border-radius: 12px;
   background: var(--bg-panel-elevated);
   border: 1px solid var(--border-subtle);
@@ -1768,10 +1775,10 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-  padding: 10px 14px;
-  border-radius: 14px;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 7px 12px;
+  border-radius: 12px;
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
 }
@@ -1860,11 +1867,18 @@ a:hover {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin: 0 0 12px;
-  padding: 10px 13px;
-  border-radius: 11px;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
   background: rgba(56, 189, 248, 0.06);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow: inset 3px 0 0 var(--accent-market);
+}
+
+.live-dispatch.is-paradox {
+  background: rgba(245, 183, 73, 0.065);
+  border-color: rgba(245, 183, 73, 0.32);
+  box-shadow: inset 3px 0 0 var(--accent-mainstream);
 }
 
 .dispatch-badge {
@@ -1875,17 +1889,23 @@ a:hover {
   padding: 3px 8px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 700;
   color: var(--accent-market);
   background: rgba(56, 189, 248, 0.14);
   border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
+.dispatch-badge.is-amber {
+  color: var(--accent-mainstream);
+  background: rgba(245, 183, 73, 0.15);
+  border-color: rgba(245, 183, 73, 0.42);
+}
+
 .dispatch-text {
   margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.5;
+  font-size: 0.8rem;
+  line-height: 1.48;
   color: var(--text-primary);
 }
 
