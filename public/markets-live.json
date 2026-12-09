@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-09T05:54:18.055Z",
+  "fetchedAt": "2026-12-09T05:55:14.118Z",
   "snapshotDate": "2026-12-08T18:55:00-08:00",
-  "liveCount": 6,
+  "liveCount": 4,
   "totalCount": 6,
   "markets": [
     {
@@ -21,66 +21,66 @@
       "id": "M2_POWER_WALL",
       "code": "M2",
       "snapshotProbability": 0.638,
-      "liveProbability": 0.1674,
-      "effectiveProbability": 0.1674,
-      "status": "live",
-      "sourceUsed": "Manifold Live Search",
-      "matchedQuestion": "Will there be over 1 GW of data center on the moon by EOY 2032?",
-      "matchedUrl": "https://manifold.markets/VincentCate/will-there-be-over-1-gw-of-data-cen",
-      "bettors": 31,
-      "note": "Manifold Live Search (31 traders): Will there be over 1 GW of data center on the moon by EOY 2032?"
+      "liveProbability": null,
+      "effectiveProbability": 0.638,
+      "status": "snapshot",
+      "sourceUsed": "local-snapshot",
+      "matchedQuestion": null,
+      "matchedUrl": null,
+      "bettors": null,
+      "note": "Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
     },
     {
       "id": "M3_US_CN_SPLIT",
       "code": "M3",
       "snapshotProbability": 0.76,
-      "liveProbability": 0.1185,
-      "effectiveProbability": 0.1185,
-      "status": "live",
-      "sourceUsed": "Manifold Live Search",
-      "matchedQuestion": "Will China reinstate or enforce export restrictions on gallium after current suspension expires in Nov?",
-      "matchedUrl": "https://manifold.markets/MikhailTal/will-china-reinstate-or-enforce-exp",
-      "bettors": 46,
-      "note": "Manifold Live Search (46 traders): Will China reinstate or enforce export restrictions on gallium after current suspension expires in Nov?"
+      "liveProbability": null,
+      "effectiveProbability": 0.76,
+      "status": "snapshot",
+      "sourceUsed": "local-snapshot",
+      "matchedQuestion": null,
+      "matchedUrl": null,
+      "bettors": null,
+      "note": "Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
     },
     {
       "id": "M4_ORBITAL_REUSE",
       "code": "M4",
       "snapshotProbability": 0.339,
-      "liveProbability": 0.0347,
-      "effectiveProbability": 0.0347,
+      "liveProbability": 0.01,
+      "effectiveProbability": 0.01,
       "status": "live",
       "sourceUsed": "Manifold Live Search",
-      "matchedQuestion": "Will SpaceX send a Starship to Mars before 2028?",
-      "matchedUrl": "https://manifold.markets/IsaacKing/will-spacex-send-a-starship-to-mars",
-      "bettors": 175,
-      "note": "Manifold Live Search (175 traders): Will SpaceX send a Starship to Mars before 2028?"
+      "matchedQuestion": "[ACX 2026] Will SpaceX successfully refuel a Starship in orbit during 2026?",
+      "matchedUrl": "https://manifold.markets/DaftPunkRock/acx-2026-will-spacex-successfully-r",
+      "bettors": 64,
+      "note": "Manifold Live Search (64 traders): [ACX 2026] Will SpaceX successfully refuel a Starship in orbit during 2026?"
     },
     {
       "id": "M5_BIO_REGEN",
       "code": "M5",
       "snapshotProbability": 0.42,
-      "liveProbability": 0.6012,
-      "effectiveProbability": 0.6012,
+      "liveProbability": 0.0952,
+      "effectiveProbability": 0.0952,
       "status": "live",
       "sourceUsed": "Manifold Live Search",
-      "matchedQuestion": "Will a therapy that substantially slows down or reverses the aging process in humans be developed before 2040?",
-      "matchedUrl": "https://manifold.markets/MatthewBarnett/will-a-therapy-that-substantially-s",
-      "bettors": 27,
-      "note": "Manifold Live Search (27 traders): Will a therapy that substantially slows down or reverses the aging process in humans be developed before 2040?"
+      "matchedQuestion": "By 2030, will there be a cure to aging?",
+      "matchedUrl": "https://manifold.markets/DanielKilian/by-2030-will-there-be-a-cure-to-agi",
+      "bettors": 406,
+      "note": "Manifold Live Search (406 traders): By 2030, will there be a cure to aging?"
     },
     {
       "id": "M6_PUBLIC_COMPACT",
       "code": "M6",
       "snapshotProbability": 0.362,
-      "liveProbability": 0.8115,
-      "effectiveProbability": 0.8115,
+      "liveProbability": 0.1369,
+      "effectiveProbability": 0.1369,
       "status": "live",
       "sourceUsed": "Manifold Live Search",
-      "matchedQuestion": "If AI safety is divided by left/right politics in the next 5 years, will the left be more pro-regulation than the right?",
-      "matchedUrl": "https://manifold.markets/NathanNguyen/if-ai-safety-is-divided-by-leftrigh",
-      "bettors": 100,
-      "note": "Manifold Live Search (100 traders): If AI safety is divided by left/right politics in the next 5 years, will the left be more pro-regulation than the right?"
+      "matchedQuestion": "Will universal basic income be introduced in the U.S. by 2030?",
+      "matchedUrl": "https://manifold.markets/YakshBirla/will-universal-basic-income-be-intr",
+      "bettors": 36,
+      "note": "Manifold Live Search (36 traders): Will universal basic income be introduced in the U.S. by 2030?"
     }
   ]
 }
