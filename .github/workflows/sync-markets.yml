@@ -34,11 +34,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$(git status --porcelain public/markets-live.json)" ]; then
+          if [ -n "$(git status --porcelain public/markets-live.json public/markets-history.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add public/markets-live.json
-            git commit -m "chore(markets): sync live prediction market feed"
+            git add public/markets-live.json public/markets-history.json
+            git commit -m "chore(markets): sync live prediction market feed and history"
             git push
             gh workflow run deploy.yml
           else

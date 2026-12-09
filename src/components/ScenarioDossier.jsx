@@ -8,6 +8,10 @@ import {
   CheckCircle2,
   XCircle,
   Gauge,
+  Newspaper,
+  Copy,
+  Check,
+  FileCode,
 } from 'lucide-react';
 import { pickText, t } from '../i18n/ui.js';
 
@@ -24,14 +28,42 @@ export default function ScenarioDossier({
   onSetEvidence,
 }) {
   const [paperTheme, setPaperTheme] = useState(false);
+  const [copiedMode, setCopiedMode] = useState(null);
 
   const scenarios = pack?.scenarios || {};
   const actors = pack?.actors || [];
+  const artifacts = pack?.artifacts || {};
   const worldSensorLinks = pack?.worldSensorLinks || {};
 
   const world =
     multiverse.allWorlds.find((w) => w.id === selectedWorldId) || multiverse.mainstreamWorld;
   const scenario = scenarios[world.id] || scenarios[multiverse.mainstreamWorld.id];
+  const artifact = artifacts[world.id] || null;
+
+  const handleCopyText = async (mode) => {
+    if (!scenario) return;
+    let payload = '';
+    if (mode === 'excerpt' && artifact) {
+      payload = `[${pickText(artifact.publication, lang)} · ${pickText(artifact.dateline, lang)}]\n${pickText(
+        artifact.headline,
+        lang
+      )}\n\n${pickText(artifact.excerpt, lang)}\n\n— Prediction Story (${pack?.manifest?.id})`;
+    } else {
+      const steps = (scenario.timeline || [])
+        .map((s) => `- **${pickText(s.period, lang)}** — ${pickText(s.headline, lang)}: ${pickText(s.detail, lang)}`)
+        .join('\n');
+      payload = `# ${world.code} · ${pickText(scenario.title, lang)} (${(world.probability * 100).toFixed(
+        1
+      )}%)\n> ${pickText(scenario.coreThesis, lang)}\n\n${steps}\n`;
+    }
+    try {
+      await navigator.clipboard.writeText(payload);
+      setCopiedMode(mode);
+      setTimeout(() => setCopiedMode(null), 1800);
+    } catch {
+      // ignore clipboard restriction
+    }
+  };
   const actorMap = Object.fromEntries(actors.map((a) => [a.id, a]));
   const orderedWorlds = [...multiverse.sortedLivingWorlds, multiverse.collapsedWorld];
   const linkedSensorIds = worldSensorLinks[world.id] || [];
@@ -103,9 +135,65 @@ export default function ScenarioDossier({
           {pickText(scenario.causalSummary, lang)}
         </div>
 
+        {/* Future Institutional Primary-Document Artifact */}
+        {artifact && (
+          <section className="future-artifact-card" aria-label={t(lang, 'artifactTitle')}>
+            <div className="artifact-masthead">
+              <div className="artifact-pub-row">
+                <span className="artifact-pub-badge">
+                  <Newspaper size={13} />
+                  <span>{pickText(artifact.publication, lang)}</span>
+                </span>
+                <span className="artifact-doctype">{pickText(artifact.docType, lang)}</span>
+              </div>
+              <span className="artifact-dateline">{pickText(artifact.dateline, lang)}</span>
+            </div>
+
+            <div className="artifact-body-grid">
+              <div>
+                <div className="artifact-kicker">{t(lang, 'artifactTitle')}</div>
+                <h3 className="artifact-headline">{pickText(artifact.headline, lang)}</h3>
+                <p className="artifact-excerpt">{pickText(artifact.excerpt, lang)}</p>
+              </div>
+
+              {artifact.keyFigure && (
+                <div className="artifact-metric-box">
+                  <span className="artifact-metric-label">
+                    {pickText(artifact.keyFigure.label, lang)}
+                  </span>
+                  <strong className="artifact-metric-val">{artifact.keyFigure.value}</strong>
+                </div>
+              )}
+            </div>
+
+            <div className="artifact-actions">
+              <button
+                type="button"
+                className="btn-ghost btn-xs"
+                onClick={() => handleCopyText('excerpt')}
+              >
+                {copiedMode === 'excerpt' ? <Check size={12} /> : <Copy size={12} />}
+                <span>
+                  {copiedMode === 'excerpt' ? t(lang, 'copiedBtn') : t(lang, 'copyExcerptBtn')}
+                </span>
+              </button>
+              <button
+                type="button"
+                className="btn-ghost btn-xs"
+                onClick={() => handleCopyText('markdown')}
+              >
+                {copiedMode === 'markdown' ? <Check size={12} /> : <FileCode size={12} />}
+                <span>
+                  {copiedMode === 'markdown' ? t(lang, 'copiedBtn') : t(lang, 'copyMarkdownBtn')}
+                </span>
+              </button>
+            </div>
+          </section>
+        )}
+
         {/* Causal Timeline */}
         <section className="dossier-section">
-          <h2 className="dossier-h2">{t(lang, 'timelineTitle')}</h2>
+          <h2 className="dossier-h2">{t(lang, 'timelineTitle', scenario.horizon || pack?.manifest?.horizon)}</h2>
           <div className="timeline-list">
             {scenario.timeline.map((step, idx) => (
               <div key={idx} className="timeline-item">

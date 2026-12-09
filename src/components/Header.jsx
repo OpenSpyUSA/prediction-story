@@ -58,7 +58,12 @@ export default function Header({
       </nav>
 
       <div className="header-actions">
-        <div className="mainstream-pill">
+        <div
+          className="mainstream-pill"
+          title={`${mainstreamWorld.code} ${pickText(mainstreamWorld.title, lang)} · ${(
+            mainstreamWorld.probability * 100
+          ).toFixed(1)}%`}
+        >
           <span>{t(lang, 'mainstreamLabel')}</span>
           <strong>
             {mainstreamWorld.code} {pickText(mainstreamWorld.title, lang)} ·{' '}

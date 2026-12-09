@@ -22,7 +22,9 @@ export default function ActorTrajectories({
       <div className="stage-header">
         <div>
           <h1 className="stage-title">{t(lang, 'actorsTitle')}</h1>
-          <p className="stage-desc">{t(lang, 'actorsDesc')}</p>
+          <p className="stage-desc">
+            {t(lang, 'actorsDesc', actors.length, pickText(pack?.manifest?.shortTitle, lang))}
+          </p>
         </div>
       </div>
 

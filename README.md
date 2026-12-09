@@ -10,7 +10,7 @@
 
 ---
 
-![Prediction Story v3.0 64-State Bayesian Multiverse](docs/assets/preview-en.png)
+![Prediction Story v4.0 Observatory Star-Map & Time-Collapse Scrubber](docs/assets/preview-en.png)
 
 ## Why Prediction Story?
 
@@ -22,44 +22,47 @@
 **The problem:** Reality doesn't resolve questions one by one in a vacuum. When AI R&D speeds up (`M1`), terrestrial power grid bottlenecks (`M2`) intensify; when grids bottleneck under US–China decoupling (`M3`), capital floods into orbital compute (`M4`); and if `M1` solves protein/scaffold loops, regenerative medicine (`M5`) jumps from 24% to 55%.
 
 **They are Prediction Market. We are Prediction Story.**
-Instead of staring at disconnected odds, Prediction Story connects live market priors into a **pack-agnostic 64-state Causal Bayesian Network**, enumerating every joint future ($2^6 = 64$ atomic worlds) across **3 built-in real-world Story Packs** and mapping them to falsifiable scenarios, quantitative physical constraints, and real actors.
+Instead of staring at disconnected odds, Prediction Story connects live market priors into a **pack-agnostic 64-state Causal Bayesian Network**, enumerating every joint future ($2^6 = 64$ atomic worlds) across **3 built-in real-world Story Packs** and mapping them to falsifiable scenarios, historical evolution curves, primary-document artifacts from the future, quantitative physical constraints, and real actors.
 
-| Dimension | Prediction Market | Prediction Story v3.0 |
+| Dimension | Prediction Market | Prediction Story v4.0 |
 | :--- | :--- | :--- |
 | **Unit of output** | Isolated `YES/NO` contract prices | **Joint world-line distribution** across 64 atomic states ($\Sigma = 100\%$) |
-| **Story Packs** | Single question silo | **3 Bilingual Packs**: `AI & Space (2026–2033)`, `2028 US Election & Bonds`, `Taiwan Strait & Chips` |
-| **Causal coupling** | Independent order books | **Editable Causal DAG & CPT** — locking `M5=YES` updates `P(M1)` backwards |
-| **Personal Duel** | None | **You vs. Market**: 60s calibration quiz + **KL divergence** verdict + `1200×630` duel card |
-| **Empirical updates** | Wait for settlement | **Pre-registered 2027–2028 sensors** (`E01`–`E12`) with explicit Bayes Factors (`LR+` / `LR-`) |
-| **Feed hygiene** | Noisy proxy odds mixed together | **Strict `LIVE` vs `LIVE REF` split**: narrow proxies display live telemetry without distorting structural priors |
+| **Observatory Star-Map** | Static order-book tables | **Astronomical coordinate canvas**, luminous probability particles & full-lineage hover focus |
+| **Time Dimension** | Single point-in-time odds | **Probability Evolution & Time-Collapse Scrubber** (`2025-11` W0 decay → `NOW` → `2030 Sim`) |
+| **Future Realism** | Dry probabilities only | **21 Institutional Artifacts from the Future** (*The Economist*, *FOMC*, *TSMC*, *FERC*) |
+| **Social Duel** | None | **You vs. Friend vs. Market** 3-way blind challenge + KL divergence + `1200×630` PNG |
+| **Feed hygiene** | Noisy proxy odds mixed together | **Strict `LIVE` vs `LIVE REF` split** + daily `public/markets-history.json` archive |
 
 ---
 
 ## Core Capabilities
 
-1. **Three Built-In Real-World Story Packs (`src/packs/`)**
+1. **Observatory Artpiece Star-Map + Time-Collapse Scrubber (`src/engine/timeline.js`)**
+   - Watch historical falsified branches (e.g., `W0 2026 AGI Miracle` peaking at `24.0%`, `W0 2026 Hard Landing` at `38.0%`) decay smoothly to `0.0%`, replay `NOW`, and simulate future evidence accumulation (`2027 Sim` → `2028 Sim` → `2030 Sim`) with strict Bayesian conservation (`Σ = 100%`).
+   - Animated light-particles travel proportionally to edge weight along the astronomical Bezier graph; hovering any Regime or World illuminates its causal lineage across the observatory.
+
+2. **Three Built-In Real-World Story Packs (`src/packs/`)**
    - **Pack 1 — AI, Energy, Space & Bio-Regeneration (`2026–2033`)**: Tracks compute scaling, HV transformer walls, US–China tech decoupling, Starship orbital arrays, immune-evasive cell/organ regeneration, and automated-capital compacts (`W0`–`W6`).
    - **Pack 2 — 2028 US Election, AI Labor Shock & Treasury Crisis (`2027–2032`)**: Connects white-collar AI displacement (`P1`), tariff inflation (`P2`), 10Y Treasury term-premium spikes (`P3`), 2028 electoral sweep (`P4`), Fed yield/QE pivots (`P5`), and compute-capital taxation (`P6`).
    - **Pack 3 — Silicon & Strait Chokepoints (`2027–2031`)**: Models Taiwan Strait shipping/blockade shock (`S1`), domestic DUV/EUV lithography breakthroughs (`S2`), Arizona/Japan/EU fab relocation (`S3`), bilateral export embargoes (`S4`), gallium/rare-earth refinement shocks (`S5`), and crisis deterrence (`S6`).
 
-2. **You vs. Market Calibration Duel (`src/components/YouVsMarketModal.jsx`)**
-   - Answer 6 fast probability prompts for the active pack and compute your **exact KL divergence (in bits)** against prediction-market consensus (`Aligned Forecaster`, `Focused Contrarian`, `High-Conviction Maverick`, or `Tail-Risk Challenger`).
-   - Highlights your single **Biggest Bet Gap**, your **Biggest World-Line Shift**, generates a **1200×630 comparison PNG**, and lets you apply your priors straight to the Star-Map.
+3. **21 "Artifacts from the Future" in World Dossiers (`ScenarioDossier.jsx`)**
+   - Zero fictional characters—every branch carries a simulated institutional dispatch (*SpaceX / FCC Docket & The Economist*, *FOMC Policy Minutes*, *TSMC Investor Dispatch*, *FERC Bulk-Power Bulletin*, *BIS Export Enforcement Notice*) plus one-click **Copy Excerpt** and **Copy Markdown**.
 
-![You vs. Prediction Market Duel](docs/assets/vs-market-en.png)
+![Future Institutional Artifact Dossier](docs/assets/artifact-dossier-en.png)
 
-3. **Exact 64-State Causal Bayesian Engine + Live Dispatch (`src/engine/bayesian.js`)**
-   - **Forward & Backward Conditioning**: Lock any node `YES` or `NO` and watch incompatible branches dynamically collapse (`0.0% · EXCLUDED`) directly on the animated Star-Map.
-   - **Minimum-KL Sliders (IPF)** + **Live Dispatch**: Every slider drag, lock, or sensor toggle updates the Star-Map probability flow lines and an Economist-style real-time narrative summary above the chart.
+4. **Viral "You vs. Friend vs. Market" 3-Way Blind Challenge (`YouVsMarketModal.jsx`)**
+   - Answer 6 rapid probability prompts, compute your **exact KL divergence (bits)** vs. market consensus, and copy a **Blind Challenge Link** (`?ch=Name|...`) hiding your odds until your friend submits—revealing a 3-way verdict (`Amber = You`, `Violet = Friend`, `Slate = Market`) and a `1200×630` comparison PNG.
 
-4. **Interactive Causal DAG & Live CPT Editor (`Sensors & Audit`)**
-   - Click any variable (`M1`–`M6`, `P1`–`P6`, `S1`–`S6`) directly inside the interactive SVG DAG to edit root priors or conditional probability table rows (`CAUSAL_CPT`) and inspect live posterior shifts + Top-10 atomic states.
+![You vs. Friend vs. Market 3-Way Duel](docs/assets/vs-market-en.png)
+
+5. **Interactive Causal DAG, Live CPT Editor & Custom CPT Permalinks (`Sensors & Audit`)**
+   - Click any variable (`M1`–`M6`, `P1`–`P6`, `S1`–`S6`) directly inside the interactive SVG DAG to edit root priors or conditional probability table rows (`CAUSAL_CPT`), share `?cpt=...` permalinks, and inspect Top-10 atomic states.
 
 ![Causal DAG & Live CPT Editor](docs/assets/dag-audit-en.png)
 
-5. **Multi-Pack Automated Live Sync (`LIVE` vs `LIVE REF`)**
-   - Every 6 hours, `.github/workflows/sync-markets.yml` probes upstream prediction markets across all 3 packs and writes `public/markets-live.json`.
-   - Direct semantic matches update structural priors cleanly (`LIVE`); narrower proxy contracts surface transparently as `LIVE REF` without distorting broader priors.
+6. **Multi-Pack Automated Live Sync & Daily Trend Archive (`sync-markets.mjs`)**
+   - Every 6 hours, `.github/workflows/sync-markets.yml` probes upstream prediction markets across all 3 packs, writes `public/markets-live.json`, and appends daily snapshots into `public/markets-history.json`. Direct semantic matches update structural priors cleanly (`LIVE`); narrower proxy contracts surface transparently as `LIVE REF`.
 
 ---
 

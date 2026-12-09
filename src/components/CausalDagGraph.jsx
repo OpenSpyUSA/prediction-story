@@ -30,9 +30,9 @@ function computeDagLayout(pack) {
   }
 
   const positions = {};
-  const width = 660;
-  const height = 270;
-  const xPad = 95;
+  const width = 740;
+  const height = 276;
+  const xPad = 105;
   const xStep = maxDepth > 0 ? (width - xPad * 2) / maxDepth : 0;
 
   for (const [dStr, ids] of Object.entries(layers)) {
@@ -73,6 +73,11 @@ export default function CausalDagGraph({
     }
     return list;
   }, [pack, effectiveCpt]);
+
+  const marketMetaMap = useMemo(
+    () => Object.fromEntries((pack.marketsSnapshot?.markets || []).map((m) => [m.id, m])),
+    [pack]
+  );
 
   return (
     <div className="dag-graph-box">
@@ -116,9 +121,9 @@ export default function CausalDagGraph({
               return (
                 <line
                   key={`${e.from}-${e.to}`}
-                  x1={p1.x + 62}
+                  x1={p1.x + 78}
                   y1={p1.y}
-                  x2={p2.x - 68}
+                  x2={p2.x - 84}
                   y2={p2.y}
                   stroke={isRelated ? '#38BDF8' : 'rgba(148,163,184,0.35)'}
                   strokeWidth={isRelated ? 2.2 : 1.3}
@@ -133,6 +138,7 @@ export default function CausalDagGraph({
               const post = multiverse.inputs[id] ?? 0;
               const isSel = id === activeNodeId;
               const isCustomized = Boolean(customCpt?.[id]);
+              const labelText = pickText(marketMetaMap[id]?.shortName || node.name, lang);
               return (
                 <g
                   key={id}
@@ -141,23 +147,23 @@ export default function CausalDagGraph({
                   onClick={() => setSelectedNodeId(id)}
                 >
                   <rect
-                    x="-62"
-                    y="-24"
-                    width="124"
-                    height="48"
+                    x="-78"
+                    y="-25"
+                    width="156"
+                    height="50"
                     rx="9"
                     fill={isSel ? '#1A253B' : '#0E1422'}
                     stroke={isCustomized ? '#F5B749' : isSel ? '#38BDF8' : 'rgba(148,163,184,0.4)'}
                     strokeWidth={isSel ? 2.2 : 1.2}
                   />
-                  <text x="-50" y="-5" fill="#38BDF8" fontSize="11" fontWeight="700" fontFamily="monospace">
+                  <text x="-66" y="-5" fill="#38BDF8" fontSize="11" fontWeight="700" fontFamily="monospace">
                     {node.code}
                   </text>
-                  <text x="50" y="-5" textAnchor="end" fill="#EDE9DF" fontSize="12" fontWeight="700" fontFamily="monospace">
+                  <text x="66" y="-5" textAnchor="end" fill="#EDE9DF" fontSize="12" fontWeight="700" fontFamily="monospace">
                     {(post * 100).toFixed(0)}%
                   </text>
-                  <text x="0" y="14" textAnchor="middle" fill="#9AA5B8" fontSize="9.5">
-                    {pickText(node.name, lang).slice(0, lang === 'zh' ? 9 : 18)}
+                  <text x="0" y="14" textAnchor="middle" fill="#B6C1D4" fontSize="9.5">
+                    {labelText}
                   </text>
                 </g>
               );

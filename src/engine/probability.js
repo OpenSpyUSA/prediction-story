@@ -1,5 +1,9 @@
 import { DEFAULT_PACK } from '../packs/index.js';
-import { computeForecastComparison, runBayesianInference } from './bayesian.js';
+import {
+  computeForecastComparison,
+  computeThreeWayComparison,
+  runBayesianInference,
+} from './bayesian.js';
 
 export function getPackDefaultProbs(pack = DEFAULT_PACK) {
   return Object.fromEntries(
@@ -111,4 +115,4 @@ export function computeMultiverse(
   };
 }
 
-export { computeForecastComparison };
+export { computeForecastComparison, computeThreeWayComparison };

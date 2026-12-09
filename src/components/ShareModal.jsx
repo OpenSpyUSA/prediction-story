@@ -12,6 +12,7 @@ export default function ShareModal({
   locks,
   whatIfTargets,
   evidenceStates,
+  customCpt = {},
   multiverse,
   onClose,
 }) {
@@ -27,8 +28,9 @@ export default function ShareModal({
         locks,
         whatIfTargets,
         evidenceStates,
+        customCpt,
       }),
-    [pack, lang, activeTab, selectedWorldId, locks, whatIfTargets, evidenceStates]
+    [pack, lang, activeTab, selectedWorldId, locks, whatIfTargets, evidenceStates, customCpt]
   );
 
   const cardDataUrl = useMemo(

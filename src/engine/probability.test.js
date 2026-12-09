@@ -1,9 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import {
   computeForecastComparison,
+  computeThreeWayComparison,
   computeMultiverse,
   getPackDefaultProbs,
 } from './probability.js';
+import { buildTimelineCatalog } from './timeline.js';
 import { DEFAULT_PACK, PACKS } from '../packs/index.js';
 import {
   applyInversion,
@@ -169,6 +171,60 @@ describe('Multi-pack 64-state Bayesian multiverse engine', () => {
     expect(diffCmp.archetype.label.zh).toBeTruthy();
     expect(diffCmp.biggestDriverGap).not.toBeNull();
     expect(diffCmp.maxWorldShift).not.toBeNull();
+  });
+
+  it('computes 3-way head-to-head comparison between You, Friend, and Market', () => {
+    const marketMv = computeMultiverse({}, DEFAULT_MARKET_PROBS, { pack: DEFAULT_PACK });
+    const userMv = computeMultiverse(
+      { M1_AGI_DISCOVERY: 0.9, M4_ORBITAL_REUSE: 0.8 },
+      DEFAULT_MARKET_PROBS,
+      { pack: DEFAULT_PACK }
+    );
+    const friendMv = computeMultiverse(
+      { M1_AGI_DISCOVERY: 0.35, M2_POWER_WALL: 0.82 },
+      DEFAULT_MARKET_PROBS,
+      { pack: DEFAULT_PACK }
+    );
+
+    const same = computeThreeWayComparison(userMv, userMv, marketMv, DEFAULT_PACK);
+    expect(same.klUserFriend).toBeCloseTo(0, 9);
+
+    const three = computeThreeWayComparison(userMv, friendMv, marketMv, DEFAULT_PACK);
+    expect(three.klUserFriend).toBeGreaterThan(0.1);
+    expect(three.friendGap).not.toBeNull();
+    expect(['user', 'friend', 'tie']).toContain(three.closerToMarket);
+  });
+
+  it('builds conservation-exact historical and future-simulated timelines across all 3 packs', () => {
+    for (const pack of PACKS) {
+      const defaults = getPackDefaultProbs(pack);
+      const baseMv = computeMultiverse({}, defaults, { pack });
+      const catalog = buildTimelineCatalog(pack, [], baseMv);
+
+      const firstHist = catalog.points[0];
+      expect(firstHist.kind).toBe('history');
+      expect(firstHist.w0Prob).toBeGreaterThan(0);
+
+      for (const pt of catalog.points) {
+        const mv = pt.multiverse;
+        const livingSum = mv.livingWorlds.reduce((acc, w) => acc + w.probability, 0);
+        const w0Prob = mv.collapsedWorld.probability || 0;
+        const regimeSum = mv.regimes.reduce((acc, r) => acc + r.probability, 0);
+
+        expect(livingSum + w0Prob).toBeCloseTo(1.0, 7);
+        expect(regimeSum).toBeCloseTo(livingSum, 7);
+
+        for (const r of mv.regimes) {
+          const childSum = mv.livingWorlds
+            .filter((w) => w.regimeId === r.id)
+            .reduce((acc, w) => acc + w.probability, 0);
+          expect(r.probability).toBeCloseTo(childSum, 7);
+        }
+      }
+
+      const sim2030 = catalog.points.find((p) => p.id === '2030-Q4');
+      expect(sim2030.multiverse.entropyBits).toBeLessThan(baseMv.entropyBits);
+    }
   });
 
   it('computes valid mutual information sensitivity and 4 bounded joint forecasts for all packs', () => {

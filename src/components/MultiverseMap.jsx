@@ -1,7 +1,8 @@
-import React from 'react';
-import { ArrowRight, Sparkles, Archive, Compass } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, Sparkles, Archive, Compass, Newspaper } from 'lucide-react';
 import { pickText, t } from '../i18n/ui.js';
 import LiveDispatch from './LiveDispatch.jsx';
+import TimelineScrubber from './TimelineScrubber.jsx';
 
 const REGIME_POS = {
   R1: { x: 400, y: 118 },
@@ -54,16 +55,32 @@ export default function MultiverseMap({
   locks = {},
   evidenceStates = {},
   hasCustomCpt = false,
+  timelineCatalog = null,
+  selectedStepId = 'NOW',
+  onSelectStep,
 }) {
+  const [hoveredWorldId, setHoveredWorldId] = useState(null);
+  const [hoveredRegimeId, setHoveredRegimeId] = useState(null);
+
   const scenarios = pack?.scenarios || {};
+  const artifacts = pack?.artifacts || {};
   const selectedWorld =
     multiverse.allWorlds.find((w) => w.id === selectedWorldId) || multiverse.mainstreamWorld;
   const selectedScenario = scenarios[selectedWorld.id] || scenarios[multiverse.mainstreamWorld.id];
+  const selectedArtifact = artifacts[selectedWorld.id] || null;
   const firstIndicator = selectedScenario?.earlyIndicators?.[0];
   const topDriver = multiverse.sensitivity?.[0];
 
   const regimeMap = Object.fromEntries(multiverse.regimes.map((r) => [r.id, r]));
   const peakPct = Math.round((multiverse.collapsedWorld?.peakProbability || 0.24) * 100);
+  const w0Prob = multiverse.collapsedWorld?.probability || 0;
+  const isW0Alive = w0Prob > 0.001;
+
+  const isHovering = Boolean(hoveredWorldId || hoveredRegimeId);
+  const hoveredWorld = hoveredWorldId
+    ? multiverse.allWorlds.find((w) => w.id === hoveredWorldId)
+    : null;
+  const activeHoverRegimeId = hoveredRegimeId || hoveredWorld?.regimeId || null;
 
   return (
     <section className="map-stage-card" aria-label={t(lang, 'mapTitle')}>
@@ -120,7 +137,28 @@ export default function MultiverseMap({
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
+            <filter id="glow-particle" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <radialGradient id="obs-nebula" cx="48%" cy="46%" r="54%">
+              <stop offset="0%" stopColor="rgba(56, 189, 248, 0.09)" />
+              <stop offset="55%" stopColor="rgba(245, 183, 73, 0.04)" />
+              <stop offset="100%" stopColor="rgba(8, 11, 18, 0)" />
+            </radialGradient>
           </defs>
+
+          {/* Subtle Astronomical Observatory Coordinate Grid */}
+          <rect x="0" y="0" width="920" height="610" fill="url(#obs-nebula)" pointerEvents="none" />
+          <g stroke="rgba(148, 163, 184, 0.07)" strokeWidth="1" fill="none" pointerEvents="none">
+            <circle cx={ORIGIN_POS.x} cy={ORIGIN_POS.y} r="285" strokeDasharray="3 7" />
+            <circle cx={ORIGIN_POS.x} cy={ORIGIN_POS.y} r="495" strokeDasharray="2 9" />
+            <line x1="255" y1="42" x2="255" y2="590" strokeDasharray="2 6" />
+            <line x1="560" y1="42" x2="560" y2="590" strokeDasharray="2 6" />
+          </g>
 
           <text x="118" y="28" textAnchor="middle" fill="#66738A" fontSize="10.5" fontFamily="monospace">
             {t(lang, 'colOrigin')}
@@ -129,49 +167,72 @@ export default function MultiverseMap({
             {t(lang, 'colRegimes')}
           </text>
           <text x="745" y="28" textAnchor="middle" fill="#66738A" fontSize="10.5" fontFamily="monospace">
-            {t(lang, 'colWorlds')}
+            {t(lang, 'colWorlds', pack?.manifest?.horizon)}
           </text>
 
           {/* Edges: Origin -> Regimes */}
           {multiverse.regimes.map((regime) => {
             const target = REGIME_POS[regime.id];
-            const isHighlighted = selectedWorld.regimeId === regime.id;
+            const isHighlighted = isHovering
+              ? activeHoverRegimeId === regime.id
+              : selectedWorld.regimeId === regime.id;
+            const isDimmed = isHovering && activeHoverRegimeId !== regime.id;
             const isZero = regime.probability < 1e-9;
             const strokeW = isZero ? 1.2 : 1.6 + regime.probability * 10;
             const pathD = bezierPath(ORIGIN_POS.x + 82, ORIGIN_POS.y, target.x - 102, target.y);
+            const durSec = Math.max(2.2, 6.2 - regime.probability * 4.2).toFixed(2);
             return (
-              <g key={`e-origin-${regime.id}`}>
+              <g
+                key={`e-origin-${regime.id}`}
+                style={{ opacity: isDimmed ? 0.22 : 1, transition: 'opacity 0.22s ease' }}
+              >
                 <path
                   d={pathD}
                   fill="none"
                   stroke={isZero ? '#475569' : isHighlighted ? '#38BDF8' : 'rgba(148, 163, 184, 0.28)'}
-                  strokeWidth={strokeW}
+                  strokeWidth={isHighlighted ? strokeW + 0.8 : strokeW}
                   strokeDasharray={isZero ? '4 4' : undefined}
-                  strokeOpacity={isZero ? 0.35 : isHighlighted ? 0.85 : 0.45}
+                  strokeOpacity={isZero ? 0.35 : isHighlighted ? 0.92 : 0.45}
                 />
                 {!isZero && regime.probability >= 0.08 && (
-                  <path
-                    d={pathD}
-                    fill="none"
-                    className="flow-edge"
-                    stroke={isHighlighted ? '#7DD3FC' : '#94A3B8'}
-                    strokeWidth={Math.max(1.2, strokeW * 0.42)}
-                    strokeOpacity={isHighlighted ? 0.72 : 0.32}
-                    style={{ animationDuration: `${Math.max(2.1, 6.4 - regime.probability * 4.5).toFixed(2)}s` }}
-                  />
+                  <>
+                    <path
+                      d={pathD}
+                      fill="none"
+                      className="flow-edge"
+                      stroke={isHighlighted ? '#7DD3FC' : '#94A3B8'}
+                      strokeWidth={Math.max(1.2, strokeW * 0.42)}
+                      strokeOpacity={isHighlighted ? 0.78 : 0.32}
+                      style={{ animationDuration: `${durSec}s` }}
+                    />
+                    <circle
+                      r={isHighlighted ? 3.2 : 2.3}
+                      fill={isHighlighted ? '#7DD3FC' : '#38BDF8'}
+                      filter="url(#glow-particle)"
+                      pointerEvents="none"
+                    >
+                      <animateMotion dur={`${durSec}s`} repeatCount="indefinite" path={pathD} />
+                    </circle>
+                  </>
                 )}
               </g>
             );
           })}
 
-          {/* Edge: Origin -> Collapsed W0 */}
+          {/* Edge: Origin -> Collapsed / Historical W0 */}
           <path
             d={bezierPath(ORIGIN_POS.x + 60, ORIGIN_POS.y + 34, WORLD_POS.W0.x - 120, WORLD_POS.W0.y)}
             fill="none"
-            stroke="#64748B"
-            strokeWidth={1.6}
-            strokeDasharray="5 5"
-            strokeOpacity={selectedWorld.id === 'W0' ? 0.9 : 0.45}
+            stroke={isW0Alive ? '#F5B749' : '#64748B'}
+            strokeWidth={isW0Alive ? 1.8 + w0Prob * 10 : 1.6}
+            strokeDasharray={isW0Alive ? undefined : '5 5'}
+            strokeOpacity={
+              isHovering && hoveredWorldId !== 'W0'
+                ? 0.18
+                : isW0Alive || selectedWorld.id === 'W0'
+                ? 0.88
+                : 0.45
+            }
           />
 
           {/* Edges: Regimes -> Living Worlds */}
@@ -179,30 +240,51 @@ export default function MultiverseMap({
             const source = REGIME_POS[world.regimeId];
             const target = WORLD_POS[world.id];
             const isSelected = world.id === selectedWorld.id;
+            const isLineageHit =
+              hoveredWorldId === world.id || (hoveredRegimeId && hoveredRegimeId === world.regimeId);
+            const isDimmed = isHovering && !isLineageHit;
             const color = tierColor(world.tier);
             const isZero = world.dynamicallyCollapsed;
             const strokeW = isZero ? 1.2 : 1.4 + world.probability * 16;
             const pathD = bezierPath(source.x + 102, source.y, target.x - 134, target.y);
+            const durSec = Math.max(1.8, 6.0 - world.probability * 8.2).toFixed(2);
             return (
-              <g key={`e-${world.regimeId}-${world.id}`}>
+              <g
+                key={`e-${world.regimeId}-${world.id}`}
+                style={{ opacity: isDimmed ? 0.2 : 1, transition: 'opacity 0.22s ease' }}
+              >
                 <path
                   d={pathD}
                   fill="none"
                   stroke={color}
-                  strokeWidth={strokeW}
+                  strokeWidth={isLineageHit ? strokeW + 1 : strokeW}
                   strokeDasharray={isZero ? '4 4' : undefined}
-                  strokeOpacity={isZero ? 0.28 : isSelected ? 0.95 : world.isMainstream ? 0.72 : 0.36}
+                  strokeOpacity={
+                    isZero ? 0.28 : isLineageHit || isSelected ? 0.96 : world.isMainstream ? 0.72 : 0.36
+                  }
                 />
                 {!isZero && world.probability >= 0.04 && (
-                  <path
-                    d={pathD}
-                    fill="none"
-                    className="flow-edge"
-                    stroke={color}
-                    strokeWidth={Math.max(1.2, strokeW * 0.4)}
-                    strokeOpacity={isSelected || world.isMainstream ? 0.85 : 0.48}
-                    style={{ animationDuration: `${Math.max(1.8, 6.2 - world.probability * 8.5).toFixed(2)}s` }}
-                  />
+                  <>
+                    <path
+                      d={pathD}
+                      fill="none"
+                      className="flow-edge"
+                      stroke={color}
+                      strokeWidth={Math.max(1.2, strokeW * 0.4)}
+                      strokeOpacity={isLineageHit || isSelected || world.isMainstream ? 0.85 : 0.48}
+                      style={{ animationDuration: `${durSec}s` }}
+                    />
+                    {world.probability >= 0.08 && (
+                      <circle
+                        r={world.isMainstream || isLineageHit ? 3.1 : 2.1}
+                        fill={color}
+                        filter="url(#glow-particle)"
+                        pointerEvents="none"
+                      >
+                        <animateMotion dur={`${durSec}s`} repeatCount="indefinite" path={pathD} />
+                      </circle>
+                    )}
+                  </>
                 )}
               </g>
             );
@@ -221,7 +303,7 @@ export default function MultiverseMap({
               strokeWidth="1.8"
             />
             <text x="0" y="-13" textAnchor="middle" fill="#38BDF8" fontSize="11" fontFamily="monospace">
-              2026-12-08
+              {multiverse.timelineLabel || '2026-12-08'}
             </text>
             <text x="0" y="9" textAnchor="middle" fill="#EDE9DF" fontSize="14.5" fontWeight="700">
               {t(lang, 'originTitle')}
@@ -234,11 +316,28 @@ export default function MultiverseMap({
           {/* Regime Nodes */}
           {multiverse.regimes.map((regime) => {
             const pos = REGIME_POS[regime.id];
-            const isActivePath = selectedWorld.regimeId === regime.id;
+            const isActivePath = isHovering
+              ? activeHoverRegimeId === regime.id
+              : selectedWorld.regimeId === regime.id;
+            const isDimmed = isHovering && activeHoverRegimeId !== regime.id;
             const isZero = regime.probability < 1e-9;
             const regimeName = pickText(regime.name, lang);
+            const subRule =
+              lang === 'zh'
+                ? regime.enName
+                : (regime.summary?.en || '').split(':')[0] || regime.code;
             return (
-              <g key={regime.id} transform={`translate(${pos.x}, ${pos.y})`} opacity={isZero ? 0.55 : 1}>
+              <g
+                key={regime.id}
+                className="svg-node"
+                transform={`translate(${pos.x}, ${pos.y})`}
+                style={{
+                  opacity: isDimmed ? 0.35 : isZero ? 0.55 : 1,
+                  transition: 'opacity 0.22s ease',
+                }}
+                onMouseEnter={() => setHoveredRegimeId(regime.id)}
+                onMouseLeave={() => setHoveredRegimeId(null)}
+              >
                 <rect
                   x="-102"
                   y="-36"
@@ -247,7 +346,7 @@ export default function MultiverseMap({
                   rx="11"
                   fill="#0E131F"
                   stroke={isZero ? '#475569' : isActivePath ? '#38BDF8' : 'rgba(148,163,184,0.32)'}
-                  strokeWidth={isActivePath ? 1.8 : 1.1}
+                  strokeWidth={isActivePath ? 1.9 : 1.1}
                   strokeDasharray={isZero ? '4 4' : undefined}
                 />
                 <text x="-86" y="-12" fill="#9AA5B8" fontSize="11" fontFamily="monospace">
@@ -266,8 +365,15 @@ export default function MultiverseMap({
                 >
                   {regimeName}
                 </text>
-                <text x="0" y="26" textAnchor="middle" fill="#66738A" fontSize="9.5">
-                  {regime.enName}
+                <text
+                  x="0"
+                  y="26"
+                  textAnchor="middle"
+                  fill="#66738A"
+                  fontSize="9.5"
+                  fontFamily={lang === 'en' ? 'monospace' : undefined}
+                >
+                  {subRule}
                 </text>
               </g>
             );
@@ -277,6 +383,9 @@ export default function MultiverseMap({
           {multiverse.livingWorlds.map((world) => {
             const pos = WORLD_POS[world.id];
             const isSelected = world.id === selectedWorld.id;
+            const isLineageHit =
+              hoveredWorldId === world.id || (hoveredRegimeId && hoveredRegimeId === world.regimeId);
+            const isDimmed = isHovering && !isLineageHit;
             const color = tierColor(world.tier);
             const pct = (world.probability * 100).toFixed(1);
             const deltaPct = (world.delta * 100).toFixed(1);
@@ -288,7 +397,12 @@ export default function MultiverseMap({
                 key={world.id}
                 className="svg-node"
                 transform={`translate(${pos.x}, ${pos.y})`}
-                opacity={world.dynamicallyCollapsed ? 0.58 : 1}
+                style={{
+                  opacity: isDimmed ? 0.32 : world.dynamicallyCollapsed ? 0.58 : 1,
+                  transition: 'opacity 0.22s ease',
+                }}
+                onMouseEnter={() => setHoveredWorldId(world.id)}
+                onMouseLeave={() => setHoveredWorldId(null)}
                 onClick={() => onSelectWorld(world.id)}
               >
                 <rect
@@ -297,11 +411,11 @@ export default function MultiverseMap({
                   width="268"
                   height="68"
                   rx="11"
-                  fill={isSelected ? '#1A2438' : '#101624'}
+                  fill={isSelected || isLineageHit ? '#1A2438' : '#101624'}
                   stroke={color}
-                  strokeWidth={isSelected ? 2.4 : world.isMainstream ? 1.8 : 1.1}
+                  strokeWidth={isSelected || isLineageHit ? 2.4 : world.isMainstream ? 1.8 : 1.1}
                   strokeDasharray={world.dynamicallyCollapsed ? '5 4' : undefined}
-                  filter={world.isMainstream ? 'url(#glow-amber)' : undefined}
+                  filter={world.isMainstream || isLineageHit ? 'url(#glow-amber)' : undefined}
                 />
                 <text x="-118" y="-12" fill={color} fontSize="10.5" fontWeight="700" fontFamily="monospace">
                   {world.dynamicallyCollapsed ? `${world.code} · ${t(lang, 'factExcludedTag')}` : `${world.code} · #${world.rank}`}
@@ -343,6 +457,12 @@ export default function MultiverseMap({
           <g
             className="svg-node"
             transform={`translate(${WORLD_POS.W0.x}, ${WORLD_POS.W0.y})`}
+            style={{
+              opacity: isHovering && hoveredWorldId !== 'W0' ? 0.35 : 1,
+              transition: 'opacity 0.22s ease',
+            }}
+            onMouseEnter={() => setHoveredWorldId('W0')}
+            onMouseLeave={() => setHoveredWorldId(null)}
             onClick={() => onSelectWorld('W0')}
           >
             <rect
@@ -352,15 +472,15 @@ export default function MultiverseMap({
               height="60"
               rx="10"
               fill={selectedWorld.id === 'W0' ? '#171E2C' : '#0B0F18'}
-              stroke="#64748B"
-              strokeWidth={selectedWorld.id === 'W0' ? 2 : 1.2}
-              strokeDasharray="5 4"
+              stroke={isW0Alive ? '#F5B749' : '#64748B'}
+              strokeWidth={selectedWorld.id === 'W0' || isW0Alive ? 2 : 1.2}
+              strokeDasharray={isW0Alive ? undefined : '5 4'}
             />
-            <text x="-104" y="-7" fill="#94A3B8" fontSize="10" fontFamily="monospace">
-              {t(lang, 'collapsedNodeTag')}
+            <text x="-104" y="-7" fill={isW0Alive ? '#F5B749' : '#94A3B8'} fontSize="10" fontFamily="monospace">
+              {isW0Alive ? t(lang, 'historyLiveNodeTag') : t(lang, 'collapsedNodeTag')}
             </text>
-            <text x="104" y="-7" textAnchor="end" fill="#94A3B8" fontSize="12.5" fontWeight="700" fontFamily="monospace">
-              0.0%
+            <text x="104" y="-7" textAnchor="end" fill={isW0Alive ? '#F5B749' : '#94A3B8'} fontSize="12.5" fontWeight="700" fontFamily="monospace">
+              {(w0Prob * 100).toFixed(1)}%
             </text>
             <text x="-104" y="15" fill="#CBD5E1" fontSize="13" fontWeight="600">
               {pickText(multiverse.collapsedWorld.title, lang)}
@@ -371,6 +491,16 @@ export default function MultiverseMap({
           </g>
         </svg>
       </div>
+
+      {timelineCatalog && onSelectStep && (
+        <TimelineScrubber
+          lang={lang}
+          pack={pack}
+          timelineCatalog={timelineCatalog}
+          selectedStepId={selectedStepId}
+          onSelectStep={onSelectStep}
+        />
+      )}
 
       {/* 64-State Joint Risk Telemetry Strip */}
       <div className="joint-strip">
@@ -441,6 +571,15 @@ export default function MultiverseMap({
                 )}`
               : ''}
           </p>
+          {selectedArtifact && (
+            <div className="preview-artifact-teaser">
+              <Newspaper size={12} />
+              <span>
+                <strong>{pickText(selectedArtifact.publication, lang)}</strong> ·{' '}
+                {pickText(selectedArtifact.headline, lang)}
+              </span>
+            </div>
+          )}
         </div>
 
         <button

@@ -356,3 +356,168 @@ export function renderComparisonCardDataUrl({
 
   return canvas.toDataURL('image/png');
 }
+
+export function renderThreeWayCardDataUrl({
+  lang = 'en',
+  pack,
+  friendName = 'Friend',
+  userMultiverse,
+  friendMultiverse,
+  marketMultiverse,
+  threeWay,
+  shareUrl = 'https://openspyusa.github.io/prediction-story/',
+}) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext('2d');
+
+  const bgGrad = ctx.createLinearGradient(0, 0, 1200, 630);
+  bgGrad.addColorStop(0, '#080B12');
+  bgGrad.addColorStop(1, '#12182B');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, 1200, 630);
+
+  drawRoundedRect(ctx, 24, 24, 1152, 582, 18, null, 'rgba(167, 139, 250, 0.35)');
+
+  ctx.fillStyle = '#F5B749';
+  ctx.font = '700 21px "JetBrains Mono", monospace';
+  ctx.fillText(`YOU vs. ${friendName.toUpperCase()} vs. MARKET`, 56, 72);
+
+  ctx.fillStyle = '#EDE9DF';
+  ctx.font = '600 17px "Inter", "PingFang SC", sans-serif';
+  ctx.fillText(pickText(pack.manifest.title, lang), 56, 102);
+
+  drawRoundedRect(ctx, 818, 48, 326, 48, 24, 'rgba(167, 139, 250, 0.14)', 'rgba(167, 139, 250, 0.5)');
+  ctx.fillStyle = '#C4B5FD';
+  ctx.font = '700 14px "Inter", "PingFang SC", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(
+    `${pickText(threeWay.headToHeadArchetype, lang)} · KL ${threeWay.klUserFriend.toFixed(2)} bits`,
+    981,
+    77
+  );
+  ctx.textAlign = 'left';
+
+  // Left box: 3 Lead Cards
+  drawRoundedRect(ctx, 56, 134, 520, 396, 16, 'rgba(20, 28, 44, 0.88)', 'rgba(245, 183, 73, 0.35)');
+
+  ctx.fillStyle = '#F5B749';
+  ctx.font = '700 13px "JetBrains Mono", monospace';
+  ctx.fillText(lang === 'zh' ? '你的首选' : 'YOUR #1 WORLD', 82, 170);
+  ctx.fillStyle = '#EDE9DF';
+  ctx.font = '700 24px "Noto Serif SC", Georgia, serif';
+  ctx.fillText(
+    `${userMultiverse.mainstreamWorld.code} ${pickText(userMultiverse.mainstreamWorld.title, lang)} · ${(
+      userMultiverse.mainstreamWorld.probability * 100
+    ).toFixed(1)}%`,
+    82,
+    204
+  );
+
+  ctx.fillStyle = '#A78BFA';
+  ctx.font = '700 13px "JetBrains Mono", monospace';
+  ctx.fillText(`${friendName} #1`, 82, 248);
+  ctx.fillStyle = '#E2D9F3';
+  ctx.font = '700 22px "Noto Serif SC", Georgia, serif';
+  ctx.fillText(
+    `${friendMultiverse.mainstreamWorld.code} ${pickText(friendMultiverse.mainstreamWorld.title, lang)} · ${(
+      friendMultiverse.mainstreamWorld.probability * 100
+    ).toFixed(1)}%`,
+    82,
+    280
+  );
+
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '700 13px "JetBrains Mono", monospace';
+  ctx.fillText(lang === 'zh' ? '市场共识 #1' : 'MARKET CONSENSUS #1', 82, 324);
+  ctx.fillStyle = '#CBD5E1';
+  ctx.font = '600 19px "Inter", "PingFang SC", sans-serif';
+  ctx.fillText(
+    `${marketMultiverse.mainstreamWorld.code} ${pickText(marketMultiverse.mainstreamWorld.title, lang)} · ${(
+      marketMultiverse.mainstreamWorld.probability * 100
+    ).toFixed(1)}%`,
+    82,
+    354
+  );
+
+  ctx.fillStyle = 'rgba(255,255,255,0.12)';
+  ctx.fillRect(82, 382, 468, 1);
+
+  if (threeWay.friendGap) {
+    ctx.fillStyle = '#38BDF8';
+    ctx.font = '600 15px "Inter", "PingFang SC", sans-serif';
+    const gapMsg =
+      lang === 'zh'
+        ? `你们分歧最大分叉：${threeWay.friendGap.code} ${pickText(threeWay.friendGap.name, 'zh')} (${
+            threeWay.friendGap.delta >= 0 ? '+' : ''
+          }${(threeWay.friendGap.delta * 100).toFixed(0)}%)`
+        : `Biggest Split vs ${friendName}: ${threeWay.friendGap.code} ${pickText(
+            threeWay.friendGap.name,
+            'en'
+          )} (${threeWay.friendGap.delta >= 0 ? '+' : ''}${(threeWay.friendGap.delta * 100).toFixed(0)}%)`;
+    wrapCanvasText(ctx, gapMsg, 82, 416, 468, 22, 2);
+  }
+
+  ctx.fillStyle = '#34D399';
+  ctx.font = '600 14px "JetBrains Mono", monospace';
+  const closerMsg =
+    threeWay.closerToMarket === 'user'
+      ? lang === 'zh'
+        ? `市场一致性：你更贴近市场 (KL ${threeWay.userVsMarket.klBits.toFixed(2)} vs ${threeWay.friendVsMarket.klBits.toFixed(2)})`
+        : `Market Proximity: You are closer (KL ${threeWay.userVsMarket.klBits.toFixed(2)} vs ${threeWay.friendVsMarket.klBits.toFixed(2)})`
+      : lang === 'zh'
+      ? `市场一致性：${friendName} 更贴近市场 (KL ${threeWay.friendVsMarket.klBits.toFixed(2)} vs ${threeWay.userVsMarket.klBits.toFixed(2)})`
+      : `Market Proximity: ${friendName} is closer (KL ${threeWay.friendVsMarket.klBits.toFixed(2)} vs ${threeWay.userVsMarket.klBits.toFixed(2)})`;
+  ctx.fillText(closerMsg, 82, 496);
+
+  // Right card: 3-bar comparison
+  drawRoundedRect(ctx, 602, 134, 542, 396, 16, 'rgba(14, 19, 31, 0.9)', 'rgba(148, 163, 184, 0.22)');
+
+  ctx.fillStyle = '#9AA5B8';
+  ctx.font = '600 13px "JetBrains Mono", monospace';
+  ctx.fillText(
+    lang === 'zh'
+      ? `琥珀=你 · 紫=${friendName} · 灰=市场`
+      : `AMBER=YOU · VIOLET=${friendName.toUpperCase()} · SLATE=MKT`,
+    628,
+    170
+  );
+
+  let ry = 208;
+  for (const w of userMultiverse.sortedLivingWorlds) {
+    const fProb = friendMultiverse.livingWorlds.find((fw) => fw.id === w.id)?.probability ?? 0;
+    const mProb = marketMultiverse.livingWorlds.find((mw) => mw.id === w.id)?.probability ?? 0;
+
+    ctx.fillStyle = '#EDE9DF';
+    ctx.font = '600 14px "Inter", "PingFang SC", sans-serif';
+    ctx.fillText(`${w.code} ${pickText(w.title, lang)}`, 628, ry);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#F5B749';
+    ctx.font = '700 13px "JetBrains Mono", monospace';
+    ctx.fillText(`${(w.probability * 100).toFixed(0)}%`, 988, ry);
+
+    ctx.fillStyle = '#A78BFA';
+    ctx.fillText(`/ ${(fProb * 100).toFixed(0)}%`, 1054, ry);
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.fillText(`/ ${(mProb * 100).toFixed(0)}%`, 1118, ry);
+    ctx.textAlign = 'left';
+
+    drawRoundedRect(ctx, 628, ry + 6, 488, 5, 2.5, 'rgba(255,255,255,0.05)', null);
+    drawRoundedRect(ctx, 628, ry + 6, Math.max(5, 488 * w.probability), 5, 2.5, '#F5B749', null);
+    drawRoundedRect(ctx, 628, ry + 13, Math.max(5, 488 * fProb), 5, 2.5, '#A78BFA', null);
+    drawRoundedRect(ctx, 628, ry + 20, Math.max(5, 488 * mProb), 4, 2, '#64748B', null);
+    ry += 52;
+  }
+
+  ctx.fillStyle = '#66738A';
+  ctx.font = '500 14px "JetBrains Mono", monospace';
+  ctx.fillText(shareUrl.replace(/^https?:\/\//, '').slice(0, 74), 56, 578);
+  ctx.textAlign = 'right';
+  ctx.fillText('github.com/OpenSpyUSA/prediction-story', 1144, 578);
+  ctx.textAlign = 'left';
+
+  return canvas.toDataURL('image/png');
+}

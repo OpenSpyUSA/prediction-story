@@ -1,0 +1,265 @@
+export const PACK_HISTORY_SEEDS = {
+  'civilization-2026-2033': [
+    {
+      date: '2025-11',
+      label: { en: '2025-11', zh: '2025-11' },
+      w0Prob: 0.24,
+      eventNote: {
+        en: 'Late 2025 AGI-hype peak: ~24% priced a 2026 fast-takeoff miracle (W0); early transformer supply queues not yet saturated.',
+        zh: '2025 年底“2026 AGI 速胜”预期高点：W0 一度占 24% 权重，高压变压器与并网排队尚未成为市场主叙事。',
+      },
+      marginals: {
+        M1_AGI_DISCOVERY: 0.66,
+        M2_POWER_WALL: 0.44,
+        M3_US_CN_SPLIT: 0.65,
+        M4_ORBITAL_REUSE: 0.26,
+        M5_BIO_REGEN: 0.34,
+        M6_PUBLIC_COMPACT: 0.44,
+      },
+    },
+    {
+      date: '2026-02',
+      label: { en: '2026-02', zh: '2026-02' },
+      w0Prob: 0.18,
+      eventNote: {
+        en: 'PJM/ERCOT interconnect delays widen past 4 years; W0 fades toward 18% as grid bottlenecks lift M2.',
+        zh: 'PJM 与得州并网排队拉长至 4 年以上，物理硬件墙推升 M2，W0 速胜预期回落至 18%。',
+      },
+      marginals: {
+        M1_AGI_DISCOVERY: 0.63,
+        M2_POWER_WALL: 0.51,
+        M3_US_CN_SPLIT: 0.69,
+        M4_ORBITAL_REUSE: 0.29,
+        M5_BIO_REGEN: 0.37,
+        M6_PUBLIC_COMPACT: 0.41,
+      },
+    },
+    {
+      date: '2026-06',
+      label: { en: '2026-06', zh: '2026-06' },
+      w0Prob: 0.11,
+      eventNote: {
+        en: 'H200/Blackwell cluster rollouts show strong inference gains but slower autonomous lab closure; US–China controls harden.',
+        zh: '算力集群大幅扩容但实验室全自主闭环节奏温和；中美出口管控加码，W0 跌至 11%。',
+      },
+      marginals: {
+        M1_AGI_DISCOVERY: 0.60,
+        M2_POWER_WALL: 0.58,
+        M3_US_CN_SPLIT: 0.72,
+        M4_ORBITAL_REUSE: 0.31,
+        M5_BIO_REGEN: 0.39,
+        M6_PUBLIC_COMPACT: 0.39,
+      },
+    },
+    {
+      date: '2026-09',
+      label: { en: '2026-09', zh: '2026-09' },
+      w0Prob: 0.04,
+      eventNote: {
+        en: 'Q3 orbital reuse milestones lift M4 while stalled Geneva AI treaty talks lower M6; 2026 AGI miracle drops to 4%.',
+        zh: '星舰发射复飞进度抬升 M4，日内瓦 AI 治理谈判停滞压低 M6，2026 速胜分支萎缩至 4%。',
+      },
+      marginals: {
+        M1_AGI_DISCOVERY: 0.58,
+        M2_POWER_WALL: 0.61,
+        M3_US_CN_SPLIT: 0.74,
+        M4_ORBITAL_REUSE: 0.33,
+        M5_BIO_REGEN: 0.41,
+        M6_PUBLIC_COMPACT: 0.37,
+      },
+    },
+    {
+      date: '2026-11',
+      label: { en: '2026-11', zh: '2026-11' },
+      w0Prob: 0.01,
+      eventNote: {
+        en: 'Final countdown to Dec 2026 expiration: W0 approaches 1% before full market collapse.',
+        zh: '2026 结算窗口最后冲刺：W0 跌至 1% 临界值，随后彻底坍缩归零。',
+      },
+      marginals: {
+        M1_AGI_DISCOVERY: 0.57,
+        M2_POWER_WALL: 0.63,
+        M3_US_CN_SPLIT: 0.75,
+        M4_ORBITAL_REUSE: 0.34,
+        M5_BIO_REGEN: 0.42,
+        M6_PUBLIC_COMPACT: 0.36,
+      },
+    },
+  ],
+
+  'us-macro-2028-2032': [
+    {
+      date: '2025-11',
+      label: { en: '2025-11', zh: '2025-11' },
+      w0Prob: 0.38,
+      eventNote: {
+        en: 'Late 2025 immediate recession scare: W0 (2026 Hard Landing) peaks at 38% alongside early tariff announcements.',
+        zh: '2025 年底关税冲击初现，市场对“2026 硬着陆衰退（W0）”定价高达 38%。',
+      },
+      marginals: {
+        P1_AI_LABOR: 0.36,
+        P2_TARIFF_INFLATION: 0.59,
+        P3_BOND_SHOCK: 0.42,
+        P4_POPULIST_SWEEP: 0.49,
+        P5_FED_PIVOT: 0.55,
+        P6_CAPITAL_TAX: 0.24,
+      },
+    },
+    {
+      date: '2026-02',
+      label: { en: '2026-02', zh: '2026-02' },
+      w0Prob: 0.31,
+      eventNote: {
+        en: 'AI data-center capex offsets industrial slowdown; 2026 recession odds ease to 31%.',
+        zh: 'AI 基建资本开支对冲传统制造业放缓，2026 衰退概率回落至 31%。',
+      },
+      marginals: {
+        P1_AI_LABOR: 0.39,
+        P2_TARIFF_INFLATION: 0.57,
+        P3_BOND_SHOCK: 0.40,
+        P4_POPULIST_SWEEP: 0.47,
+        P5_FED_PIVOT: 0.52,
+        P6_CAPITAL_TAX: 0.25,
+      },
+    },
+    {
+      date: '2026-06',
+      label: { en: '2026-06', zh: '2026-06' },
+      w0Prob: 0.22,
+      eventNote: {
+        en: 'White-collar entry-level hiring freezes sharpen (P1 rises); Treasury 10Y term premium fluctuates around 4.5%.',
+        zh: '初级白领岗位收缩加速（P1 上升），10 年期美债收益率维持高位拉锯。',
+      },
+      marginals: {
+        P1_AI_LABOR: 0.43,
+        P2_TARIFF_INFLATION: 0.55,
+        P3_BOND_SHOCK: 0.38,
+        P4_POPULIST_SWEEP: 0.46,
+        P5_FED_PIVOT: 0.49,
+        P6_CAPITAL_TAX: 0.27,
+      },
+    },
+    {
+      date: '2026-09',
+      label: { en: '2026-09', zh: '2026-09' },
+      w0Prob: 0.10,
+      eventNote: {
+        en: 'Resilient Q3 nominal GDP rules down acute 2026 recession (W0 → 10%); structural focus shifts to 2028 election.',
+        zh: 'Q3 名义 GDP 维持韧性，2026 急性硬着陆概率骤降至 10%，焦点转向 2028 周期。',
+      },
+      marginals: {
+        P1_AI_LABOR: 0.46,
+        P2_TARIFF_INFLATION: 0.53,
+        P3_BOND_SHOCK: 0.37,
+        P4_POPULIST_SWEEP: 0.45,
+        P5_FED_PIVOT: 0.48,
+        P6_CAPITAL_TAX: 0.28,
+      },
+    },
+    {
+      date: '2026-11',
+      label: { en: '2026-11', zh: '2026-11' },
+      w0Prob: 0.02,
+      eventNote: {
+        en: 'Year-end 2026 closes without NBER recession; W0 collapses from 2% to 0% archival baseline.',
+        zh: '2026 年底未触发 NBER 衰退判定，W0 由 2% 彻底归零封存。',
+      },
+      marginals: {
+        P1_AI_LABOR: 0.47,
+        P2_TARIFF_INFLATION: 0.52,
+        P3_BOND_SHOCK: 0.36,
+        P4_POPULIST_SWEEP: 0.44,
+        P5_FED_PIVOT: 0.47,
+        P6_CAPITAL_TAX: 0.29,
+      },
+    },
+  ],
+
+  'silicon-strait-2027-2031': [
+    {
+      date: '2025-11',
+      label: { en: '2025-11', zh: '2025-11' },
+      w0Prob: 0.12,
+      eventNote: {
+        en: '2026 Strait shock contract (W0) prices around 12%; allied Arizona/Kumamoto fabs still early in tooling ramp.',
+        zh: '“2026 台海入侵（W0）”合约徘徊在 12% 附近；美日海外晶圆厂尚处装机早期。',
+      },
+      marginals: {
+        S1_STRAIT_CRISIS: 0.17,
+        S2_CN_LITHO: 0.34,
+        S3_NON_TW_FABS: 0.31,
+        S4_TOTAL_EMBARGO: 0.44,
+        S5_MINERAL_SHOCK: 0.32,
+        S6_DETERRENCE_PACT: 0.59,
+      },
+    },
+    {
+      date: '2026-02',
+      label: { en: '2026-02', zh: '2026-02' },
+      w0Prob: 0.10,
+      eventNote: {
+        en: 'CoWoS packaging demand surges on next-gen AI accelerators; domestic lithography milestones lift S2.',
+        zh: 'AI 芯片驱动 CoWoS 需求暴涨；本土多重曝光与良率试产推升 S2。',
+      },
+      marginals: {
+        S1_STRAIT_CRISIS: 0.16,
+        S2_CN_LITHO: 0.36,
+        S3_NON_TW_FABS: 0.33,
+        S4_TOTAL_EMBARGO: 0.46,
+        S5_MINERAL_SHOCK: 0.33,
+        S6_DETERRENCE_PACT: 0.60,
+      },
+    },
+    {
+      date: '2026-06',
+      label: { en: '2026-06', zh: '2026-06' },
+      w0Prob: 0.07,
+      eventNote: {
+        en: 'Working military & trade channels stabilize near-term deterrence (W0 → 7%) while export controls tighten (S4 → 48%).',
+        zh: '双方危机沟通渠道维持底线威慑，短期冲突（W0）降至 7%，但技术管制收紧至 48%。',
+      },
+      marginals: {
+        S1_STRAIT_CRISIS: 0.15,
+        S2_CN_LITHO: 0.38,
+        S3_NON_TW_FABS: 0.35,
+        S4_TOTAL_EMBARGO: 0.48,
+        S5_MINERAL_SHOCK: 0.34,
+        S6_DETERRENCE_PACT: 0.61,
+      },
+    },
+    {
+      date: '2026-09',
+      label: { en: '2026-09', zh: '2026-09' },
+      w0Prob: 0.03,
+      eventNote: {
+        en: 'Kumamoto Phase 2 & Arizona fab yields improve (S3 → 37%); 2026 acute crisis horizon expires toward 3%.',
+        zh: '熊本与亚利桑那新厂良率爬坡至 37%，2026 窗口接近尾声，W0 降至 3%。',
+      },
+      marginals: {
+        S1_STRAIT_CRISIS: 0.14,
+        S2_CN_LITHO: 0.40,
+        S3_NON_TW_FABS: 0.37,
+        S4_TOTAL_EMBARGO: 0.49,
+        S5_MINERAL_SHOCK: 0.35,
+        S6_DETERRENCE_PACT: 0.62,
+      },
+    },
+    {
+      date: '2026-11',
+      label: { en: '2026-11', zh: '2026-11' },
+      w0Prob: 0.01,
+      eventNote: {
+        en: 'Final month of 2026 market resolves NO; deterrence attention shifts to 2027–2029 structural window.',
+        zh: '2026 合约进入最后结算月并归零，全部注意力转移至 2027–2031 中期结构博弈。',
+      },
+      marginals: {
+        S1_STRAIT_CRISIS: 0.14,
+        S2_CN_LITHO: 0.42,
+        S3_NON_TW_FABS: 0.38,
+        S4_TOTAL_EMBARGO: 0.50,
+        S5_MINERAL_SHOCK: 0.36,
+        S6_DETERRENCE_PACT: 0.62,
+      },
+    },
+  ],
+};

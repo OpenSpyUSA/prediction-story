@@ -63,6 +63,47 @@ describe('URL state permalink codec', () => {
     expect(straitOut.evidenceStates).toEqual({ E01: 'falsified' });
   });
 
+  it('round-trips customCpt overrides and Friend Challenge URLs cleanly', () => {
+    const cptQuery = encodeStateToQuery({
+      packId: 'civilization-2026-2033',
+      lang: 'en',
+      customCpt: {
+        M1_AGI_DISCOVERY: { prior: 0.77 },
+        M2_POWER_WALL: { table: { '1,1': 0.88, '0,0': 0.25 } },
+        M5_BIO_REGEN: { table: { '1': 0.72 } },
+      },
+    });
+    expect(cptQuery).toContain('cpt=');
+    const decodedCpt = decodeStateFromQuery(cptQuery);
+    expect(decodedCpt.customCpt).toEqual({
+      M1_AGI_DISCOVERY: { prior: 0.77 },
+      M2_POWER_WALL: { table: { '1,1': 0.88, '0,0': 0.25 } },
+      M5_BIO_REGEN: { table: { '1': 0.72 } },
+    });
+
+    const chQuery = encodeStateToQuery({
+      packId: 'us-macro-2028-2032',
+      lang: 'zh',
+      challenge: {
+        name: 'Alex',
+        targets: {
+          P1_AI_LABOR: 0.75,
+          P3_BOND_SHOCK: 0.65,
+        },
+      },
+    });
+    expect(chQuery).toContain('ch=');
+    const decodedCh = decodeStateFromQuery(chQuery);
+    expect(decodedCh.packId).toBe('us-macro-2028-2032');
+    expect(decodedCh.challenge).toEqual({
+      name: 'Alex',
+      targets: {
+        P1_AI_LABOR: 0.75,
+        P3_BOND_SHOCK: 0.65,
+      },
+    });
+  });
+
   it('sanitizes invalid query parameters safely', () => {
     const decoded = decodeStateFromQuery('?pack=unknown&lang=fr&w=W99&lock=M1:9,BAD:1&m=M4:999&ev=E99:c');
     expect(decoded.packId).toBeNull();
@@ -101,6 +142,17 @@ describe('All 3 Story Packs bilingual schema integrity', () => {
         for (const imp of sensor.impacts) {
           expect(varSet.has(imp.marketId)).toBe(true);
         }
+      }
+
+      expect(Object.keys(pack.artifacts || {})).toEqual(['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W0']);
+      for (const art of Object.values(pack.artifacts)) {
+        expect(art.publication.en).toBeTruthy();
+        expect(art.publication.zh).toBeTruthy();
+        expect(art.headline.en).toBeTruthy();
+        expect(art.headline.zh).toBeTruthy();
+        expect(art.excerpt.en).toBeTruthy();
+        expect(art.excerpt.zh).toBeTruthy();
+        expect(art.keyFigure.value).toBeTruthy();
       }
     }
   });

@@ -373,3 +373,48 @@ export function computeForecastComparison(userMultiverse, marketMultiverse, pack
     maxWorldShift,
   };
 }
+
+/**
+ * Computes 3-way head-to-head comparison between You, a Friend challenger, and Market consensus.
+ */
+export function computeThreeWayComparison(userMv, friendMv, marketMv, pack) {
+  const userVsMarket = computeForecastComparison(userMv, marketMv, pack);
+  const friendVsMarket = computeForecastComparison(friendMv, marketMv, pack);
+  const userVsFriend = computeForecastComparison(userMv, friendMv, pack);
+
+  const eps = 1e-6;
+  let closerToMarket = 'tie';
+  if (userVsMarket.klBits + eps < friendVsMarket.klBits) {
+    closerToMarket = 'user';
+  } else if (friendVsMarket.klBits + eps < userVsMarket.klBits) {
+    closerToMarket = 'friend';
+  }
+
+  let headToHeadArchetype;
+  if (userVsFriend.klBits < 0.05) {
+    headToHeadArchetype = {
+      en: 'Ideological Twins',
+      zh: '所见略同 · 镜像推演者',
+    };
+  } else if (userVsFriend.klBits < 0.28) {
+    headToHeadArchetype = {
+      en: 'Tactical Split',
+      zh: '战术分歧 · 局部对垒',
+    };
+  } else {
+    headToHeadArchetype = {
+      en: 'Parallel Universe Clash',
+      zh: '平行宇宙大碰撞',
+    };
+  }
+
+  return {
+    userVsMarket,
+    friendVsMarket,
+    klUserFriend: userVsFriend.klBits,
+    friendGap: userVsFriend.biggestDriverGap,
+    maxUserFriendWorldShift: userVsFriend.maxWorldShift,
+    closerToMarket,
+    headToHeadArchetype,
+  };
+}
