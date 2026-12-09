@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-09T07:09:12.402Z",
+  "fetchedAt": "2026-12-09T07:45:00.664Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-09T07:09:12.402Z",
+      "fetchedAt": "2026-12-09T07:45:00.566Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,9 +94,9 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-09T07:09:11.774Z",
+      "fetchedAt": "2026-12-09T07:45:00.664Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
-      "liveCount": 3,
+      "liveCount": 6,
       "totalCount": 6,
       "markets": [
         {
@@ -131,21 +131,21 @@
           "id": "P3_BOND_SHOCK",
           "code": "P3",
           "liveApplyMode": "reference",
-          "snapshotProbability": 0.36,
-          "liveProbability": null,
-          "effectiveProbability": 0.36,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Workbench structural prior (snapshot)"
+          "snapshotProbability": 0.357,
+          "liveProbability": 0.9799,
+          "effectiveProbability": 0.9799,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "10 Year Treasury Yield at 3.5%+ on 12/31/2026?",
+          "matchedUrl": "https://manifold.markets/SuperTaxGenius/10-year-treasury-yield-at-35-on-123",
+          "bettors": 18,
+          "note": "Manifold Live Search (18 traders): 10 Year Treasury Yield at 3.5%+ on 12/31/2026?"
         },
         {
           "id": "P4_POPULIST_SWEEP",
           "code": "P4",
           "liveApplyMode": "reference",
-          "snapshotProbability": 0.44,
+          "snapshotProbability": 0.444,
           "liveProbability": 0.1207,
           "effectiveProbability": 0.1207,
           "status": "live",
@@ -159,36 +159,36 @@
           "id": "P5_FED_PIVOT",
           "code": "P5",
           "liveApplyMode": "reference",
-          "snapshotProbability": 0.47,
-          "liveProbability": null,
-          "effectiveProbability": 0.47,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Workbench structural prior (snapshot)"
+          "snapshotProbability": 0.485,
+          "liveProbability": 0.1597,
+          "effectiveProbability": 0.1597,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "Will the Fed change its 2% inflation target before the end of Trump’s term?",
+          "matchedUrl": "https://manifold.markets/Tyler31/will-the-fed-change-its-2-inflation",
+          "bettors": 50,
+          "note": "Manifold Live Search (50 traders): Will the Fed change its 2% inflation target before the end of Trump’s term?"
         },
         {
           "id": "P6_CAPITAL_TAX",
           "code": "P6",
           "liveApplyMode": "reference",
-          "snapshotProbability": 0.29,
-          "liveProbability": null,
-          "effectiveProbability": 0.29,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Workbench structural prior (snapshot)"
+          "snapshotProbability": 0.291,
+          "liveProbability": 0.15,
+          "effectiveProbability": 0.15,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "UBI in the US by 2030?",
+          "matchedUrl": "https://manifold.markets/ahalekelly/ubi-in-the-us-by-2030",
+          "bettors": 33,
+          "note": "Manifold Live Search (33 traders): UBI in the US by 2030?"
         }
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-09T07:09:11.740Z",
+      "fetchedAt": "2026-12-09T07:45:00.623Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
-      "liveCount": 1,
+      "liveCount": 4,
       "totalCount": 6,
       "markets": [
         {
@@ -217,63 +217,63 @@
           "matchedQuestion": null,
           "matchedUrl": null,
           "bettors": null,
-          "note": "Workbench structural prior (snapshot)"
+          "note": "Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
         },
         {
           "id": "S3_NON_TW_FABS",
           "code": "S3",
           "liveApplyMode": "reference",
-          "snapshotProbability": 0.38,
-          "liveProbability": null,
-          "effectiveProbability": 0.38,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Workbench structural prior (snapshot)"
+          "snapshotProbability": 0.382,
+          "liveProbability": 0.3051,
+          "effectiveProbability": 0.3051,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "Will Elon's Terafab produce a single chip before 2028?",
+          "matchedUrl": "https://manifold.markets/xjp/will-elons-terafab-produce-a-single",
+          "bettors": 22,
+          "note": "Manifold Live Search (22 traders): Will Elon's Terafab produce a single chip before 2028?"
         },
         {
           "id": "S4_TOTAL_EMBARGO",
           "code": "S4",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.5,
-          "liveProbability": null,
-          "effectiveProbability": 0.5,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Workbench structural prior (snapshot)"
+          "liveProbability": 0.0768,
+          "effectiveProbability": 0.0768,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "Will China have a commercial, domestically-built EUV machine by the end of 2026?",
+          "matchedUrl": "https://manifold.markets/Shump/will-china-have-a-commercial-domest",
+          "bettors": 38,
+          "note": "Manifold Live Search (38 traders): Will China have a commercial, domestically-built EUV machine by the end of 2026?"
         },
         {
           "id": "S5_MINERAL_SHOCK",
           "code": "S5",
           "liveApplyMode": "reference",
-          "snapshotProbability": 0.36,
-          "liveProbability": null,
-          "effectiveProbability": 0.36,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Workbench structural prior (snapshot)"
+          "snapshotProbability": 0.356,
+          "liveProbability": 0.1185,
+          "effectiveProbability": 0.1185,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "Will China reinstate or enforce export restrictions on gallium after current suspension expires in Nov?",
+          "matchedUrl": "https://manifold.markets/MikhailTal/will-china-reinstate-or-enforce-exp",
+          "bettors": 46,
+          "note": "Manifold Live Search (46 traders): Will China reinstate or enforce export restrictions on gallium after current suspension expires in Nov?"
         },
         {
           "id": "S6_DETERRENCE_PACT",
           "code": "S6",
           "liveApplyMode": "reference",
-          "snapshotProbability": 0.62,
+          "snapshotProbability": 0.607,
           "liveProbability": null,
-          "effectiveProbability": 0.62,
+          "effectiveProbability": 0.607,
           "status": "snapshot",
           "sourceUsed": "local-snapshot",
           "matchedQuestion": null,
           "matchedUrl": null,
           "bettors": null,
-          "note": "Workbench structural prior (snapshot)"
+          "note": "Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
         }
       ]
     }
@@ -364,6 +364,6 @@
       "note": "Manifold Live Search (36 traders): Will universal basic income be introduced in the U.S. by 2030?"
     }
   ],
-  "liveCount": 7,
+  "liveCount": 13,
   "totalCount": 18
 }

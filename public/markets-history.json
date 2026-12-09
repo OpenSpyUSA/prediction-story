@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T07:09:12.402Z",
+  "updatedAt": "2026-12-09T07:45:00.664Z",
   "packs": {
     "civilization-2026-2033": [
       {
@@ -18,28 +18,28 @@
     "us-macro-2028-2032": [
       {
         "date": "2026-12-09",
-        "liveCount": 3,
+        "liveCount": 6,
         "marginals": {
           "P1_AI_LABOR": 0.48,
           "P2_TARIFF_INFLATION": 0.52,
-          "P3_BOND_SHOCK": 0.36,
-          "P4_POPULIST_SWEEP": 0.44,
-          "P5_FED_PIVOT": 0.47,
-          "P6_CAPITAL_TAX": 0.29
+          "P3_BOND_SHOCK": 0.357,
+          "P4_POPULIST_SWEEP": 0.444,
+          "P5_FED_PIVOT": 0.485,
+          "P6_CAPITAL_TAX": 0.291
         }
       }
     ],
     "silicon-strait-2027-2031": [
       {
         "date": "2026-12-09",
-        "liveCount": 1,
+        "liveCount": 4,
         "marginals": {
           "S1_STRAIT_CRISIS": 0.14,
           "S2_CN_LITHO": 0.42,
-          "S3_NON_TW_FABS": 0.38,
+          "S3_NON_TW_FABS": 0.382,
           "S4_TOTAL_EMBARGO": 0.5,
-          "S5_MINERAL_SHOCK": 0.36,
-          "S6_DETERRENCE_PACT": 0.62
+          "S5_MINERAL_SHOCK": 0.356,
+          "S6_DETERRENCE_PACT": 0.607
         }
       }
     ]
