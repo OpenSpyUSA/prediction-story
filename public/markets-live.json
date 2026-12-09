@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-09T06:20:44.937Z",
+  "fetchedAt": "2026-12-09T07:09:12.402Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-09T06:20:44.937Z",
+      "fetchedAt": "2026-12-09T07:09:12.402Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-09T06:20:44.798Z",
+      "fetchedAt": "2026-12-09T07:09:11.774Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-09T06:20:44.765Z",
+      "fetchedAt": "2026-12-09T07:09:11.740Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 1,
       "totalCount": 6,

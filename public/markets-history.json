@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-09T07:00:33.182Z",
+  "updatedAt": "2026-12-09T07:09:12.402Z",
   "packs": {
     "civilization-2026-2033": [
       {
         "date": "2026-12-09",
-        "liveCount": 0,
+        "liveCount": 3,
         "marginals": {
-          "M1_AGI_DISCOVERY": 0.58,
+          "M1_AGI_DISCOVERY": 0.55,
           "M2_POWER_WALL": 0.638,
           "M3_US_CN_SPLIT": 0.76,
           "M4_ORBITAL_REUSE": 0.339,
@@ -18,7 +18,7 @@
     "us-macro-2028-2032": [
       {
         "date": "2026-12-09",
-        "liveCount": 0,
+        "liveCount": 3,
         "marginals": {
           "P1_AI_LABOR": 0.48,
           "P2_TARIFF_INFLATION": 0.52,
@@ -32,7 +32,7 @@
     "silicon-strait-2027-2031": [
       {
         "date": "2026-12-09",
-        "liveCount": 0,
+        "liveCount": 1,
         "marginals": {
           "S1_STRAIT_CRISIS": 0.14,
           "S2_CN_LITHO": 0.42,
