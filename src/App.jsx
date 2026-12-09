@@ -140,14 +140,20 @@ export default function App() {
     setIsSyncing(true);
     try {
       let payload = null;
-      try {
-        const res = await fetch('/api/markets/live', { cache: 'no-store' });
-        const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('application/json')) {
-          payload = await res.json();
+      const isStaticHost =
+        typeof window !== 'undefined' &&
+        (window.location.hostname.endsWith('github.io') || window.location.protocol === 'file:');
+
+      if (!isStaticHost) {
+        try {
+          const res = await fetch('/api/markets/live', { cache: 'no-store' });
+          const contentType = res.headers.get('content-type') || '';
+          if (res.ok && contentType.includes('application/json')) {
+            payload = await res.json();
+          }
+        } catch {
+          // Ignore and fall back to static JSON
         }
-      } catch {
-        // Ignore and fall back to static Pages JSON
       }
 
       if (!payload) {

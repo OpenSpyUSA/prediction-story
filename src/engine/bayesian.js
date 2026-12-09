@@ -260,14 +260,14 @@ export function runBayesianInference({
     M3_US_CN_SPLIT: baseMarginals.M3_US_CN_SPLIT,
   });
 
-  const nonRootTargets = {};
-  for (const id of ['M2_POWER_WALL', 'M4_ORBITAL_REUSE', 'M5_BIO_REGEN', 'M6_PUBLIC_COMPACT']) {
+  const allBaselineTargets = {};
+  for (const id of MARKET_ORDER) {
     if (Number.isFinite(baseMarginals[id])) {
-      nonRootTargets[id] = baseMarginals[id];
+      allBaselineTargets[id] = baseMarginals[id];
     }
   }
-  if (Object.keys(nonRootTargets).length > 0) {
-    states = applyIPF(states, nonRootTargets, {}, 20);
+  if (Object.keys(allBaselineTargets).length > 0) {
+    states = applyIPF(states, allBaselineTargets, {}, 24);
   }
 
   const baselinePriorStates = states;

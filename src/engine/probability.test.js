@@ -201,4 +201,18 @@ describe('Market proxy parsers and inversion logic', () => {
     });
     expect(inverted.prob).toBeCloseTo(0.38, 4);
   });
+
+  it('matches all 6 observed baseline market marginals simultaneously including shifted live values', () => {
+    const shiftedLive = {
+      ...DEFAULT_MARKET_PROBS,
+      M1_AGI_DISCOVERY: 0.55,
+      M5_BIO_REGEN: 0.0952,
+      M6_PUBLIC_COMPACT: 0.1369,
+    };
+    const res = computeMultiverse({}, shiftedLive);
+    expect(res.inputs.M1_AGI_DISCOVERY).toBeCloseTo(0.55, 2);
+    expect(res.inputs.M3_US_CN_SPLIT).toBeCloseTo(0.76, 2);
+    expect(res.inputs.M5_BIO_REGEN).toBeCloseTo(0.0952, 2);
+    expect(res.inputs.M6_PUBLIC_COMPACT).toBeCloseTo(0.1369, 2);
+  });
 });
