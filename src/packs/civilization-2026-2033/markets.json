@@ -148,10 +148,10 @@
       "polymarketSlug": "will-starship-be-fully-reusable-before-2027",
       "manifoldSlug": null,
       "manifoldSearch": {
-        "terms": ["Starship orbital refueling", "Starship reuse 2027", "Starship catch"],
-        "mustMatch": "Starship.*(refuel|reus|orbit|catch)",
-        "excludeMatch": "(Mars|Moon|lunar|human|crew|people|before 2026|2025)",
-        "minBettors": 20,
+        "terms": ["Starship orbital 2027", "Starship orbital 2028", "Starship reuse 2028"],
+        "mustMatch": "Starship.*(refuel|reus|orbit|catch).*(2027|2028|2029|2030)",
+        "excludeMatch": "(Mars|Moon|lunar|human|crew|people|before 2026|2025|during 2026|in 2026|ACX 2026)",
+        "minBettors": 15,
         "searchInvert": false
       },
       "snapshotProbability": 0.339,
