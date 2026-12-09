@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-09T06:12:42.260Z",
+  "fetchedAt": "2026-12-09T06:20:44.937Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-09T06:12:42.260Z",
+      "fetchedAt": "2026-12-09T06:20:44.937Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
-      "liveCount": 0,
+      "liveCount": 3,
       "totalCount": 6,
       "markets": [
         {
@@ -12,14 +12,14 @@
           "code": "M1",
           "liveApplyMode": "direct",
           "snapshotProbability": 0.58,
-          "liveProbability": null,
-          "effectiveProbability": 0.58,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+          "liveProbability": 0.55,
+          "effectiveProbability": 0.55,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "Will we get AGI before 2030?",
+          "matchedUrl": "https://manifold.markets/RemNi/will-we-get-agi-before-2030",
+          "bettors": 357,
+          "note": "Manifold Live Search (357 traders): Will we get AGI before 2030?"
         },
         {
           "id": "M2_POWER_WALL",
@@ -33,7 +33,7 @@
           "matchedQuestion": null,
           "matchedUrl": null,
           "bettors": null,
-          "note": "Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+          "note": "Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
         },
         {
           "id": "M3_US_CN_SPLIT",
@@ -47,7 +47,7 @@
           "matchedQuestion": null,
           "matchedUrl": null,
           "bettors": null,
-          "note": "Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+          "note": "Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
         },
         {
           "id": "M4_ORBITAL_REUSE",
@@ -61,42 +61,42 @@
           "matchedQuestion": null,
           "matchedUrl": null,
           "bettors": null,
-          "note": "Polymarket Gamma: timeout; Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+          "note": "Polymarket Gamma: No active outcome price; Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
         },
         {
           "id": "M5_BIO_REGEN",
           "code": "M5",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.42,
-          "liveProbability": null,
-          "effectiveProbability": 0.42,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+          "liveProbability": 0.0952,
+          "effectiveProbability": 0.0952,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "By 2030, will there be a cure to aging?",
+          "matchedUrl": "https://manifold.markets/DanielKilian/by-2030-will-there-be-a-cure-to-agi",
+          "bettors": 406,
+          "note": "Manifold Live Search (406 traders): By 2030, will there be a cure to aging?"
         },
         {
           "id": "M6_PUBLIC_COMPACT",
           "code": "M6",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.362,
-          "liveProbability": null,
-          "effectiveProbability": 0.362,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+          "liveProbability": 0.1369,
+          "effectiveProbability": 0.1369,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "Will universal basic income be introduced in the U.S. by 2030?",
+          "matchedUrl": "https://manifold.markets/YakshBirla/will-universal-basic-income-be-intr",
+          "bettors": 36,
+          "note": "Manifold Live Search (36 traders): Will universal basic income be introduced in the U.S. by 2030?"
         }
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-09T06:12:36.930Z",
+      "fetchedAt": "2026-12-09T06:20:44.798Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
-      "liveCount": 0,
+      "liveCount": 3,
       "totalCount": 6,
       "markets": [
         {
@@ -104,28 +104,28 @@
           "code": "P1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.48,
-          "liveProbability": null,
-          "effectiveProbability": 0.48,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+          "liveProbability": 0.3,
+          "effectiveProbability": 0.3,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?",
+          "matchedUrl": "https://manifold.markets/ScottAlexander/by-2028-will-there-be-a-visible-bre",
+          "bettors": 676,
+          "note": "Manifold Live Search (676 traders): By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?"
         },
         {
           "id": "P2_TARIFF_INFLATION",
           "code": "P2",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.52,
-          "liveProbability": null,
-          "effectiveProbability": 0.52,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+          "liveProbability": 0.4832,
+          "effectiveProbability": 0.4832,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "Will US inflation be 3% or more in 2027?",
+          "matchedUrl": "https://manifold.markets/Tyler31/will-us-inflation-be-3-or-more-in-2-PuUNSCuL99",
+          "bettors": 24,
+          "note": "Manifold Live Search (24 traders): Will US inflation be 3% or more in 2027?"
         },
         {
           "id": "P3_BOND_SHOCK",
@@ -146,14 +146,14 @@
           "code": "P4",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.44,
-          "liveProbability": null,
-          "effectiveProbability": 0.44,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+          "liveProbability": 0.1207,
+          "effectiveProbability": 0.1207,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "Will JD Vance win the 2028 US Presidential Election?",
+          "matchedUrl": "https://manifold.markets/LarsDoucet/will-jd-vance-win-the-2028-us-presi",
+          "bettors": 406,
+          "note": "Manifold Live Search (406 traders): Will JD Vance win the 2028 US Presidential Election?"
         },
         {
           "id": "P5_FED_PIVOT",
@@ -186,9 +186,9 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-09T06:12:36.928Z",
+      "fetchedAt": "2026-12-09T06:20:44.765Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
-      "liveCount": 0,
+      "liveCount": 1,
       "totalCount": 6,
       "markets": [
         {
@@ -196,14 +196,14 @@
           "code": "S1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.14,
-          "liveProbability": null,
-          "effectiveProbability": 0.14,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+          "liveProbability": 0.1107,
+          "effectiveProbability": 0.1107,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "Will China attempt to invade Taiwan by the end of 2027?",
+          "matchedUrl": "https://manifold.markets/MarlonK/will-china-attempt-to-invade-taiwan",
+          "bettors": 600,
+          "note": "Manifold Live Search (600 traders): Will China attempt to invade Taiwan by the end of 2027?"
         },
         {
           "id": "S2_CN_LITHO",
@@ -284,14 +284,14 @@
       "code": "M1",
       "liveApplyMode": "direct",
       "snapshotProbability": 0.58,
-      "liveProbability": null,
-      "effectiveProbability": 0.58,
-      "status": "snapshot",
-      "sourceUsed": "local-snapshot",
-      "matchedQuestion": null,
-      "matchedUrl": null,
-      "bettors": null,
-      "note": "Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+      "liveProbability": 0.55,
+      "effectiveProbability": 0.55,
+      "status": "live",
+      "sourceUsed": "Manifold Live Search",
+      "matchedQuestion": "Will we get AGI before 2030?",
+      "matchedUrl": "https://manifold.markets/RemNi/will-we-get-agi-before-2030",
+      "bettors": 357,
+      "note": "Manifold Live Search (357 traders): Will we get AGI before 2030?"
     },
     {
       "id": "M2_POWER_WALL",
@@ -305,7 +305,7 @@
       "matchedQuestion": null,
       "matchedUrl": null,
       "bettors": null,
-      "note": "Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+      "note": "Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
     },
     {
       "id": "M3_US_CN_SPLIT",
@@ -319,7 +319,7 @@
       "matchedQuestion": null,
       "matchedUrl": null,
       "bettors": null,
-      "note": "Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+      "note": "Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
     },
     {
       "id": "M4_ORBITAL_REUSE",
@@ -333,37 +333,37 @@
       "matchedQuestion": null,
       "matchedUrl": null,
       "bettors": null,
-      "note": "Polymarket Gamma: timeout; Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+      "note": "Polymarket Gamma: No active outcome price; Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
     },
     {
       "id": "M5_BIO_REGEN",
       "code": "M5",
       "liveApplyMode": "reference",
       "snapshotProbability": 0.42,
-      "liveProbability": null,
-      "effectiveProbability": 0.42,
-      "status": "snapshot",
-      "sourceUsed": "local-snapshot",
-      "matchedQuestion": null,
-      "matchedUrl": null,
-      "bettors": null,
-      "note": "Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+      "liveProbability": 0.0952,
+      "effectiveProbability": 0.0952,
+      "status": "live",
+      "sourceUsed": "Manifold Live Search",
+      "matchedQuestion": "By 2030, will there be a cure to aging?",
+      "matchedUrl": "https://manifold.markets/DanielKilian/by-2030-will-there-be-a-cure-to-agi",
+      "bettors": 406,
+      "note": "Manifold Live Search (406 traders): By 2030, will there be a cure to aging?"
     },
     {
       "id": "M6_PUBLIC_COMPACT",
       "code": "M6",
       "liveApplyMode": "reference",
       "snapshotProbability": 0.362,
-      "liveProbability": null,
-      "effectiveProbability": 0.362,
-      "status": "snapshot",
-      "sourceUsed": "local-snapshot",
-      "matchedQuestion": null,
-      "matchedUrl": null,
-      "bettors": null,
-      "note": "Metaculus API: No anonymous CP; Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+      "liveProbability": 0.1369,
+      "effectiveProbability": 0.1369,
+      "status": "live",
+      "sourceUsed": "Manifold Live Search",
+      "matchedQuestion": "Will universal basic income be introduced in the U.S. by 2030?",
+      "matchedUrl": "https://manifold.markets/YakshBirla/will-universal-basic-income-be-intr",
+      "bettors": 36,
+      "note": "Manifold Live Search (36 traders): Will universal basic income be introduced in the U.S. by 2030?"
     }
   ],
-  "liveCount": 0,
+  "liveCount": 7,
   "totalCount": 18
 }
