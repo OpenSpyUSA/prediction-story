@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sync:
@@ -29,7 +30,9 @@ jobs:
           METACULUS_API_TOKEN: ${{ secrets.METACULUS_API_TOKEN }}
         run: npm run sync-markets
 
-      - name: Commit updated live market feed if changed
+      - name: Commit updated live market feed and trigger Pages deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$(git status --porcelain public/markets-live.json)" ]; then
             git config user.name "github-actions[bot]"
@@ -37,6 +40,7 @@ jobs:
             git add public/markets-live.json
             git commit -m "chore(markets): sync live prediction market feed"
             git push
+            gh workflow run deploy.yml
           else
             echo "No live feed changes detected."
           fi
