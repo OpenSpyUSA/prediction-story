@@ -9,6 +9,7 @@ import {
   applyInversion,
   parseMetaculusProbability,
   parsePolymarketPrice,
+  selectBestManifoldMarket,
 } from '../server/marketProxy.js';
 
 const EVIDENCE_SENSORS = DEFAULT_PACK.evidenceSensors;
@@ -151,5 +152,53 @@ describe('Market proxy parsers and inversion logic', () => {
 
     const polyPrice = parsePolymarketPrice([{ outcomePrices: '["0.31", "0.69"]' }]);
     expect(polyPrice).toBeCloseTo(0.31, 4);
+  });
+
+  it('selects the highest-participation valid binary Manifold market and applies searchInvert', () => {
+    const sampleList = [
+      {
+        question: 'Will AGI arrive before 2026?',
+        slug: 'agi-before-2026',
+        isResolved: false,
+        outcomeType: 'BINARY',
+        uniqueBettorCount: 300,
+        probability: 0.12,
+      },
+      {
+        question: 'Low liquidity AGI by 2029?',
+        slug: 'low-liq-agi-2029',
+        isResolved: false,
+        outcomeType: 'BINARY',
+        uniqueBettorCount: 4,
+        probability: 0.45,
+      },
+      {
+        question: 'Will AI achieve general intelligence before 2030?',
+        slug: 'ai-general-intelligence-2030',
+        isResolved: false,
+        outcomeType: 'BINARY',
+        uniqueBettorCount: 185,
+        probability: 0.62,
+        url: 'https://manifold.markets/test/ai-general-intelligence-2030',
+      },
+    ];
+
+    const picked = selectBestManifoldMarket(sampleList, {
+      mustMatch: '(AGI|general intelligence).*(2029|2030)',
+      excludeMatch: 'before 2026',
+      minBettors: 15,
+      searchInvert: false,
+    });
+    expect(picked).not.toBeNull();
+    expect(picked.prob).toBeCloseTo(0.62, 4);
+    expect(picked.bettors).toBe(185);
+
+    const inverted = selectBestManifoldMarket(sampleList, {
+      mustMatch: '(AGI|general intelligence).*(2029|2030)',
+      excludeMatch: 'before 2026',
+      minBettors: 15,
+      searchInvert: true,
+    });
+    expect(inverted.prob).toBeCloseTo(0.38, 4);
   });
 });

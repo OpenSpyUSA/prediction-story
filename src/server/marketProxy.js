@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const TIMEOUT_MS = 4000;
+const TIMEOUT_MS = 5000;
 
 export function clampProbability(value) {
   const num = Number(value);
@@ -85,6 +85,40 @@ function parseManifoldProbability(payload) {
   return clampProbability(payload?.probability);
 }
 
+export function selectBestManifoldMarket(marketsList, searchConfig = {}) {
+  if (!Array.isArray(marketsList) || marketsList.length === 0) return null;
+  const minBettors = searchConfig.minBettors ?? 15;
+  const mustRe = searchConfig.mustMatch ? new RegExp(searchConfig.mustMatch, 'i') : null;
+  const excludeRe = searchConfig.excludeMatch ? new RegExp(searchConfig.excludeMatch, 'i') : null;
+
+  const candidates = marketsList.filter((m) => {
+    if (!m || m.isResolved) return false;
+    if (m.outcomeType !== 'BINARY') return false;
+    if ((m.uniqueBettorCount || 0) < minBettors) return false;
+    const p = Number(m.probability);
+    if (!Number.isFinite(p) || p <= 0.01 || p >= 0.99) return false;
+
+    const text = `${m.question || ''} ${m.slug || ''}`;
+    if (mustRe && !mustRe.test(text)) return false;
+    if (excludeRe && excludeRe.test(text)) return false;
+    return true;
+  });
+
+  if (candidates.length === 0) return null;
+
+  candidates.sort((a, b) => (b.uniqueBettorCount || 0) - (a.uniqueBettorCount || 0));
+  const best = candidates[0];
+  const prob = applyInversion(clampProbability(best.probability), Boolean(searchConfig.searchInvert));
+  if (prob === null) return null;
+
+  return {
+    prob,
+    matchedQuestion: best.question,
+    matchedUrl: best.url || (best.slug ? `https://manifold.markets/${best.slug}` : null),
+    bettors: best.uniqueBettorCount || 0,
+  };
+}
+
 async function fetchJsonWithTimeout(url, headers = {}) {
   const res = await fetch(url, {
     headers: {
@@ -109,13 +143,16 @@ export async function probeMarketLive(market, env = process.env) {
     effectiveProbability: market.snapshotProbability,
     status: 'snapshot',
     sourceUsed: 'local-snapshot',
-    note: '使用本地 2026-12-08 校准快照',
+    matchedQuestion: null,
+    matchedUrl: null,
+    bettors: null,
+    note: 'Calibrated 2026-12-08 snapshot',
   };
 
   if (market.resolved) {
     return {
       ...baseResult,
-      note: `合约已趋近结算（${market.resolved}），归档为已坍缩事件`,
+      note: `Resolved ${market.resolved} (archived collapsed branch)`,
     };
   }
 
@@ -128,8 +165,14 @@ export async function probeMarketLive(market, env = process.env) {
         const url = `https://gamma-api.polymarket.com/markets?slug=${encodeURIComponent(market.polymarketSlug)}`;
         const json = await fetchJsonWithTimeout(url);
         const prob = applyInversion(parsePolymarketPrice(json), market.invert);
-        if (prob === null) throw new Error('未返回有效盘口价格');
-        return prob;
+        if (prob === null) throw new Error('No active outcome price');
+        const first = Array.isArray(json) ? json[0] : json;
+        return {
+          prob,
+          matchedQuestion: first?.question || null,
+          matchedUrl: first?.slug ? `https://polymarket.com/event/${first.slug}` : market.url,
+          bettors: null,
+        };
       },
     });
   }
@@ -147,12 +190,15 @@ export async function probeMarketLive(market, env = process.env) {
         const prob = applyInversion(rawProb, market.invert);
         if (prob === null) {
           throw new Error(
-            env.METACULUS_API_TOKEN
-              ? '暂不支持该题型或无聚合概率'
-              : 'Metaculus 匿名请求未返回社区概率（CP），回退快照'
+            env.METACULUS_API_TOKEN ? 'Unsupported question type or no CP' : 'No anonymous CP'
           );
         }
-        return prob;
+        return {
+          prob,
+          matchedQuestion: json?.title || null,
+          matchedUrl: market.url,
+          bettors: json?.nr_forecasters || null,
+        };
       },
     });
   }
@@ -164,8 +210,43 @@ export async function probeMarketLive(market, env = process.env) {
         const url = `https://api.manifold.markets/v0/slug/${encodeURIComponent(market.manifoldSlug)}`;
         const json = await fetchJsonWithTimeout(url);
         const prob = applyInversion(parseManifoldProbability(json), market.invert);
-        if (prob === null) throw new Error('未返回有效概率');
-        return prob;
+        if (prob === null) throw new Error('No valid probability');
+        return {
+          prob,
+          matchedQuestion: json?.question || null,
+          matchedUrl: json?.url || market.url,
+          bettors: json?.uniqueBettorCount || null,
+        };
+      },
+    });
+  }
+
+  if (market.manifoldSearch?.terms?.length) {
+    attempts.push({
+      source: 'Manifold Live Search',
+      run: async () => {
+        const aggregated = [];
+        const settled = await Promise.allSettled(
+          market.manifoldSearch.terms.map((term) => {
+            const url = `https://api.manifold.markets/v0/search-markets?term=${encodeURIComponent(
+              term
+            )}&filter=open&contractType=BINARY&sort=liquidity&limit=10`;
+            return fetchJsonWithTimeout(url);
+          })
+        );
+        for (const r of settled) {
+          if (r.status === 'fulfilled' && Array.isArray(r.value)) {
+            aggregated.push(...r.value);
+          }
+        }
+        if (aggregated.length === 0) {
+          throw new Error('Manifold search unreachable or empty');
+        }
+        const picked = selectBestManifoldMarket(aggregated, market.manifoldSearch);
+        if (!picked) {
+          throw new Error('No matching open binary contract above bettor threshold');
+        }
+        return picked;
       },
     });
   }
@@ -173,36 +254,39 @@ export async function probeMarketLive(market, env = process.env) {
   if (attempts.length === 0) {
     return {
       ...baseResult,
-      note: '工作台结构化先验节点，暂无公开单盘口，采用研究校准快照',
+      note: 'Workbench structural prior (snapshot)',
     };
   }
 
   const failures = [];
   for (const attempt of attempts) {
     try {
-      const prob = await attempt.run();
+      const hit = await attempt.run();
       return {
         ...baseResult,
-        liveProbability: prob,
-        effectiveProbability: prob,
+        liveProbability: hit.prob,
+        effectiveProbability: hit.prob,
         status: 'live',
         sourceUsed: attempt.source,
-        note: market.invert
-          ? `已同步 ${attempt.source} 实时概率（已按 1-p 取反映射）`
-          : `已同步 ${attempt.source} 实时概率`,
+        matchedQuestion: hit.matchedQuestion,
+        matchedUrl: hit.matchedUrl,
+        bettors: hit.bettors,
+        note: `${attempt.source}${hit.bettors ? ` (${hit.bettors} traders)` : ''}: ${
+          hit.matchedQuestion || 'Synced live odds'
+        }`,
       };
     } catch (err) {
       const reason =
         err?.name === 'TimeoutError' || err?.name === 'AbortError'
-          ? '连接超时'
-          : err?.message || '请求失败';
+          ? 'timeout'
+          : err?.message || 'failed';
       failures.push(`${attempt.source}: ${reason}`);
     }
   }
 
   return {
     ...baseResult,
-    note: `${failures.join('；')} → 已安全回退快照`,
+    note: `${failures.join('; ')} → snapshot fallback`,
   };
 }
 

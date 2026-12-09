@@ -993,6 +993,22 @@ a:hover {
   flex-wrap: wrap;
 }
 
+.matched-contract-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(52, 211, 153, 0.06);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.matched-contract-link {
+  font-size: 0.77rem;
+  line-height: 1.4;
+  color: var(--accent-live);
+}
+
 .atomic-table td.bit-no {
   color: var(--text-muted);
 }

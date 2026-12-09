@@ -237,6 +237,23 @@ export default function EvidenceAndAudit({
                     {t(lang, 'modelRoleLabel')} {pickText(item.drivesWorlds, lang)}
                   </div>
 
+                  {diag?.matchedQuestion && (
+                    <div className="matched-contract-box">
+                      <span className="badge badge-live">
+                        {diag.sourceUsed}
+                        {diag.bettors ? ` · ${diag.bettors} traders` : ''}
+                      </span>
+                      <a
+                        href={diag.matchedUrl || item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="matched-contract-link"
+                      >
+                        {diag.matchedQuestion} <ExternalLink size={11} style={{ verticalAlign: '-1px' }} />
+                      </a>
+                    </div>
+                  )}
+
                   <div className="market-diag">
                     <span>{diag?.note || `Snapshot ${item.snapshotDate}`}</span>
                     <a href={item.url} target="_blank" rel="noreferrer">
