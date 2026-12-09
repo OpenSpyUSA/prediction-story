@@ -59,9 +59,9 @@
       },
       "url": "https://www.metaculus.com/questions/20466/",
       "manifoldSearch": {
-        "terms": ["China semiconductor 2030", "SMIC Huawei chip", "China EUV lithography"],
-        "mustMatch": "(China|Chinese|SMIC|Huawei).*(chip|semiconductor|EUV|lithography|nm).*(2027|2028|2029|2030)",
-        "excludeMatch": "(before 2026|2024|2025)",
+        "terms": ["China EUV", "China semiconductor 2030", "SMIC 5nm", "Huawei chip"],
+        "mustMatch": "(?=.*(2027|2028|2029|2030))(?=.*\\b(China|Chinese|SMIC|Huawei)\\b)(?=.*\\b(chip|chips|semiconductor|semiconductors|EUV|lithography|5nm|3nm|2nm|7nm)\\b)",
+        "excludeMatch": "(before 2026|2024|2025|2026|stock)",
         "minBettors": 10,
         "searchInvert": false
       },
@@ -97,9 +97,9 @@
       },
       "url": "https://investor.tsmc.com/english/quarterly-results",
       "manifoldSearch": {
-        "terms": ["TSMC Arizona", "Intel Foundry 2028", "US semiconductor manufacturing"],
-        "mustMatch": "(TSMC|Intel|fab|semiconductor).*(Arizona|US|Japan|2nm|3nm|2027|2028|2029|2030)",
-        "excludeMatch": "(before 2026|2024|2025|stock price)",
+        "terms": ["TSMC Arizona", "Intel Foundry", "TSMC 2nm", "US semiconductor manufacturing"],
+        "mustMatch": "(?=.*\\b(TSMC|Intel|Samsung|Arizona|Kumamoto|CHIPS Act)\\b)(?=.*\\b(fab|fabs|foundry|2nm|3nm|4nm|chip|chips|semiconductor|wafer|packaging)\\b)",
+        "excludeMatch": "(Elon|Terafab|Tesla|before 2026|2024|2025|2026|stock price|market cap)",
         "minBettors": 10,
         "searchInvert": false
       },
@@ -135,9 +135,9 @@
       },
       "url": "https://www.asml.com/en/investors",
       "manifoldSearch": {
-        "terms": ["ASML China export", "US China chip ban", "NVIDIA China ban"],
-        "mustMatch": "(ASML|chip|semiconductor|NVIDIA|EUV).*(China|ban|export|embargo|control)",
-        "excludeMatch": "(before 2026|2024|2025)",
+        "terms": ["ASML China", "US China chip ban", "NVIDIA China export", "semiconductor export controls China"],
+        "mustMatch": "(?=.*\\b(China|Chinese)\\b)(?=.*\\b(ASML|NVIDIA|HBM|EDA|EUV|DUV|chip|chips|semiconductor|semiconductors|GPU|GPUs)\\b)(?=.*\\b(ban|bans|banned|export|exports|embargo|control|controls|restrict|restrictions|sanction|sanctions)\\b)",
+        "excludeMatch": "(before 2026|2024|2025|2026|gallium|germanium|rare earth)",
         "minBettors": 10,
         "searchInvert": false
       },

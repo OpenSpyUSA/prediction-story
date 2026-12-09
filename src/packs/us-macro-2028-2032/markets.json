@@ -97,9 +97,9 @@
       },
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "manifoldSearch": {
-        "terms": ["10 year Treasury yield", "US debt crisis 2028", "Treasury yield 5%"],
-        "mustMatch": "(Treasury|10-year|10 year|yield|US debt).*(2027|2028|2029|2030|5%|6%|default|crisis)",
-        "excludeMatch": "(before 2026|2024|2025)",
+        "terms": ["10 year Treasury yield", "US debt crisis", "US default 2030", "Treasury yield 5.5%"],
+        "mustMatch": "(?=.*(Treasury|10-year|10 year|US debt|national debt))(?=.*(above 5%|over 5%|>= ?5%|5\\.5%|6%|default|debt crisis|auction))",
+        "excludeMatch": "(3\\.5%|4\\.5%|before 2026|2024|2025|2026)",
         "minBettors": 10,
         "searchInvert": false
       },

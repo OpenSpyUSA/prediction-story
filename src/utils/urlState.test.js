@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { encodeStateToQuery, decodeStateFromQuery } from './urlState.js';
 import { PACKS } from '../packs/index.js';
+import { selectBestManifoldMarket } from '../server/marketProxy.js';
 
 describe('URL state permalink codec', () => {
   it('round-trips default pack (omits pack param) and legacy M1-M6 links cleanly', () => {
@@ -170,5 +171,49 @@ describe('All 3 Story Packs bilingual schema integrity', () => {
         expect(m.url).not.toMatch(/^https:\/\/(polymarket\.com|manifold\.markets|www\.metaculus\.com|www\.tsmc\.com)\/$/);
       }
     }
+  });
+
+  it('rejects off-topic Manifold false positives while matching genuine domain contracts', () => {
+    const macroPack = PACKS.find((p) => p.manifest.id === 'us-macro-2028-2032');
+    const straitPack = PACKS.find((p) => p.manifest.id === 'silicon-strait-2027-2031');
+    const p3 = macroPack.marketsSnapshot.markets.find((m) => m.code === 'P3');
+    const s3 = straitPack.marketsSnapshot.markets.find((m) => m.code === 'S3');
+    const s4 = straitPack.marketsSnapshot.markets.find((m) => m.code === 'S4');
+
+    const mockMarket = (question, slug = 'mock-slug', probability = 0.42) => ({
+      isResolved: false,
+      outcomeType: 'BINARY',
+      uniqueBettorCount: 60,
+      probability,
+      question,
+      slug,
+    });
+
+    expect(
+      selectBestManifoldMarket([mockMarket('10 Year Treasury Yield at 3.5%+ on 12/31/2026?')], p3.manifoldSearch)
+    ).toBeNull();
+    expect(
+      selectBestManifoldMarket([mockMarket('Will 10-year US Treasury yield exceed 5.5% in 2028?')], p3.manifoldSearch)
+    ).not.toBeNull();
+
+    expect(
+      selectBestManifoldMarket([mockMarket("Will Elon's Terafab produce a single chip before 2028?")], s3.manifoldSearch)
+    ).toBeNull();
+    expect(
+      selectBestManifoldMarket([mockMarket('Will TSMC Arizona fab produce 2nm chips by 2029?')], s3.manifoldSearch)
+    ).not.toBeNull();
+
+    expect(
+      selectBestManifoldMarket(
+        [mockMarket('Will China have a commercial, domestically-built EUV machine by the end of 2026?', 'will-china-have-a-commercial-domest')],
+        s4.manifoldSearch
+      )
+    ).toBeNull();
+    expect(
+      selectBestManifoldMarket(
+        [mockMarket('Will the US impose total ASML EUV servicing export controls on China by 2028?')],
+        s4.manifoldSearch
+      )
+    ).not.toBeNull();
   });
 });
