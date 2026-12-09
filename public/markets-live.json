@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-09T07:45:00.664Z",
+  "fetchedAt": "2026-12-09T07:49:58.185Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-09T07:45:00.566Z",
+      "fetchedAt": "2026-12-09T07:49:58.185Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,9 +94,9 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-09T07:45:00.664Z",
+      "fetchedAt": "2026-12-09T07:49:58.097Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
-      "liveCount": 6,
+      "liveCount": 5,
       "totalCount": 6,
       "markets": [
         {
@@ -132,14 +132,14 @@
           "code": "P3",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.357,
-          "liveProbability": 0.9799,
-          "effectiveProbability": 0.9799,
-          "status": "live",
-          "sourceUsed": "Manifold Live Search",
-          "matchedQuestion": "10 Year Treasury Yield at 3.5%+ on 12/31/2026?",
-          "matchedUrl": "https://manifold.markets/SuperTaxGenius/10-year-treasury-yield-at-35-on-123",
-          "bettors": 18,
-          "note": "Manifold Live Search (18 traders): 10 Year Treasury Yield at 3.5%+ on 12/31/2026?"
+          "liveProbability": null,
+          "effectiveProbability": 0.357,
+          "status": "snapshot",
+          "sourceUsed": "local-snapshot",
+          "matchedQuestion": null,
+          "matchedUrl": null,
+          "bettors": null,
+          "note": "Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
         },
         {
           "id": "P4_POPULIST_SWEEP",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-09T07:45:00.623Z",
+      "fetchedAt": "2026-12-09T07:49:58.081Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
@@ -210,42 +210,42 @@
           "code": "S2",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.42,
-          "liveProbability": null,
-          "effectiveProbability": 0.42,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
+          "liveProbability": 0.4657,
+          "effectiveProbability": 0.4657,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "Will China have a commercial, domestically-built EUV machine by the end of 2027?",
+          "matchedUrl": "https://manifold.markets/Bayesian/will-china-have-a-commercial-domest-nvqiexpl6a",
+          "bettors": 14,
+          "note": "Manifold Live Search (14 traders): Will China have a commercial, domestically-built EUV machine by the end of 2027?"
         },
         {
           "id": "S3_NON_TW_FABS",
           "code": "S3",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.382,
-          "liveProbability": 0.3051,
-          "effectiveProbability": 0.3051,
+          "liveProbability": 0.4873,
+          "effectiveProbability": 0.4873,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
-          "matchedQuestion": "Will Elon's Terafab produce a single chip before 2028?",
-          "matchedUrl": "https://manifold.markets/xjp/will-elons-terafab-produce-a-single",
-          "bettors": 22,
-          "note": "Manifold Live Search (22 traders): Will Elon's Terafab produce a single chip before 2028?"
+          "matchedQuestion": "Will there be a joint venture chip foundry between TSMC and Intel? 🇺🇸🦾🤖💻",
+          "matchedUrl": "https://manifold.markets/elf/will-there-be-a-joint-venture-chip",
+          "bettors": 13,
+          "note": "Manifold Live Search (13 traders): Will there be a joint venture chip foundry between TSMC and Intel? 🇺🇸🦾🤖💻"
         },
         {
           "id": "S4_TOTAL_EMBARGO",
           "code": "S4",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.5,
-          "liveProbability": 0.0768,
-          "effectiveProbability": 0.0768,
-          "status": "live",
-          "sourceUsed": "Manifold Live Search",
-          "matchedQuestion": "Will China have a commercial, domestically-built EUV machine by the end of 2026?",
-          "matchedUrl": "https://manifold.markets/Shump/will-china-have-a-commercial-domest",
-          "bettors": 38,
-          "note": "Manifold Live Search (38 traders): Will China have a commercial, domestically-built EUV machine by the end of 2026?"
+          "liveProbability": null,
+          "effectiveProbability": 0.5,
+          "status": "snapshot",
+          "sourceUsed": "local-snapshot",
+          "matchedQuestion": null,
+          "matchedUrl": null,
+          "bettors": null,
+          "note": "Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
         },
         {
           "id": "S5_MINERAL_SHOCK",
@@ -364,6 +364,6 @@
       "note": "Manifold Live Search (36 traders): Will universal basic income be introduced in the U.S. by 2030?"
     }
   ],
-  "liveCount": 13,
+  "liveCount": 12,
   "totalCount": 18
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T07:45:00.664Z",
+  "updatedAt": "2026-12-09T07:49:58.185Z",
   "packs": {
     "civilization-2026-2033": [
       {
@@ -18,7 +18,7 @@
     "us-macro-2028-2032": [
       {
         "date": "2026-12-09",
-        "liveCount": 6,
+        "liveCount": 5,
         "marginals": {
           "P1_AI_LABOR": 0.48,
           "P2_TARIFF_INFLATION": 0.52,
