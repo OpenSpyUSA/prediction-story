@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-09T05:55:14.118Z",
+  "fetchedAt": "2026-12-09T05:55:57.775Z",
   "snapshotDate": "2026-12-08T18:55:00-08:00",
-  "liveCount": 4,
+  "liveCount": 3,
   "totalCount": 6,
   "markets": [
     {
@@ -47,14 +47,14 @@
       "id": "M4_ORBITAL_REUSE",
       "code": "M4",
       "snapshotProbability": 0.339,
-      "liveProbability": 0.01,
-      "effectiveProbability": 0.01,
-      "status": "live",
-      "sourceUsed": "Manifold Live Search",
-      "matchedQuestion": "[ACX 2026] Will SpaceX successfully refuel a Starship in orbit during 2026?",
-      "matchedUrl": "https://manifold.markets/DaftPunkRock/acx-2026-will-spacex-successfully-r",
-      "bettors": 64,
-      "note": "Manifold Live Search (64 traders): [ACX 2026] Will SpaceX successfully refuel a Starship in orbit during 2026?"
+      "liveProbability": null,
+      "effectiveProbability": 0.339,
+      "status": "snapshot",
+      "sourceUsed": "local-snapshot",
+      "matchedQuestion": null,
+      "matchedUrl": null,
+      "bettors": null,
+      "note": "Polymarket Gamma: No active outcome price; Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
     },
     {
       "id": "M5_BIO_REGEN",
