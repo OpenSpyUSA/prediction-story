@@ -1,6 +1,5 @@
 import React from 'react';
 import { SlidersHorizontal, Lock } from 'lucide-react';
-import { PRESET_SCENARIOS } from '../engine/probability.js';
 import { pickText, t } from '../i18n/ui.js';
 
 function barColor(tier) {
@@ -12,6 +11,7 @@ function barColor(tier) {
 
 export default function WhatIfPanel({
   lang,
+  pack,
   marketsMeta,
   whatIfTargets,
   locks,
@@ -24,6 +24,7 @@ export default function WhatIfPanel({
   onSelectWorld,
 }) {
   const diagMap = Object.fromEntries(liveDiagnostics.map((d) => [d.id, d]));
+  const presets = pack?.presets || [];
 
   return (
     <aside className="whatif-panel" aria-label={t(lang, 'consoleTitle')}>
@@ -43,7 +44,7 @@ export default function WhatIfPanel({
           {t(lang, 'presetsHeading')}
         </div>
         <div className="preset-grid">
-          {PRESET_SCENARIOS.map((preset) => {
+          {presets.map((preset) => {
             const sameLocks =
               Object.keys(locks).length === Object.keys(preset.locks || {}).length &&
               Object.entries(preset.locks || {}).every(([k, v]) => locks[k] === v);
@@ -82,6 +83,12 @@ export default function WhatIfPanel({
           const isLinkedShift = !isLocked && !isDirectTarget && Math.abs(delta) >= 0.008;
           const diag = diagMap[market.id];
           const isLive = diag?.status === 'live';
+          const isLiveRef = isLive && (market.liveApplyMode || diag?.liveApplyMode) === 'reference';
+          const feedTag = isLiveRef
+            ? `${t(lang, 'liveRefBadge')} ${diag?.liveProbability != null ? `${(diag.liveProbability * 100).toFixed(0)}%` : ''}`
+            : isLive
+            ? 'LIVE'
+            : 'SNAPSHOT';
 
           return (
             <div
@@ -154,7 +161,7 @@ export default function WhatIfPanel({
                   ) : isLinkedShift ? (
                     t(lang, 'linkedShiftFoot', (base * 100).toFixed(0))
                   ) : (
-                    `${isLive ? 'LIVE' : 'SNAPSHOT'} · ${t(lang, 'baseFoot', (base * 100).toFixed(0))}`
+                    `${feedTag} · ${t(lang, 'baseFoot', (base * 100).toFixed(0))}`
                   )}
                 </span>
                 <span>{market.platform}</span>

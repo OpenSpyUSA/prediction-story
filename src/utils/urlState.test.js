@@ -1,10 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { encodeStateToQuery, decodeStateFromQuery } from './urlState.js';
-import { DEFAULT_PACK } from '../packs/index.js';
+import { PACKS } from '../packs/index.js';
 
 describe('URL state permalink codec', () => {
-  it('round-trips lang, activeTab, selectedWorldId, locks, sliders, and sensors cleanly', () => {
+  it('round-trips default pack (omits pack param) and legacy M1-M6 links cleanly', () => {
     const input = {
+      packId: 'civilization-2026-2033',
       lang: 'en',
       activeTab: 'dossier',
       selectedWorldId: 'W1',
@@ -14,8 +15,10 @@ describe('URL state permalink codec', () => {
     };
 
     const query = encodeStateToQuery(input);
-    const decoded = decodeStateFromQuery(query);
+    expect(query).not.toContain('pack=');
 
+    const decoded = decodeStateFromQuery(query);
+    expect(decoded.packId).toBeNull();
     expect(decoded.lang).toBe('en');
     expect(decoded.activeTab).toBe('dossier');
     expect(decoded.selectedWorldId).toBe('W1');
@@ -24,8 +27,45 @@ describe('URL state permalink codec', () => {
     expect(decoded.evidenceStates).toEqual({ E01: 'confirmed', E08: 'falsified' });
   });
 
+  it('round-trips non-default packs (US Macro P1-P6 and Silicon Strait S1-S6)', () => {
+    const macroInput = {
+      packId: 'us-macro-2028-2032',
+      lang: 'zh',
+      activeTab: 'audit',
+      selectedWorldId: 'W3',
+      locks: { P1_AI_LABOR: 1 },
+      whatIfTargets: { P3_BOND_SHOCK: 0.72 },
+      evidenceStates: { E02: 'confirmed' },
+    };
+    const macroQ = encodeStateToQuery(macroInput);
+    expect(macroQ).toContain('pack=us-macro-2028-2032');
+    const macroOut = decodeStateFromQuery(macroQ);
+    expect(macroOut.packId).toBe('us-macro-2028-2032');
+    expect(macroOut.locks).toEqual({ P1_AI_LABOR: 1 });
+    expect(macroOut.whatIfTargets).toEqual({ P3_BOND_SHOCK: 0.72 });
+    expect(macroOut.evidenceStates).toEqual({ E02: 'confirmed' });
+
+    const straitInput = {
+      packId: 'silicon-strait-2027-2031',
+      lang: 'en',
+      activeTab: 'actors',
+      selectedWorldId: 'W2',
+      locks: { S1_STRAIT_CRISIS: 1 },
+      whatIfTargets: { S3_NON_TW_FABS: 0.65 },
+      evidenceStates: { E01: 'falsified' },
+    };
+    const straitQ = encodeStateToQuery(straitInput);
+    expect(straitQ).toContain('pack=silicon-strait-2027-2031');
+    const straitOut = decodeStateFromQuery(straitQ);
+    expect(straitOut.packId).toBe('silicon-strait-2027-2031');
+    expect(straitOut.locks).toEqual({ S1_STRAIT_CRISIS: 1 });
+    expect(straitOut.whatIfTargets).toEqual({ S3_NON_TW_FABS: 0.65 });
+    expect(straitOut.evidenceStates).toEqual({ E01: 'falsified' });
+  });
+
   it('sanitizes invalid query parameters safely', () => {
-    const decoded = decodeStateFromQuery('?lang=fr&w=W99&lock=M1:9,BAD:1&m=M4:999&ev=E99:c');
+    const decoded = decodeStateFromQuery('?pack=unknown&lang=fr&w=W99&lock=M1:9,BAD:1&m=M4:999&ev=E99:c');
+    expect(decoded.packId).toBeNull();
     expect(decoded.lang).toBeNull();
     expect(decoded.selectedWorldId).toBeNull();
     expect(decoded.locks).toEqual({});
@@ -34,18 +74,34 @@ describe('URL state permalink codec', () => {
   });
 });
 
-describe('Default Story Pack bilingual schema integrity', () => {
-  it('has complete bilingual titles and required fields across worlds, actors, markets, and sensors', () => {
-    expect(DEFAULT_PACK.manifest.id).toBe('civilization-2026-2033');
-    expect(Object.keys(DEFAULT_PACK.scenarios)).toEqual(['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W0']);
-    for (const sc of Object.values(DEFAULT_PACK.scenarios)) {
-      expect(sc.title.en).toBeTruthy();
-      expect(sc.title.zh).toBeTruthy();
-      expect(sc.coreThesis.en).toBeTruthy();
-      expect(sc.coreThesis.zh).toBeTruthy();
+describe('All 3 Story Packs bilingual schema integrity', () => {
+  it('ensures complete bilingual worlds, actors, markets, DAG nodes, and sensors in every pack', () => {
+    expect(PACKS.length).toBe(3);
+    for (const pack of PACKS) {
+      expect(pack.manifest.id).toBeTruthy();
+      expect(pack.manifest.shortTitle.en).toBeTruthy();
+      expect(pack.manifest.shortTitle.zh).toBeTruthy();
+      expect(Object.keys(pack.scenarios)).toEqual(['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W0']);
+      for (const sc of Object.values(pack.scenarios)) {
+        expect(sc.title.en).toBeTruthy();
+        expect(sc.title.zh).toBeTruthy();
+        expect(sc.coreThesis.en).toBeTruthy();
+        expect(sc.coreThesis.zh).toBeTruthy();
+      }
+      expect(pack.actors.length).toBeGreaterThanOrEqual(4);
+      expect(pack.evidenceSensors.length).toBeGreaterThanOrEqual(8);
+      expect(pack.marketsSnapshot.markets.length).toBe(6);
+      expect(pack.variableOrder.length).toBe(6);
+
+      const varSet = new Set(pack.variableOrder);
+      for (const m of pack.marketsSnapshot.markets) {
+        expect(varSet.has(m.id)).toBe(true);
+      }
+      for (const sensor of pack.evidenceSensors) {
+        for (const imp of sensor.impacts) {
+          expect(varSet.has(imp.marketId)).toBe(true);
+        }
+      }
     }
-    expect(DEFAULT_PACK.actors.length).toBe(6);
-    expect(DEFAULT_PACK.evidenceSensors.length).toBe(12);
-    expect(DEFAULT_PACK.marketsSnapshot.markets.length).toBe(6);
   });
 });

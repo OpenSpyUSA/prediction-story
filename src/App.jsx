@@ -1,43 +1,78 @@
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
-import { DEFAULT_PACK } from './packs/index.js';
-import { DEFAULT_MARKET_PROBS, computeMultiverse } from './engine/probability.js';
+import { PACKS, PACK_MAP, DEFAULT_PACK } from './packs/index.js';
+import { getPackDefaultProbs, computeMultiverse } from './engine/probability.js';
 import { detectInitialLang } from './i18n/ui.js';
 import { decodeStateFromQuery } from './utils/urlState.js';
 import Header from './components/Header.jsx';
+import PackBar from './components/PackBar.jsx';
 import MultiverseMap from './components/MultiverseMap.jsx';
 import WhatIfPanel from './components/WhatIfPanel.jsx';
 import ScenarioDossier from './components/ScenarioDossier.jsx';
 import ActorTrajectories from './components/ActorTrajectories.jsx';
 import EvidenceAndAudit from './components/EvidenceAndAudit.jsx';
 import ShareModal from './components/ShareModal.jsx';
+import YouVsMarketModal from './components/YouVsMarketModal.jsx';
 
-const EVIDENCE_STORAGE_KEY = 'predictionstory_evidence_v2';
+const EVIDENCE_STORAGE_KEY = 'predictionstory_evidence_v3';
 const LANG_STORAGE_KEY = 'predictionstory_lang';
+
+function buildPackDict(fn) {
+  return Object.fromEntries(PACKS.map((p) => [p.manifest.id, fn(p)]));
+}
 
 function loadInitialAppState() {
   const urlState =
     typeof window !== 'undefined' ? decodeStateFromQuery(window.location.search) : {};
 
-  let savedEvidence = {};
+  const initialPackId =
+    urlState.packId && PACK_MAP[urlState.packId] ? urlState.packId : DEFAULT_PACK.manifest.id;
+
+  let savedEvidenceByPack = {};
   if (typeof window !== 'undefined') {
     try {
       const raw = window.localStorage.getItem(EVIDENCE_STORAGE_KEY);
-      if (raw) savedEvidence = JSON.parse(raw);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          savedEvidenceByPack = parsed;
+        }
+      }
     } catch {
       // ignore storage errors
     }
   }
 
+  const evidenceByPack = buildPackDict((p) => {
+    const pid = p.manifest.id;
+    if (pid === initialPackId && Object.keys(urlState.evidenceStates || {}).length > 0) {
+      return urlState.evidenceStates;
+    }
+    return savedEvidenceByPack[pid] || {};
+  });
+
+  const whatIfByPack = buildPackDict((p) =>
+    p.manifest.id === initialPackId ? urlState.whatIfTargets || {} : {}
+  );
+  const locksByPack = buildPackDict((p) =>
+    p.manifest.id === initialPackId ? urlState.locks || {} : {}
+  );
+
+  const selectedWorldByPack = buildPackDict((p) => {
+    if (p.manifest.id === initialPackId && urlState.selectedWorldId) {
+      return urlState.selectedWorldId;
+    }
+    const base = computeMultiverse({}, getPackDefaultProbs(p), { pack: p });
+    return base.mainstreamWorld.id;
+  });
+
   return {
     lang: urlState.lang || detectInitialLang(),
+    activePackId: initialPackId,
     activeTab: urlState.activeTab || 'map',
-    selectedWorldId: urlState.selectedWorldId || 'W5',
-    locks: urlState.locks || {},
-    whatIfTargets: urlState.whatIfTargets || {},
-    evidenceStates:
-      Object.keys(urlState.evidenceStates || {}).length > 0
-        ? urlState.evidenceStates
-        : savedEvidence,
+    selectedWorldByPack,
+    locksByPack,
+    whatIfByPack,
+    evidenceByPack,
   };
 }
 
@@ -45,19 +80,36 @@ export default function App() {
   const initial = useMemo(() => loadInitialAppState(), []);
 
   const [lang, setLang] = useState(initial.lang);
-  const [baselineProbs, setBaselineProbs] = useState({ ...DEFAULT_MARKET_PROBS });
-  const [whatIfTargets, setWhatIfTargets] = useState(initial.whatIfTargets);
-  const [locks, setLocks] = useState(initial.locks);
-  const [evidenceStates, setEvidenceStates] = useState(initial.evidenceStates);
+  const [activePackId, setActivePackId] = useState(initial.activePackId);
+  const [baselineByPack, setBaselineByPack] = useState(() =>
+    buildPackDict((p) => getPackDefaultProbs(p))
+  );
+  const [whatIfByPack, setWhatIfByPack] = useState(initial.whatIfByPack);
+  const [locksByPack, setLocksByPack] = useState(initial.locksByPack);
+  const [evidenceByPack, setEvidenceByPack] = useState(initial.evidenceByPack);
+  const [customCptByPack, setCustomCptByPack] = useState(() => buildPackDict(() => ({})));
 
-  const [liveDiagnostics, setLiveDiagnostics] = useState([]);
+  const [diagnosticsByPack, setDiagnosticsByPack] = useState(() => buildPackDict(() => []));
   const [lastSyncedAt, setLastSyncedAt] = useState(null);
   const [isSyncing, setIsSyncing] = useState(false);
 
   const [activeTab, setActiveTab] = useState(initial.activeTab);
-  const [selectedWorldId, setSelectedWorldId] = useState(initial.selectedWorldId);
-  const [selectedActorId, setSelectedActorId] = useState(DEFAULT_PACK.actors[0].id);
+  const [selectedWorldByPack, setSelectedWorldByPack] = useState(initial.selectedWorldByPack);
+  const [selectedActorByPack, setSelectedActorByPack] = useState(() =>
+    buildPackDict((p) => p.actors[0]?.id)
+  );
   const [showShareModal, setShowShareModal] = useState(false);
+  const [showDuelModal, setShowDuelModal] = useState(false);
+
+  const activePack = PACK_MAP[activePackId] || DEFAULT_PACK;
+  const baselineProbs = baselineByPack[activePackId] || getPackDefaultProbs(activePack);
+  const whatIfTargets = whatIfByPack[activePackId] || {};
+  const locks = locksByPack[activePackId] || {};
+  const evidenceStates = evidenceByPack[activePackId] || {};
+  const customCpt = customCptByPack[activePackId] || {};
+  const liveDiagnostics = diagnosticsByPack[activePackId] || [];
+  const selectedWorldId = selectedWorldByPack[activePackId] || 'W1';
+  const selectedActorId = selectedActorByPack[activePackId] || activePack.actors[0]?.id;
 
   useEffect(() => {
     try {
@@ -75,20 +127,21 @@ export default function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(EVIDENCE_STORAGE_KEY, JSON.stringify(evidenceStates));
+      window.localStorage.setItem(EVIDENCE_STORAGE_KEY, JSON.stringify(evidenceByPack));
     } catch {
       // ignore
     }
-  }, [evidenceStates]);
+  }, [evidenceByPack]);
 
   const multiverse = useMemo(
     () =>
       computeMultiverse(whatIfTargets, baselineProbs, {
-        evidenceItems: DEFAULT_PACK.evidenceSensors,
+        pack: activePack,
         evidenceStates,
         locks,
+        customCpt,
       }),
-    [whatIfTargets, baselineProbs, evidenceStates, locks]
+    [whatIfTargets, baselineProbs, activePack, evidenceStates, locks, customCpt]
   );
 
   const activeEvidenceCount = useMemo(
@@ -102,12 +155,18 @@ export default function App() {
     [locks]
   );
 
+  const hasCustomCpt = useMemo(
+    () => Object.keys(customCpt).length > 0,
+    [customCpt]
+  );
+
   const isModified = useMemo(
     () =>
       Object.keys(whatIfTargets).length > 0 ||
       activeLocksCount > 0 ||
-      activeEvidenceCount > 0,
-    [whatIfTargets, activeLocksCount, activeEvidenceCount]
+      activeEvidenceCount > 0 ||
+      hasCustomCpt,
+    [whatIfTargets, activeLocksCount, activeEvidenceCount, hasCustomCpt]
   );
 
   const liveCount = useMemo(
@@ -115,26 +174,60 @@ export default function App() {
     [liveDiagnostics]
   );
 
-  const applyMarketPayload = useCallback(
-    (payload) => {
-      if (!payload || !Array.isArray(payload.markets)) return;
-      setLiveDiagnostics(payload.markets);
-      setLastSyncedAt(payload.fetchedAt || new Date().toISOString());
+  const applyMarketPayload = useCallback((payload) => {
+    if (!payload) return;
+    setLastSyncedAt(payload.fetchedAt || new Date().toISOString());
 
-      const nextBase = { ...baselineProbs };
-      let updatedAny = false;
-      for (const item of payload.markets) {
-        if (item.status === 'live' && typeof item.liveProbability === 'number') {
-          nextBase[item.id] = item.liveProbability;
-          updatedAny = true;
+    const packReports =
+      payload.packs && typeof payload.packs === 'object'
+        ? payload.packs
+        : Array.isArray(payload.markets)
+        ? { [DEFAULT_PACK.manifest.id]: { markets: payload.markets } }
+        : {};
+
+    setDiagnosticsByPack((prev) => {
+      const next = { ...prev };
+      for (const [pid, rep] of Object.entries(packReports)) {
+        if (Array.isArray(rep?.markets)) {
+          next[pid] = rep.markets;
         }
       }
-      if (updatedAny) {
-        setBaselineProbs(nextBase);
+      return next;
+    });
+
+    setBaselineByPack((prev) => {
+      const next = { ...prev };
+      let changedAny = false;
+
+      for (const [pid, rep] of Object.entries(packReports)) {
+        const pack = PACK_MAP[pid];
+        if (!pack || !Array.isArray(rep?.markets)) continue;
+        const metaMap = Object.fromEntries(pack.marketsSnapshot.markets.map((m) => [m.id, m]));
+        const nextBase = { ...(next[pid] || getPackDefaultProbs(pack)) };
+        let packChanged = false;
+
+        for (const item of rep.markets) {
+          const marketMeta = metaMap[item.id];
+          const applyMode = item.liveApplyMode || marketMeta?.liveApplyMode || 'direct';
+          if (
+            item.status === 'live' &&
+            typeof item.liveProbability === 'number' &&
+            applyMode === 'direct'
+          ) {
+            nextBase[item.id] = item.liveProbability;
+            packChanged = true;
+          }
+        }
+
+        if (packChanged) {
+          next[pid] = nextBase;
+          changedAny = true;
+        }
       }
-    },
-    [baselineProbs]
-  );
+
+      return changedAny ? next : prev;
+    });
+  }, []);
 
   const refreshLiveMarkets = useCallback(async () => {
     setIsSyncing(true);
@@ -178,102 +271,191 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleChangeProb = useCallback((marketId, value) => {
-    setWhatIfTargets((prev) => ({
-      ...prev,
-      [marketId]: value,
-    }));
+  const handleSelectPack = useCallback((nextPackId) => {
+    if (!PACK_MAP[nextPackId]) return;
+    setActivePackId(nextPackId);
+    try {
+      const url = new URL(window.location.href);
+      if (nextPackId === DEFAULT_PACK.manifest.id) {
+        url.searchParams.delete('pack');
+      } else {
+        url.searchParams.set('pack', nextPackId);
+      }
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // ignore
+    }
   }, []);
 
-  const handleToggleLock = useCallback((marketId, targetBit) => {
-    setLocks((prev) => {
-      const next = { ...prev };
-      if (next[marketId] === targetBit) {
-        delete next[marketId];
-      } else {
-        next[marketId] = targetBit;
-      }
-      return next;
-    });
-    setWhatIfTargets((prev) => {
-      const next = { ...prev };
-      delete next[marketId];
-      return next;
-    });
-  }, []);
+  const setSelectedWorldId = useCallback(
+    (worldId) => {
+      setSelectedWorldByPack((prev) => ({ ...prev, [activePackId]: worldId }));
+    },
+    [activePackId]
+  );
+
+  const setSelectedActorId = useCallback(
+    (actorId) => {
+      setSelectedActorByPack((prev) => ({ ...prev, [activePackId]: actorId }));
+    },
+    [activePackId]
+  );
+
+  const handleChangeProb = useCallback(
+    (marketId, value) => {
+      setWhatIfByPack((prev) => ({
+        ...prev,
+        [activePackId]: {
+          ...(prev[activePackId] || {}),
+          [marketId]: value,
+        },
+      }));
+    },
+    [activePackId]
+  );
+
+  const handleToggleLock = useCallback(
+    (marketId, targetBit) => {
+      setLocksByPack((prev) => {
+        const current = { ...(prev[activePackId] || {}) };
+        if (current[marketId] === targetBit) {
+          delete current[marketId];
+        } else {
+          current[marketId] = targetBit;
+        }
+        return { ...prev, [activePackId]: current };
+      });
+      setWhatIfByPack((prev) => {
+        const current = { ...(prev[activePackId] || {}) };
+        delete current[marketId];
+        return { ...prev, [activePackId]: current };
+      });
+    },
+    [activePackId]
+  );
 
   const handleApplyPreset = useCallback(
     (preset) => {
       if (preset.id === 'baseline') {
-        setWhatIfTargets({});
-        setLocks({});
+        setWhatIfByPack((prev) => ({ ...prev, [activePackId]: {} }));
+        setLocksByPack((prev) => ({ ...prev, [activePackId]: {} }));
       } else {
-        setWhatIfTargets({ ...preset.probs });
-        setLocks({ ...(preset.locks || {}) });
+        setWhatIfByPack((prev) => ({ ...prev, [activePackId]: { ...preset.probs } }));
+        setLocksByPack((prev) => ({ ...prev, [activePackId]: { ...(preset.locks || {}) } }));
       }
       const simulated = computeMultiverse(
         preset.id === 'baseline' ? {} : preset.probs,
         baselineProbs,
         {
-          evidenceItems: DEFAULT_PACK.evidenceSensors,
+          pack: activePack,
           evidenceStates,
           locks: preset.id === 'baseline' ? {} : preset.locks || {},
+          customCpt,
         }
       );
       setSelectedWorldId(simulated.mainstreamWorld.id);
     },
-    [baselineProbs, evidenceStates]
+    [activePackId, activePack, baselineProbs, evidenceStates, customCpt, setSelectedWorldId]
   );
 
   const handleResetAll = useCallback(() => {
-    setWhatIfTargets({});
-    setLocks({});
-    setEvidenceStates({});
-  }, []);
+    setWhatIfByPack((prev) => ({ ...prev, [activePackId]: {} }));
+    setLocksByPack((prev) => ({ ...prev, [activePackId]: {} }));
+    setEvidenceByPack((prev) => ({ ...prev, [activePackId]: {} }));
+    setCustomCptByPack((prev) => ({ ...prev, [activePackId]: {} }));
+  }, [activePackId]);
 
-  const handleSetEvidence = useCallback((sensorId, status) => {
-    setEvidenceStates((prev) => {
-      const next = { ...prev };
-      if (status === 'pending') {
-        delete next[sensorId];
-      } else {
-        next[sensorId] = status;
-      }
-      return next;
-    });
-  }, []);
+  const handleSetEvidence = useCallback(
+    (sensorId, status) => {
+      setEvidenceByPack((prev) => {
+        const current = { ...(prev[activePackId] || {}) };
+        if (status === 'pending') {
+          delete current[sensorId];
+        } else {
+          current[sensorId] = status;
+        }
+        return { ...prev, [activePackId]: current };
+      });
+    },
+    [activePackId]
+  );
 
   const handleClearEvidence = useCallback(() => {
-    setEvidenceStates({});
-  }, []);
+    setEvidenceByPack((prev) => ({ ...prev, [activePackId]: {} }));
+  }, [activePackId]);
 
-  const handleOpenDossier = useCallback((worldId) => {
-    setSelectedWorldId(worldId);
-    setActiveTab('dossier');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const handleUpdateCpt = useCallback(
+    (varId, condKeyOrNull, val) => {
+      setCustomCptByPack((prev) => {
+        const packCpt = { ...(prev[activePackId] || {}) };
+        const prevNode = packCpt[varId] || {};
+        if (condKeyOrNull === null) {
+          packCpt[varId] = { ...prevNode, prior: val };
+        } else {
+          packCpt[varId] = {
+            ...prevNode,
+            table: { ...(prevNode.table || {}), [condKeyOrNull]: val },
+          };
+        }
+        return { ...prev, [activePackId]: packCpt };
+      });
+    },
+    [activePackId]
+  );
 
-  const handleJumpActor = useCallback((actorId) => {
-    setSelectedActorId(actorId);
-    setActiveTab('actors');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const handleResetCpt = useCallback(() => {
+    setCustomCptByPack((prev) => ({ ...prev, [activePackId]: {} }));
+  }, [activePackId]);
 
-  const handleApplyCounterfactual = useCallback((cf) => {
-    if (cf.patchProbs === null) {
-      setWhatIfTargets({});
-      setLocks({});
-    } else {
-      setLocks({});
-      setWhatIfTargets((prev) => ({
-        ...prev,
-        ...cf.patchProbs,
-      }));
-    }
-    setSelectedWorldId(cf.targetWorldId);
-    setActiveTab('dossier');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const handleOpenDossier = useCallback(
+    (worldId) => {
+      setSelectedWorldId(worldId);
+      setActiveTab('dossier');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [setSelectedWorldId]
+  );
+
+  const handleJumpActor = useCallback(
+    (actorId) => {
+      setSelectedActorId(actorId);
+      setActiveTab('actors');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [setSelectedActorId]
+  );
+
+  const handleApplyCounterfactual = useCallback(
+    (cf) => {
+      if (cf.patchProbs === null) {
+        setWhatIfByPack((prev) => ({ ...prev, [activePackId]: {} }));
+        setLocksByPack((prev) => ({ ...prev, [activePackId]: {} }));
+      } else {
+        setLocksByPack((prev) => ({ ...prev, [activePackId]: {} }));
+        setWhatIfByPack((prev) => ({
+          ...prev,
+          [activePackId]: {
+            ...(prev[activePackId] || {}),
+            ...cf.patchProbs,
+          },
+        }));
+      }
+      setSelectedWorldId(cf.targetWorldId);
+      setActiveTab('dossier');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [activePackId, setSelectedWorldId]
+  );
+
+  const handleApplyDuelModel = useCallback(
+    (targets, leadWorldId) => {
+      setLocksByPack((prev) => ({ ...prev, [activePackId]: {} }));
+      setWhatIfByPack((prev) => ({ ...prev, [activePackId]: { ...targets } }));
+      setSelectedWorldId(leadWorldId);
+      setActiveTab('map');
+    },
+    [activePackId, setSelectedWorldId]
+  );
 
   return (
     <div className="app-shell">
@@ -293,10 +475,18 @@ export default function App() {
       />
 
       <main className="main-content">
+        <PackBar
+          lang={lang}
+          activePackId={activePackId}
+          onSelectPack={handleSelectPack}
+          onOpenDuel={() => setShowDuelModal(true)}
+        />
+
         {activeTab === 'map' && (
           <div className="map-workspace">
             <MultiverseMap
               lang={lang}
+              pack={activePack}
               multiverse={multiverse}
               selectedWorldId={selectedWorldId}
               onSelectWorld={setSelectedWorldId}
@@ -304,10 +494,14 @@ export default function App() {
               isModified={isModified}
               activeLocksCount={activeLocksCount}
               activeEvidenceCount={activeEvidenceCount}
+              locks={locks}
+              evidenceStates={evidenceStates}
+              hasCustomCpt={hasCustomCpt}
             />
             <WhatIfPanel
               lang={lang}
-              marketsMeta={DEFAULT_PACK.marketsSnapshot.markets}
+              pack={activePack}
+              marketsMeta={activePack.marketsSnapshot.markets}
               whatIfTargets={whatIfTargets}
               locks={locks}
               liveDiagnostics={liveDiagnostics}
@@ -324,9 +518,10 @@ export default function App() {
         {activeTab === 'dossier' && (
           <ScenarioDossier
             lang={lang}
+            pack={activePack}
             multiverse={multiverse}
             selectedWorldId={selectedWorldId}
-            evidenceItems={DEFAULT_PACK.evidenceSensors}
+            evidenceItems={activePack.evidenceSensors}
             evidenceStates={evidenceStates}
             onSelectWorld={setSelectedWorldId}
             onJumpActor={handleJumpActor}
@@ -338,6 +533,7 @@ export default function App() {
         {activeTab === 'actors' && (
           <ActorTrajectories
             lang={lang}
+            pack={activePack}
             multiverse={multiverse}
             selectedActorId={selectedActorId}
             onSelectActor={setSelectedActorId}
@@ -348,17 +544,21 @@ export default function App() {
         {activeTab === 'audit' && (
           <EvidenceAndAudit
             lang={lang}
-            evidenceItems={DEFAULT_PACK.evidenceSensors}
+            pack={activePack}
+            evidenceItems={activePack.evidenceSensors}
             evidenceStates={evidenceStates}
             onSetEvidence={handleSetEvidence}
             onClearEvidence={handleClearEvidence}
-            marketsMeta={DEFAULT_PACK.marketsSnapshot.markets}
-            collapsedMarkets={DEFAULT_PACK.marketsSnapshot.collapsedMarkets}
+            marketsMeta={activePack.marketsSnapshot.markets}
+            collapsedMarkets={activePack.marketsSnapshot.collapsedMarkets}
             multiverse={multiverse}
             liveDiagnostics={liveDiagnostics}
             lastSyncedAt={lastSyncedAt}
             isSyncing={isSyncing}
             onRefreshLive={refreshLiveMarkets}
+            customCpt={customCpt}
+            onUpdateCpt={handleUpdateCpt}
+            onResetCpt={handleResetCpt}
           />
         )}
       </main>
@@ -366,6 +566,7 @@ export default function App() {
       {showShareModal && (
         <ShareModal
           lang={lang}
+          pack={activePack}
           activeTab={activeTab}
           selectedWorldId={selectedWorldId}
           locks={locks}
@@ -373,6 +574,16 @@ export default function App() {
           evidenceStates={evidenceStates}
           multiverse={multiverse}
           onClose={() => setShowShareModal(false)}
+        />
+      )}
+
+      {showDuelModal && (
+        <YouVsMarketModal
+          lang={lang}
+          pack={activePack}
+          baselineProbs={baselineProbs}
+          onApplyMyModel={handleApplyDuelModel}
+          onClose={() => setShowDuelModal(false)}
         />
       )}
     </div>

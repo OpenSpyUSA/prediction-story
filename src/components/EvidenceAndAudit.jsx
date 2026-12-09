@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { ExternalLink, RefreshCw, Database, Radio, Cpu, RotateCcw } from 'lucide-react';
-import { CAUSAL_CPT, MARKET_ORDER } from '../engine/probability.js';
-import { MARKET_SHORT_CODES } from '../engine/bayesian.js';
 import { pickText, t } from '../i18n/ui.js';
+import CausalDagGraph from './CausalDagGraph.jsx';
 
 export default function EvidenceAndAudit({
   lang,
+  pack,
   evidenceItems,
   evidenceStates,
   onSetEvidence,
@@ -17,10 +17,15 @@ export default function EvidenceAndAudit({
   lastSyncedAt,
   isSyncing,
   onRefreshLive,
+  customCpt = {},
+  onUpdateCpt,
+  onResetCpt,
 }) {
   const [subTab, setSubTab] = useState('sensors');
   const diagMap = Object.fromEntries(liveDiagnostics.map((d) => [d.id, d]));
   const allMarkets = [...marketsMeta, ...collapsedMarkets];
+  const variableOrder = pack?.variableOrder || [];
+  const shortCodes = pack?.shortCodes || {};
 
   const activeCount = Object.values(evidenceStates).filter(
     (s) => s === 'confirmed' || s === 'falsified'
@@ -41,7 +46,7 @@ export default function EvidenceAndAudit({
             onClick={() => setSubTab('sensors')}
           >
             <Radio size={14} />
-            <span>{t(lang, 'subtabSensors', activeCount)}</span>
+            <span>{t(lang, 'subtabSensors', activeCount, evidenceItems.length)}</span>
           </button>
           <button
             type="button"
@@ -49,7 +54,7 @@ export default function EvidenceAndAudit({
             onClick={() => setSubTab('markets')}
           >
             <Database size={14} />
-            <span>{t(lang, 'subtabMarkets')}</span>
+            <span>{t(lang, 'subtabMarkets', allMarkets.length)}</span>
           </button>
           <button
             type="button"
@@ -124,7 +129,7 @@ export default function EvidenceAndAudit({
                   <div className="impact-pills">
                     {sensor.impacts.map((imp) => (
                       <span key={imp.marketId} className="badge badge-snapshot">
-                        {MARKET_SHORT_CODES[imp.marketId]} · LR+={imp.lrConfirm}× / LR-={imp.lrFalsify}×
+                        {shortCodes[imp.marketId] || imp.marketId} · LR+={imp.lrConfirm}× / LR-={imp.lrFalsify}×
                       </span>
                     ))}
                   </div>
@@ -190,6 +195,7 @@ export default function EvidenceAndAudit({
             {allMarkets.map((item) => {
               const diag = diagMap[item.id];
               const isLive = diag?.status === 'live';
+              const isLiveRef = isLive && (item.liveApplyMode || diag?.liveApplyMode) === 'reference';
               const isCollapsed = Boolean(item.resolved);
               const currentProb = isCollapsed
                 ? 0
@@ -205,6 +211,8 @@ export default function EvidenceAndAudit({
                           className={`badge ${
                             isCollapsed
                               ? 'badge-collapsed'
+                              : isLiveRef
+                              ? 'badge-whatif'
                               : isLive
                               ? 'badge-live'
                               : 'badge-snapshot'
@@ -212,6 +220,8 @@ export default function EvidenceAndAudit({
                         >
                           {isCollapsed
                             ? t(lang, 'settledLabel', item.resolved)
+                            : isLiveRef
+                            ? `${t(lang, 'liveRefBadge')} ${diag?.liveProbability != null ? `${(diag.liveProbability * 100).toFixed(0)}%` : ''}`
                             : isLive
                             ? 'LIVE'
                             : 'SNAPSHOT'}
@@ -267,52 +277,17 @@ export default function EvidenceAndAudit({
         </>
       )}
 
-      {/* Sub-tab 3: Causal DAG CPT & Top-10 Atomic States Audit */}
+      {/* Sub-tab 3: Interactive Causal DAG + Live CPT Editor & Top-10 Atomic States Audit */}
       {subTab === 'dag' && (
-        <div className="audit-grid">
-          <section className="audit-panel">
-            <h2 className="dossier-h2" style={{ marginTop: 0 }}>
-              {t(lang, 'cptTitle')}
-            </h2>
-            <div className="cpt-list">
-              {MARKET_ORDER.map((id) => {
-                const node = CAUSAL_CPT[id];
-                return (
-                  <div key={id} className="cpt-card">
-                    <div className="cpt-head">
-                      <span>
-                        <span className="code-tag" style={{ marginRight: 6 }}>
-                          {node.code}
-                        </span>
-                        <strong>{pickText(node.name, lang)}</strong>
-                      </span>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: 'var(--accent-market)' }}>
-                        {t(lang, 'posteriorLabel')} {(multiverse.inputs[id] * 100).toFixed(1)}%
-                      </span>
-                    </div>
-
-                    {node.parents.length === 0 ? (
-                      <div className="cpt-meta">{t(lang, 'rootPriorLabel', (node.prior * 100).toFixed(0))}</div>
-                    ) : (
-                      <div className="cpt-table-row">
-                        <span className="cpt-meta">
-                          {t(lang, 'parentsLabel')} {node.parents.map((p) => MARKET_SHORT_CODES[p]).join(', ')}
-                        </span>
-                        <div className="cpt-cells">
-                          {Object.entries(node.table).map(([k, v]) => (
-                            <span key={k} className="cpt-cell">
-                              ({k}) → {(v * 100).toFixed(0)}%
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    <div className="cpt-rationale">{pickText(node.rationale, lang)}</div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+        <div className="audit-dag-stack">
+          <CausalDagGraph
+            lang={lang}
+            pack={pack}
+            multiverse={multiverse}
+            customCpt={customCpt}
+            onUpdateCpt={onUpdateCpt}
+            onResetCpt={onResetCpt}
+          />
 
           <section className="audit-panel">
             <h2 className="dossier-h2" style={{ marginTop: 0 }}>
@@ -326,12 +301,9 @@ export default function EvidenceAndAudit({
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>M1</th>
-                    <th>M2</th>
-                    <th>M3</th>
-                    <th>M4</th>
-                    <th>M5</th>
-                    <th>M6</th>
+                    {variableOrder.map((mid) => (
+                      <th key={mid}>{shortCodes[mid] || mid}</th>
+                    ))}
                     <th>{t(lang, 'colWorld')}</th>
                     <th style={{ textAlign: 'right' }}>{t(lang, 'colPosterior')}</th>
                   </tr>
@@ -340,7 +312,7 @@ export default function EvidenceAndAudit({
                   {multiverse.topAtomicStates.map((st) => (
                     <tr key={st.mask}>
                       <td>{st.rank}</td>
-                      {MARKET_ORDER.map((mid) => (
+                      {variableOrder.map((mid) => (
                         <td key={mid} className={st.assignment[mid] === 1 ? 'bit-yes' : 'bit-no'}>
                           {st.assignment[mid] === 1 ? '✓' : '✗'}
                         </td>

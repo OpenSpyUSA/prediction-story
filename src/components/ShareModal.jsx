@@ -3,10 +3,10 @@ import { Copy, Check, Download, Share2, X } from 'lucide-react';
 import { renderForecastCardDataUrl } from '../utils/shareCard.js';
 import { buildShareUrl } from '../utils/urlState.js';
 import { pickText, t } from '../i18n/ui.js';
-import { SCENARIOS } from '../packs/civilization-2026-2033/scenarios.js';
 
 export default function ShareModal({
   lang,
+  pack,
   activeTab,
   selectedWorldId,
   locks,
@@ -20,6 +20,7 @@ export default function ShareModal({
   const shareUrl = useMemo(
     () =>
       buildShareUrl({
+        packId: pack?.manifest?.id,
         lang,
         activeTab,
         selectedWorldId,
@@ -27,20 +28,21 @@ export default function ShareModal({
         whatIfTargets,
         evidenceStates,
       }),
-    [lang, activeTab, selectedWorldId, locks, whatIfTargets, evidenceStates]
+    [pack, lang, activeTab, selectedWorldId, locks, whatIfTargets, evidenceStates]
   );
 
   const cardDataUrl = useMemo(
     () =>
       renderForecastCardDataUrl({
         lang,
+        pack,
         multiverse,
-        scenarios: SCENARIOS,
+        scenarios: pack?.scenarios || {},
         locks,
         evidenceStates,
         shareUrl,
       }),
-    [lang, multiverse, locks, evidenceStates, shareUrl]
+    [lang, pack, multiverse, locks, evidenceStates, shareUrl]
   );
 
   const handleCopy = async () => {

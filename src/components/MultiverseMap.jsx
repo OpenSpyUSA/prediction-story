@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, Sparkles, Archive, Compass } from 'lucide-react';
-import { SCENARIOS } from '../packs/civilization-2026-2033/scenarios.js';
 import { pickText, t } from '../i18n/ui.js';
+import LiveDispatch from './LiveDispatch.jsx';
 
 const REGIME_POS = {
   R1: { x: 400, y: 118 },
@@ -43,6 +43,7 @@ function bezierPath(x1, y1, x2, y2) {
 
 export default function MultiverseMap({
   lang,
+  pack,
   multiverse,
   selectedWorldId,
   onSelectWorld,
@@ -50,21 +51,26 @@ export default function MultiverseMap({
   isModified,
   activeLocksCount,
   activeEvidenceCount,
+  locks = {},
+  evidenceStates = {},
+  hasCustomCpt = false,
 }) {
+  const scenarios = pack?.scenarios || {};
   const selectedWorld =
     multiverse.allWorlds.find((w) => w.id === selectedWorldId) || multiverse.mainstreamWorld;
-  const selectedScenario = SCENARIOS[selectedWorld.id];
-  const firstIndicator = selectedScenario.earlyIndicators?.[0];
+  const selectedScenario = scenarios[selectedWorld.id] || scenarios[multiverse.mainstreamWorld.id];
+  const firstIndicator = selectedScenario?.earlyIndicators?.[0];
   const topDriver = multiverse.sensitivity?.[0];
 
   const regimeMap = Object.fromEntries(multiverse.regimes.map((r) => [r.id, r]));
+  const peakPct = Math.round((multiverse.collapsedWorld?.peakProbability || 0.24) * 100);
 
   return (
     <section className="map-stage-card" aria-label={t(lang, 'mapTitle')}>
       <div className="stage-header">
         <div>
-          <h1 className="stage-title">{t(lang, 'mapTitle')}</h1>
-          <p className="stage-desc">{t(lang, 'mapDesc')}</p>
+          <h1 className="stage-title">{pickText(pack?.manifest?.title, lang) || t(lang, 'mapTitle')}</h1>
+          <p className="stage-desc">{pickText(pack?.manifest?.description, lang) || t(lang, 'mapDesc')}</p>
         </div>
 
         <div className="legend-row">
@@ -80,17 +86,29 @@ export default function MultiverseMap({
           <span className="legend-item">
             <i className="dot dot-collapsed" /> {t(lang, 'legendCollapsed')}
           </span>
+          {hasCustomCpt && (
+            <span className="badge badge-whatif">{t(lang, 'customCptBadge')}</span>
+          )}
           {activeEvidenceCount > 0 && (
             <span className="badge badge-live">{t(lang, 'badgeSensors', activeEvidenceCount)}</span>
           )}
           {activeLocksCount > 0 && (
             <span className="badge badge-whatif">{t(lang, 'badgeLocks', activeLocksCount)}</span>
           )}
-          {isModified && activeLocksCount === 0 && activeEvidenceCount === 0 && (
+          {isModified && activeLocksCount === 0 && activeEvidenceCount === 0 && !hasCustomCpt && (
             <span className="badge badge-whatif">{t(lang, 'badgeWhatIf')}</span>
           )}
         </div>
       </div>
+
+      <LiveDispatch
+        lang={lang}
+        pack={pack}
+        multiverse={multiverse}
+        locks={locks}
+        evidenceStates={evidenceStates}
+        hasCustomCpt={hasCustomCpt}
+      />
 
       <div className="svg-wrap">
         <svg viewBox="0 0 920 610" className="multiverse-svg" role="img" aria-label="Multiverse SVG">
@@ -120,16 +138,29 @@ export default function MultiverseMap({
             const isHighlighted = selectedWorld.regimeId === regime.id;
             const isZero = regime.probability < 1e-9;
             const strokeW = isZero ? 1.2 : 1.6 + regime.probability * 10;
+            const pathD = bezierPath(ORIGIN_POS.x + 82, ORIGIN_POS.y, target.x - 102, target.y);
             return (
-              <path
-                key={`e-origin-${regime.id}`}
-                d={bezierPath(ORIGIN_POS.x + 82, ORIGIN_POS.y, target.x - 102, target.y)}
-                fill="none"
-                stroke={isZero ? '#475569' : isHighlighted ? '#38BDF8' : 'rgba(148, 163, 184, 0.28)'}
-                strokeWidth={strokeW}
-                strokeDasharray={isZero ? '4 4' : undefined}
-                strokeOpacity={isZero ? 0.35 : isHighlighted ? 0.85 : 0.45}
-              />
+              <g key={`e-origin-${regime.id}`}>
+                <path
+                  d={pathD}
+                  fill="none"
+                  stroke={isZero ? '#475569' : isHighlighted ? '#38BDF8' : 'rgba(148, 163, 184, 0.28)'}
+                  strokeWidth={strokeW}
+                  strokeDasharray={isZero ? '4 4' : undefined}
+                  strokeOpacity={isZero ? 0.35 : isHighlighted ? 0.85 : 0.45}
+                />
+                {!isZero && regime.probability >= 0.08 && (
+                  <path
+                    d={pathD}
+                    fill="none"
+                    className="flow-edge"
+                    stroke={isHighlighted ? '#7DD3FC' : '#94A3B8'}
+                    strokeWidth={Math.max(1.2, strokeW * 0.42)}
+                    strokeOpacity={isHighlighted ? 0.72 : 0.32}
+                    style={{ animationDuration: `${Math.max(2.1, 6.4 - regime.probability * 4.5).toFixed(2)}s` }}
+                  />
+                )}
+              </g>
             );
           })}
 
@@ -151,16 +182,29 @@ export default function MultiverseMap({
             const color = tierColor(world.tier);
             const isZero = world.dynamicallyCollapsed;
             const strokeW = isZero ? 1.2 : 1.4 + world.probability * 16;
+            const pathD = bezierPath(source.x + 102, source.y, target.x - 134, target.y);
             return (
-              <path
-                key={`e-${world.regimeId}-${world.id}`}
-                d={bezierPath(source.x + 102, source.y, target.x - 134, target.y)}
-                fill="none"
-                stroke={color}
-                strokeWidth={strokeW}
-                strokeDasharray={isZero ? '4 4' : undefined}
-                strokeOpacity={isZero ? 0.28 : isSelected ? 0.95 : world.isMainstream ? 0.72 : 0.36}
-              />
+              <g key={`e-${world.regimeId}-${world.id}`}>
+                <path
+                  d={pathD}
+                  fill="none"
+                  stroke={color}
+                  strokeWidth={strokeW}
+                  strokeDasharray={isZero ? '4 4' : undefined}
+                  strokeOpacity={isZero ? 0.28 : isSelected ? 0.95 : world.isMainstream ? 0.72 : 0.36}
+                />
+                {!isZero && world.probability >= 0.04 && (
+                  <path
+                    d={pathD}
+                    fill="none"
+                    className="flow-edge"
+                    stroke={color}
+                    strokeWidth={Math.max(1.2, strokeW * 0.4)}
+                    strokeOpacity={isSelected || world.isMainstream ? 0.85 : 0.48}
+                    style={{ animationDuration: `${Math.max(1.8, 6.2 - world.probability * 8.5).toFixed(2)}s` }}
+                  />
+                )}
+              </g>
             );
           })}
 
@@ -322,7 +366,7 @@ export default function MultiverseMap({
               {pickText(multiverse.collapsedWorld.title, lang)}
             </text>
             <text x="104" y="15" textAnchor="end" fill="#64748B" fontSize="9.5" fontFamily="monospace">
-              {t(lang, 'collapsedPeak')}
+              {lang === 'zh' ? `峰值 ~${peakPct}%` : `Peak ~${peakPct}%`}
             </text>
           </g>
         </svg>

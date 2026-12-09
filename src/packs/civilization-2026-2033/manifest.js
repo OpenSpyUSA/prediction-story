@@ -3,6 +3,10 @@ export const PACK_MANIFEST = {
   version: '2.0.0',
   horizon: '2026–2033',
   author: 'OpenSpyUSA',
+  shortTitle: {
+    en: 'AI, Grids & Space',
+    zh: 'AI · 电网与太空',
+  },
   title: {
     en: 'AI, Energy, Space & Bio-Regeneration (2026–2033)',
     zh: 'AI、能源、太空与生命再生文明推演（2026–2033）',

@@ -1755,7 +1755,360 @@ a:hover {
   color: #4f5968;
 }
 
+/* ---- Prediction Story v3.0: PackBar, LiveDispatch, Flow Edge, You vs Market, Causal DAG ---- */
+
+.pack-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.pack-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pack-bar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.pack-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.pack-pill:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  color: var(--text-primary);
+}
+
+.pack-pill.active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(245, 183, 73, 0.14));
+  border-color: rgba(245, 183, 73, 0.55);
+  color: var(--text-primary);
+}
+
+.pack-pill-horizon {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pack-pill.active .pack-pill-horizon {
+  color: var(--accent-mainstream);
+  background: rgba(245, 183, 73, 0.15);
+}
+
+.btn-duel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 183, 73, 0.55);
+  background: linear-gradient(135deg, rgba(245, 183, 73, 0.22), rgba(56, 189, 248, 0.22));
+  color: #fff6e0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-duel:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(245, 183, 73, 0.24);
+  border-color: var(--accent-mainstream);
+}
+
+.live-dispatch {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.dispatch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-market);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.dispatch-text {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+@keyframes flow-dash {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-edge {
+  stroke-dasharray: 7 11;
+  animation: flow-dash 3.2s linear infinite;
+  pointer-events: none;
+}
+
+.duel-modal-card {
+  max-width: 920px;
+}
+
+.duel-questions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.duel-q-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.duel-q-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.duel-q-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.duel-q-nums {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.duel-q-text {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.duel-quick-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.quick-pct-btn {
+  flex: 1;
+  padding: 4px 6px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  cursor: pointer;
+}
+
+.quick-pct-btn.active {
+  background: rgba(245, 183, 73, 0.18);
+  border-color: var(--accent-mainstream);
+  color: var(--accent-mainstream);
+  font-weight: 700;
+}
+
+.duel-verdict-banner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.duel-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+}
+
+.duel-side-tag {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.duel-kl-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-left: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.duel-insights-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.duel-insight-pill {
+  flex: 1;
+  min-width: 240px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+}
+
+.duel-insight-pill strong {
+  color: var(--text-primary);
+}
+
+.audit-dag-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dag-graph-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.dag-graph-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dag-visual-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dag-svg-wrap {
+  background: rgba(11, 15, 24, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.dag-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cpt-editor-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cpt-editor-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cpt-sliders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.cpt-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cpt-slider-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
 @media (max-width: 1120px) {
+  .dag-visual-grid {
+    grid-template-columns: 1fr;
+  }
   .map-workspace {
     grid-template-columns: 1fr;
   }
@@ -1806,5 +2159,19 @@ a:hover {
   }
   .joint-grid {
     grid-template-columns: 1fr;
+  }
+  .duel-questions-grid,
+  .duel-verdict-banner {
+    grid-template-columns: 1fr;
+  }
+  .duel-kl-center {
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 8px 0;
+  }
+  .duel-side {
+    text-align: left !important;
   }
 }

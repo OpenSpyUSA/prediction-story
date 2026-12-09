@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import {
-  DEFAULT_MARKET_PROBS,
-  PRESET_SCENARIOS,
+  computeForecastComparison,
   computeMultiverse,
+  getPackDefaultProbs,
 } from './probability.js';
-import { DEFAULT_PACK } from '../packs/index.js';
+import { DEFAULT_PACK, PACKS } from '../packs/index.js';
 import {
   applyInversion,
   parseMetaculusProbability,
@@ -12,29 +12,34 @@ import {
   selectBestManifoldMarket,
 } from '../server/marketProxy.js';
 
+const DEFAULT_MARKET_PROBS = getPackDefaultProbs(DEFAULT_PACK);
 const EVIDENCE_SENSORS = DEFAULT_PACK.evidenceSensors;
 
-describe('64-state Bayesian multiverse engine', () => {
-  it('conserves probability = 1.0 and strict tree conservation P(Ri) = sum(children)', () => {
-    const res = computeMultiverse({}, DEFAULT_MARKET_PROBS);
-    const worldSum = res.livingWorlds.reduce((acc, w) => acc + w.probability, 0);
-    const regimeSum = res.regimes.reduce((acc, r) => acc + r.probability, 0);
+describe('Multi-pack 64-state Bayesian multiverse engine', () => {
+  it('conserves probability = 1.0 and strict tree conservation P(Ri) = sum(children) across all 3 packs', () => {
+    for (const pack of PACKS) {
+      const defaults = getPackDefaultProbs(pack);
+      const res = computeMultiverse({}, defaults, { pack });
+      const worldSum = res.livingWorlds.reduce((acc, w) => acc + w.probability, 0);
+      const regimeSum = res.regimes.reduce((acc, r) => acc + r.probability, 0);
 
-    expect(worldSum).toBeCloseTo(1.0, 9);
-    expect(regimeSum).toBeCloseTo(1.0, 9);
-    expect(res.collapsedWorld.probability).toBe(0);
+      expect(worldSum).toBeCloseTo(1.0, 9);
+      expect(regimeSum).toBeCloseTo(1.0, 9);
+      expect(res.collapsedWorld.probability).toBe(0);
 
-    const wMap = Object.fromEntries(res.livingWorlds.map((w) => [w.id, w.probability]));
-    const rMap = Object.fromEntries(res.regimes.map((r) => [r.id, r.probability]));
+      const wMap = Object.fromEntries(res.livingWorlds.map((w) => [w.id, w.probability]));
+      const rMap = Object.fromEntries(res.regimes.map((r) => [r.id, r.probability]));
 
-    expect(rMap.R1).toBeCloseTo(wMap.W1 + wMap.W2, 9);
-    expect(rMap.R2).toBeCloseTo(wMap.W3 + wMap.W4, 9);
-    expect(rMap.R3).toBeCloseTo(wMap.W5 + wMap.W6, 9);
+      expect(rMap.R1).toBeCloseTo(wMap.W1 + wMap.W2, 9);
+      expect(rMap.R2).toBeCloseTo(wMap.W3 + wMap.W4, 9);
+      expect(rMap.R3).toBeCloseTo(wMap.W5 + wMap.W6, 9);
+    }
   });
 
   it('performs forward Bayesian inference and dynamic collapse when M1 is locked YES', () => {
-    const baseline = computeMultiverse({}, DEFAULT_MARKET_PROBS);
+    const baseline = computeMultiverse({}, DEFAULT_MARKET_PROBS, { pack: DEFAULT_PACK });
     const lockedM1 = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
+      pack: DEFAULT_PACK,
       locks: { M1_AGI_DISCOVERY: 1 },
     });
 
@@ -53,67 +58,133 @@ describe('64-state Bayesian multiverse engine', () => {
   });
 
   it('performs backward Bayesian inference when M5=YES is locked', () => {
-    const baseline = computeMultiverse({}, DEFAULT_MARKET_PROBS);
+    const baseline = computeMultiverse({}, DEFAULT_MARKET_PROBS, { pack: DEFAULT_PACK });
     const lockedM5 = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
+      pack: DEFAULT_PACK,
       locks: { M5_BIO_REGEN: 1 },
     });
 
-    // Knowing bio regeneration succeeded raises posterior P(M1=YES) substantially (~58% -> ~76%)
     expect(lockedM5.inputs.M1_AGI_DISCOVERY).toBeGreaterThan(
       baseline.inputs.M1_AGI_DISCOVERY + 0.14
     );
   });
 
-  it('updates posterior probabilities via Bayes factors from 2027-2028 empirical sensors', () => {
-    const baseline = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
-      evidenceItems: EVIDENCE_SENSORS,
-      evidenceStates: {},
-    });
+  it('updates posterior probabilities via Bayes factors from empirical sensors across all 3 packs', () => {
+    for (const pack of PACKS) {
+      const defaults = getPackDefaultProbs(pack);
+      const firstSensor = pack.evidenceSensors[0];
+      const primaryImpact = firstSensor.impacts[0];
 
-    const confirmedE01 = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
-      evidenceItems: EVIDENCE_SENSORS,
-      evidenceStates: { E01: 'confirmed' },
-    });
+      const baseline = computeMultiverse({}, defaults, { pack, evidenceStates: {} });
+      const confirmed = computeMultiverse({}, defaults, {
+        pack,
+        evidenceStates: { [firstSensor.id]: 'confirmed' },
+      });
+      const falsified = computeMultiverse({}, defaults, {
+        pack,
+        evidenceStates: { [firstSensor.id]: 'falsified' },
+      });
 
-    const falsifiedE01 = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
-      evidenceItems: EVIDENCE_SENSORS,
-      evidenceStates: { E01: 'falsified' },
-    });
-
-    expect(confirmedE01.inputs.M2_POWER_WALL).toBeGreaterThan(baseline.inputs.M2_POWER_WALL);
-    expect(falsifiedE01.inputs.M2_POWER_WALL).toBeLessThan(baseline.inputs.M2_POWER_WALL);
+      if (primaryImpact.lrConfirm > 1) {
+        expect(confirmed.inputs[primaryImpact.marketId]).toBeGreaterThan(
+          baseline.inputs[primaryImpact.marketId]
+        );
+      } else {
+        expect(confirmed.inputs[primaryImpact.marketId]).toBeLessThan(
+          baseline.inputs[primaryImpact.marketId]
+        );
+      }
+      if (primaryImpact.lrFalsify < 1) {
+        expect(falsified.inputs[primaryImpact.marketId]).toBeLessThan(
+          baseline.inputs[primaryImpact.marketId]
+        );
+      }
+    }
   });
 
-  it('converges IPF What-If slider targets cleanly while preserving probability = 1.0', () => {
-    for (const preset of PRESET_SCENARIOS) {
-      const res = computeMultiverse(preset.id === 'baseline' ? {} : preset.probs, DEFAULT_MARKET_PROBS, {
-        locks: preset.locks || {},
-      });
-      const sum = res.livingWorlds.reduce((acc, w) => acc + w.probability, 0);
-      expect(sum).toBeCloseTo(1.0, 9);
+  it('converges IPF What-If slider targets cleanly across all presets in all 3 packs', () => {
+    for (const pack of PACKS) {
+      const defaults = getPackDefaultProbs(pack);
+      for (const preset of pack.presets) {
+        const res = computeMultiverse(preset.id === 'baseline' ? {} : preset.probs, defaults, {
+          pack,
+          locks: preset.locks || {},
+        });
+        const sum = res.livingWorlds.reduce((acc, w) => acc + w.probability, 0);
+        expect(sum).toBeCloseTo(1.0, 9);
 
-      if (preset.id !== 'baseline') {
-        for (const [marketId, target] of Object.entries(preset.probs)) {
-          if (preset.locks?.[marketId] === undefined) {
-            expect(res.inputs[marketId]).toBeCloseTo(target, 2);
+        if (preset.id !== 'baseline') {
+          for (const [marketId, target] of Object.entries(preset.probs)) {
+            if (preset.locks?.[marketId] === undefined) {
+              expect(res.inputs[marketId]).toBeCloseTo(target, 2);
+            }
           }
         }
       }
     }
   });
 
-  it('computes valid mutual information sensitivity and 4 bounded joint forecasts', () => {
-    const res = computeMultiverse({}, DEFAULT_MARKET_PROBS);
-    expect(res.sensitivity.length).toBe(6);
-    for (const item of res.sensitivity) {
-      expect(item.mutualInfoBits).toBeGreaterThanOrEqual(0);
-      expect(item.mutualInfoBits).toBeLessThanOrEqual(res.entropyBits + 1e-9);
-    }
+  it('supports runtime customCpt root prior and conditional table overrides', () => {
+    const baseline = computeMultiverse({}, DEFAULT_MARKET_PROBS, { pack: DEFAULT_PACK });
 
-    expect(res.jointForecasts.length).toBe(4);
-    for (const jf of res.jointForecasts) {
-      expect(jf.probability).toBeGreaterThanOrEqual(0);
-      expect(jf.probability).toBeLessThanOrEqual(1);
+    const rootOverride = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
+      pack: DEFAULT_PACK,
+      customCpt: {
+        M1_AGI_DISCOVERY: { prior: 0.9 },
+      },
+    });
+    expect(rootOverride.inputs.M1_AGI_DISCOVERY).toBeCloseTo(0.9, 6);
+    expect(rootOverride.inputs.M5_BIO_REGEN).toBeGreaterThan(baseline.inputs.M5_BIO_REGEN);
+
+    const childOverride = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
+      pack: DEFAULT_PACK,
+      customCpt: {
+        M5_BIO_REGEN: {
+          table: {
+            '1': 0.92,
+            '0': 0.72,
+          },
+        },
+      },
+    });
+    expect(childOverride.inputs.M5_BIO_REGEN).toBeGreaterThan(baseline.inputs.M5_BIO_REGEN + 0.15);
+    expect(
+      childOverride.livingWorlds.reduce((acc, w) => acc + w.probability, 0)
+    ).toBeCloseTo(1.0, 9);
+  });
+
+  it('computes KL divergence and You vs. Market comparison insights accurately', () => {
+    const marketMv = computeMultiverse({}, DEFAULT_MARKET_PROBS, { pack: DEFAULT_PACK });
+    const sameCmp = computeForecastComparison(marketMv, marketMv, DEFAULT_PACK);
+    expect(sameCmp.klBits).toBeCloseTo(0, 9);
+
+    const userMv = computeMultiverse(
+      { M1_AGI_DISCOVERY: 0.9, M4_ORBITAL_REUSE: 0.82 },
+      DEFAULT_MARKET_PROBS,
+      { pack: DEFAULT_PACK }
+    );
+    const diffCmp = computeForecastComparison(userMv, marketMv, DEFAULT_PACK);
+    expect(diffCmp.klBits).toBeGreaterThan(0.05);
+    expect(diffCmp.archetype.label.en).toBeTruthy();
+    expect(diffCmp.archetype.label.zh).toBeTruthy();
+    expect(diffCmp.biggestDriverGap).not.toBeNull();
+    expect(diffCmp.maxWorldShift).not.toBeNull();
+  });
+
+  it('computes valid mutual information sensitivity and 4 bounded joint forecasts for all packs', () => {
+    for (const pack of PACKS) {
+      const res = computeMultiverse({}, getPackDefaultProbs(pack), { pack });
+      expect(res.sensitivity.length).toBe(6);
+      for (const item of res.sensitivity) {
+        expect(item.mutualInfoBits).toBeGreaterThanOrEqual(0);
+        expect(item.mutualInfoBits).toBeLessThanOrEqual(res.entropyBits + 1e-9);
+      }
+
+      expect(res.jointForecasts.length).toBe(4);
+      for (const jf of res.jointForecasts) {
+        expect(jf.probability).toBeGreaterThanOrEqual(0);
+        expect(jf.probability).toBeLessThanOrEqual(1);
+      }
     }
   });
 });
@@ -202,14 +273,14 @@ describe('Market proxy parsers and inversion logic', () => {
     expect(inverted.prob).toBeCloseTo(0.38, 4);
   });
 
-  it('matches all 6 observed baseline market marginals simultaneously including shifted live values', () => {
+  it('matches all 6 observed baseline market marginals simultaneously when live direct values shift', () => {
     const shiftedLive = {
       ...DEFAULT_MARKET_PROBS,
       M1_AGI_DISCOVERY: 0.55,
       M5_BIO_REGEN: 0.0952,
       M6_PUBLIC_COMPACT: 0.1369,
     };
-    const res = computeMultiverse({}, shiftedLive);
+    const res = computeMultiverse({}, shiftedLive, { pack: DEFAULT_PACK });
     expect(res.inputs.M1_AGI_DISCOVERY).toBeCloseTo(0.55, 2);
     expect(res.inputs.M3_US_CN_SPLIT).toBeCloseTo(0.76, 2);
     expect(res.inputs.M5_BIO_REGEN).toBeCloseTo(0.0952, 2);

@@ -1,18 +1,21 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { ACTORS } from '../packs/civilization-2026-2033/actors.js';
-import { SCENARIOS } from '../packs/civilization-2026-2033/scenarios.js';
 import { pickText, t } from '../i18n/ui.js';
 
 export default function ActorTrajectories({
   lang,
+  pack,
   multiverse,
   selectedActorId,
   onSelectActor,
   onOpenDossier,
 }) {
-  const activeActor = ACTORS.find((a) => a.id === selectedActorId) || ACTORS[0];
+  const actors = pack?.actors || [];
+  const scenarios = pack?.scenarios || {};
+  const activeActor = actors.find((a) => a.id === selectedActorId) || actors[0];
   const worldMap = Object.fromEntries(multiverse.allWorlds.map((w) => [w.id, w]));
+
+  if (!activeActor) return null;
 
   return (
     <section className="char-shell" aria-label={t(lang, 'actorsTitle')}>
@@ -25,7 +28,7 @@ export default function ActorTrajectories({
 
       {/* 6 Real-World Actor Tabs (3x2 grid) */}
       <div className="actor-selector">
-        {ACTORS.map((actor) => (
+        {actors.map((actor) => (
           <button
             key={actor.id}
             type="button"
@@ -58,7 +61,7 @@ export default function ActorTrajectories({
       <div className="echo-grid">
         {activeActor.trajectories.map((traj) => {
           const world = worldMap[traj.worldId];
-          const scenario = SCENARIOS[traj.worldId];
+          const scenario = scenarios[traj.worldId];
           if (!world || !scenario) return null;
 
           return (

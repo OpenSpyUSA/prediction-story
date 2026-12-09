@@ -1,0 +1,232 @@
+{
+  "generatedAt": "2026-12-08T22:08:00-08:00",
+  "lastSyncedAt": null,
+  "markets": [
+    {
+      "id": "S1_STRAIT_CRISIS",
+      "code": "S1",
+      "liveApplyMode": "reference",
+      "name": {
+        "en": "Taiwan Strait Blockade / Kinetic Escalation",
+        "zh": "台海急性封锁或军事摩擦升级"
+      },
+      "shortName": {
+        "en": "Strait Escalation (2027–29)",
+        "zh": "台海危机升级"
+      },
+      "platform": "Polymarket + Geopolitics",
+      "question": {
+        "en": "Between 2027 and 2029, does a kinetic military clash, maritime quarantine, or acute shipping blockade erupt in the Taiwan Strait?",
+        "zh": "2027–2029 年间，台海是否爆发急性海上封锁、海上检疫或实质军事冲突升级？"
+      },
+      "url": "https://polymarket.com/",
+      "manifoldSearch": {
+        "terms": ["China Taiwan 2027", "China invade Taiwan 2028", "Taiwan blockade"],
+        "mustMatch": "(China|Taiwan).*(invade|blockade|clash|war|military).*(2027|2028|2029|2030)",
+        "excludeMatch": "(before 2026|2025|2026)",
+        "minBettors": 20,
+        "searchInvert": false
+      },
+      "snapshotProbability": 0.14,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2029-12-31",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Extends Polymarket 2027 China–Taiwan clash/invasion contracts (~8–9% YES) across the 2027–2029 window.",
+        "zh": "基于 Polymarket 2027 台海冲突/封锁合约（~8–9% YES）外推至 2027–2029 三年期窗口。"
+      },
+      "drivesWorlds": {
+        "en": "Primary geopolitical shock root: locking S1=YES drives acute Kinetic Silicon Shock (R1).",
+        "zh": "地缘危机根节点：锁定 S1=YES 即进入急性硅基断链宏观态（R1）。"
+      }
+    },
+    {
+      "id": "S2_CN_LITHO",
+      "code": "S2",
+      "liveApplyMode": "reference",
+      "name": {
+        "en": "China Indigenous Advanced Lithography Yield",
+        "zh": "中国本土先进光刻与封装量产"
+      },
+      "shortName": {
+        "en": "CN Indigenous Lithography",
+        "zh": "本土先进光刻良率"
+      },
+      "platform": "Supply Chain + Metaculus",
+      "question": {
+        "en": "By 2030, does China's domestic semiconductor chain achieve commercially viable high-volume <7nm logic & HBM yields independent of ASML EUV spares?",
+        "zh": "2030 年前，中国本土半导体链能否在不依赖 ASML EUV 维保的前提下实现 <7nm 逻辑与高端封装商业良率？"
+      },
+      "url": "https://www.metaculus.com/questions/20466/",
+      "snapshotProbability": 0.42,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2030-12-31",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Tracks Metaculus #20466 (Chinese frontier models on domestic chips) alongside DUV multi-patterning, domestic EUV R&D, and packaging advances.",
+        "zh": "锚定 Metaculus #20466（中国前沿模型使用本土芯片）及多重曝光、光刻光源与先进封装进展。"
+      },
+      "drivesWorlds": {
+        "en": "Shapes whether US/allied embargoes permanently cap Chinese AI compute or accelerate Parallel Silicon Cold War (W4).",
+        "zh": "决定外部断供是长期锁死上限，还是直接加速“平行双栈芯片冷战（W4）”。"
+      }
+    },
+    {
+      "id": "S3_NON_TW_FABS",
+      "code": "S3",
+      "liveApplyMode": "reference",
+      "name": {
+        "en": "Overseas 2nm & Packaging Scale-Up",
+        "zh": "美日欧海外 2nm 与封装替代产能"
+      },
+      "shortName": {
+        "en": "Non-TW 2nm Fab Scale",
+        "zh": "非台系 2nm 产能替代"
+      },
+      "platform": "Fab Capex + Markets",
+      "question": {
+        "en": "By 2030, do fabs in the US, Japan, and Europe deliver >25% of global leading-edge (<3nm) logic and CoWoS-equivalent packaging outside Taiwan?",
+        "zh": "2030 年前，美国、日本与欧洲晶圆厂能否承担全球 25% 以上的 <3nm 先进制程与同级先进封装产能？"
+      },
+      "url": "https://www.tsmc.com/",
+      "snapshotProbability": 0.38,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2030-12-31",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Tracks TSMC Arizona/Kumamoto ramps, Intel Foundry execution, and allied CoWoS packaging localization bottlenecks.",
+        "zh": "追踪 TSMC 亚利桑那/熊本厂良率爬坡、Intel 代工兑现度以及海外 CoWoS 先进封装本地化进度。"
+      },
+      "drivesWorlds": {
+        "en": "Mitigates global shock severity in crisis (W2 vs W1) and anchors Multi-Polar Fab Equilibrium (W5).",
+        "zh": "决定危机发生时的替代缓冲能力（W2 vs W1），并支撑“多极分散制造均衡（W5）”。"
+      }
+    },
+    {
+      "id": "S4_TOTAL_EMBARGO",
+      "code": "S4",
+      "liveApplyMode": "reference",
+      "name": {
+        "en": "Allied EUV Servicing & EDA/HBM Embargo",
+        "zh": "美荷日 EUV 维保、EDA 与 HBM 全面断供"
+      },
+      "shortName": {
+        "en": "Full Tool & HBM Embargo",
+        "zh": "全面设备与存储断供"
+      },
+      "platform": "Policy + Export Controls",
+      "question": {
+        "en": "By 2029, do the US, Netherlands, and Japan enforce near-total freezes on installed DUV/EUV maintenance, EDA updates, and HBM exports to China?",
+        "zh": "2029 年前，美荷日是否落地针对存量设备维保、EDA 更新与 HBM 存储芯片的近乎全面封锁？"
+      },
+      "url": "https://www.asml.com/",
+      "snapshotProbability": 0.50,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2029-12-31",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Rises sharply if Strait crisis erupts (S1=1 → 94%) or if domestic Chinese lithography threatens bypass (S2=1 → 64%).",
+        "zh": "一旦台海紧张（S1=1）飙升至 94%；或当本土突破引发封堵反制（S2=1）时升至 64%。"
+      },
+      "drivesWorlds": {
+        "en": "Primary trigger shifting peaceful competition into Attrition / Cold War (R2).",
+        "zh": "把正常竞合推向全面资源与工具消耗战（R2）的核心制度开关。"
+      }
+    },
+    {
+      "id": "S5_MINERAL_SHOCK",
+      "code": "S5",
+      "liveApplyMode": "reference",
+      "name": {
+        "en": "Critical Mineral & Specialty Chemical Retaliation",
+        "zh": "关键矿物与特种化工反制断层"
+      },
+      "shortName": {
+        "en": "Mineral & Chem Shock",
+        "zh": "关键矿物反制冲击"
+      },
+      "platform": "IEA + Workbench H03",
+      "question": {
+        "en": "By 2030, do Chinese export halts on refined gallium, germanium, rare earths, or battery precursors cause acute global non-defense manufacturing disruptions?",
+        "zh": "2030 年前，针对精炼镓、锗、稀土与电池前驱体的出口反制是否引发全球工业制造实质性供应断层？"
+      },
+      "url": "https://www.iea.org/",
+      "snapshotProbability": 0.36,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2030-12-31",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Grounded in IEA Global Critical Minerals Outlook 2026 and Workbench H03 procurement-switch tracking.",
+        "zh": "基于 IEA 2026 关键矿产报告与研究工作台 H03 跨国采购替代认证周期追踪。"
+      },
+      "drivesWorlds": {
+        "en": "Determines whether R2 becomes a brutal Resource Attrition War (W3) vs. Parallel Cold War (W4).",
+        "zh": "决定 R2 演变为双向资源消耗战（W3）还是各筑高墙的平行冷战（W4）。"
+      }
+    },
+    {
+      "id": "S6_DETERRENCE_PACT",
+      "code": "S6",
+      "liveApplyMode": "reference",
+      "name": {
+        "en": "Sustainable Deterrence & Crisis Guardrails",
+        "zh": "可持续威慑与半导体危机护栏"
+      },
+      "shortName": {
+        "en": "Deterrence & Guardrails",
+        "zh": "威慑与危机护栏"
+      },
+      "platform": "Geopolitics + Markets",
+      "question": {
+        "en": "Through 2031, do Washington, Beijing, and Tokyo maintain functional crisis hotlines and stable deterrence keeping Strait shipping open?",
+        "zh": "2031 年前，中美与区域各方能否维持有效危机热线与威慑均衡，确保海峡航运与晶圆供应链不中断？"
+      },
+      "url": "https://www.metaculus.com/",
+      "snapshotProbability": 0.62,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2031-01-01",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Reflects baseline high probability of mutual economic MAD deterrence unless S1 triggers.",
+        "zh": "反映除非触发急性危机（S1），各方在经济相互摧毁约束下维持底线护栏的基准概率。"
+      },
+      "drivesWorlds": {
+        "en": "Splits R3 between diversified Multi-Polar Equilibrium (W5) and Pragmatic Détente (W6).",
+        "zh": "在稳态 R3 中划分“多极分散均衡（W5）”与“务实护栏竞合（W6）”。"
+      }
+    }
+  ],
+  "collapsedMarkets": [
+    {
+      "id": "S0_INVASION_2026",
+      "code": "S0",
+      "name": {
+        "en": "2026 Taiwan Strait Military Invasion",
+        "zh": "2026 年发生台海全面军事入侵"
+      },
+      "shortName": {
+        "en": "2026 Strait Shock (Falsified)",
+        "zh": "2026 台海入侵（已证伪）"
+      },
+      "platform": "Polymarket",
+      "question": {
+        "en": "Will China launch a military invasion of Taiwan before December 31, 2026?",
+        "zh": "2026 年 12 月 31 日前是否发生台海全面军事入侵？"
+      },
+      "url": "https://polymarket.com/",
+      "snapshotProbability": 0.0,
+      "peakProbability": 0.12,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2026-12-31",
+      "resolved": "NO",
+      "researchBasis": {
+        "en": "Polymarket 2026 invasion contract traded at 98–99% NO by December 2026, archiving the 2026 kinetic scenario as collapsed W0.",
+        "zh": "截至 2026 年 12 月，Polymarket 2026 年内入侵合约 NO 价格稳定在 98–99%，正式归档为已证伪分支 W0。"
+      },
+      "drivesWorlds": {
+        "en": "W0 · 2026 Strait Shock (Collapsed · 0%)",
+        "zh": "W0 · 2026 台海入侵（已坍缩归档 · 0%）"
+      }
+    }
+  ]
+}

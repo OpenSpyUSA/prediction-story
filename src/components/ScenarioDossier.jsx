@@ -9,22 +9,11 @@ import {
   XCircle,
   Gauge,
 } from 'lucide-react';
-import { SCENARIOS } from '../packs/civilization-2026-2033/scenarios.js';
-import { ACTORS } from '../packs/civilization-2026-2033/actors.js';
 import { pickText, t } from '../i18n/ui.js';
-
-const WORLD_SENSOR_LINKS = {
-  W1: ['E05', 'E06', 'E01'],
-  W2: ['E09', 'E07', 'E11'],
-  W3: ['E01', 'E04', 'E12'],
-  W4: ['E07', 'E08', 'E09'],
-  W5: ['E10', 'E02', 'E01'],
-  W6: ['E11', 'E02', 'E04'],
-  W0: ['E03'],
-};
 
 export default function ScenarioDossier({
   lang,
+  pack,
   multiverse,
   selectedWorldId,
   evidenceItems,
@@ -36,12 +25,16 @@ export default function ScenarioDossier({
 }) {
   const [paperTheme, setPaperTheme] = useState(false);
 
+  const scenarios = pack?.scenarios || {};
+  const actors = pack?.actors || [];
+  const worldSensorLinks = pack?.worldSensorLinks || {};
+
   const world =
     multiverse.allWorlds.find((w) => w.id === selectedWorldId) || multiverse.mainstreamWorld;
-  const scenario = SCENARIOS[world.id];
-  const actorMap = Object.fromEntries(ACTORS.map((a) => [a.id, a]));
+  const scenario = scenarios[world.id] || scenarios[multiverse.mainstreamWorld.id];
+  const actorMap = Object.fromEntries(actors.map((a) => [a.id, a]));
   const orderedWorlds = [...multiverse.sortedLivingWorlds, multiverse.collapsedWorld];
-  const linkedSensorIds = WORLD_SENSOR_LINKS[world.id] || [];
+  const linkedSensorIds = worldSensorLinks[world.id] || [];
   const linkedSensors = evidenceItems.filter((item) => linkedSensorIds.includes(item.id));
 
   return (
@@ -49,7 +42,7 @@ export default function ScenarioDossier({
       <aside className="reader-sidebar" aria-label={t(lang, 'dossierSidebar')}>
         <div className="sidebar-heading">{t(lang, 'dossierSidebar')}</div>
         {orderedWorlds.map((w) => {
-          const sc = SCENARIOS[w.id];
+          const sc = scenarios[w.id];
           const isActive = w.id === world.id;
           return (
             <button

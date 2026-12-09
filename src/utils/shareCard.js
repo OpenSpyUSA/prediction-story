@@ -1,5 +1,4 @@
 import { pickText } from '../i18n/ui.js';
-import { MARKET_SHORT_CODES } from '../engine/bayesian.js';
 
 function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
   const isCjk = /[\u4e00-\u9fff]/.test(text);
@@ -48,6 +47,7 @@ function drawRoundedRect(ctx, x, y, w, h, r, fill, stroke) {
 
 export function renderForecastCardDataUrl({
   lang = 'en',
+  pack,
   multiverse,
   scenarios,
   locks = {},
@@ -59,7 +59,6 @@ export function renderForecastCardDataUrl({
   canvas.height = 630;
   const ctx = canvas.getContext('2d');
 
-  // Deep space background
   const bgGrad = ctx.createLinearGradient(0, 0, 1200, 630);
   bgGrad.addColorStop(0, '#080B12');
   bgGrad.addColorStop(0.55, '#0D1322');
@@ -67,7 +66,6 @@ export function renderForecastCardDataUrl({
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, 1200, 630);
 
-  // Subtle ambient glow
   const glow1 = ctx.createRadialGradient(260, 180, 10, 260, 180, 420);
   glow1.addColorStop(0, 'rgba(245, 183, 73, 0.14)');
   glow1.addColorStop(1, 'rgba(245, 183, 73, 0)');
@@ -80,13 +78,11 @@ export function renderForecastCardDataUrl({
   ctx.fillStyle = glow2;
   ctx.fillRect(0, 0, 1200, 630);
 
-  // Outer card frame
   drawRoundedRect(ctx, 24, 24, 1152, 582, 18, null, 'rgba(148, 163, 184, 0.22)');
 
-  // Header
   ctx.fillStyle = '#EDE9DF';
   ctx.font = '700 26px "Inter", "PingFang SC", sans-serif';
-  ctx.fillText('PREDICTION STORY', 56, 76);
+  ctx.fillText(`PREDICTION STORY · ${pickText(pack.manifest.shortTitle, lang)}`, 56, 76);
 
   ctx.fillStyle = '#38BDF8';
   ctx.font = '500 16px "Inter", "PingFang SC", sans-serif';
@@ -96,7 +92,6 @@ export function renderForecastCardDataUrl({
       : 'Prediction markets give you isolated odds. We compute the joint 64-state future.';
   ctx.fillText(slogan, 56, 106);
 
-  // Badges on top right
   const lockCount = Object.values(locks).filter((v) => v === 0 || v === 1).length;
   const evCount = Object.values(evidenceStates).filter((s) => s === 'confirmed' || s === 'falsified').length;
   const statusLabel =
@@ -114,7 +109,6 @@ export function renderForecastCardDataUrl({
   ctx.fillText(statusLabel, 999, 76);
   ctx.textAlign = 'left';
 
-  // Left Feature Panel (Lead World)
   const lead = multiverse.mainstreamWorld;
   const leadScenario = scenarios[lead.id];
   drawRoundedRect(ctx, 56, 138, 595, 394, 16, 'rgba(20, 28, 44, 0.85)', 'rgba(245, 183, 73, 0.42)');
@@ -125,7 +119,7 @@ export function renderForecastCardDataUrl({
   ctx.fillText(leadTag, 84, 178);
 
   ctx.fillStyle = '#EDE9DF';
-  ctx.font = '700 38px "Noto Serif SC", "Songti SC", Georgia, serif';
+  ctx.font = '700 36px "Noto Serif SC", "Songti SC", Georgia, serif';
   ctx.fillText(pickText(lead.title, lang), 84, 228);
 
   ctx.fillStyle = '#F5B749';
@@ -140,11 +134,10 @@ export function renderForecastCardDataUrl({
   ctx.font = '400 18px "Inter", "PingFang SC", sans-serif';
   wrapCanvasText(ctx, pickText(leadScenario.coreThesis, lang), 84, 378, 535, 28, 4);
 
-  // Conditioned chips at bottom of left panel
   const activeLockEntries = Object.entries(locks).filter(([, v]) => v === 0 || v === 1);
   if (activeLockEntries.length > 0) {
     const chipsText = activeLockEntries
-      .map(([id, v]) => `${MARKET_SHORT_CODES[id]}=${v === 1 ? 'YES' : 'NO'}`)
+      .map(([id, v]) => `${pack.shortCodes[id]}=${v === 1 ? 'YES' : 'NO'}`)
       .join('  ·  ');
     ctx.fillStyle = '#34D399';
     ctx.font = '600 14px "JetBrains Mono", monospace';
@@ -162,7 +155,6 @@ export function renderForecastCardDataUrl({
     }
   }
 
-  // Right Panel: All 6 World Weights
   drawRoundedRect(ctx, 675, 138, 469, 394, 16, 'rgba(14, 19, 31, 0.9)', 'rgba(148, 163, 184, 0.2)');
 
   ctx.fillStyle = '#9AA5B8';
@@ -185,16 +177,15 @@ export function renderForecastCardDataUrl({
       : '#38BDF8';
 
     ctx.fillStyle = w.isMainstream ? '#F5B749' : '#EDE9DF';
-    ctx.font = '600 16px "Inter", "PingFang SC", sans-serif';
+    ctx.font = '600 15px "Inter", "PingFang SC", sans-serif';
     ctx.fillText(`${w.code}  ${pickText(w.title, lang)}`, 700, rowY);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = barColor;
-    ctx.font = '700 16px "JetBrains Mono", monospace';
+    ctx.font = '700 15px "JetBrains Mono", monospace';
     ctx.fillText(`${pct}%`, 1118, rowY);
     ctx.textAlign = 'left';
 
-    // Bar track
     drawRoundedRect(ctx, 700, rowY + 9, 418, 10, 5, 'rgba(255,255,255,0.06)', null);
     if (w.probability > 0.005) {
       drawRoundedRect(ctx, 700, rowY + 9, Math.max(8, 418 * w.probability), 10, 5, barColor, null);
@@ -212,12 +203,153 @@ export function renderForecastCardDataUrl({
     510
   );
 
-  // Footer
   ctx.fillStyle = '#66738A';
   ctx.font = '500 14px "JetBrains Mono", monospace';
-  const cleanUrl = shareUrl.replace(/^https?:\/\//, '');
-  ctx.fillText(cleanUrl.slice(0, 74), 56, 578);
+  ctx.fillText(shareUrl.replace(/^https?:\/\//, '').slice(0, 74), 56, 578);
 
+  ctx.textAlign = 'right';
+  ctx.fillText('github.com/OpenSpyUSA/prediction-story', 1144, 578);
+  ctx.textAlign = 'left';
+
+  return canvas.toDataURL('image/png');
+}
+
+export function renderComparisonCardDataUrl({
+  lang = 'en',
+  pack,
+  userMultiverse,
+  marketMultiverse,
+  comparison,
+  shareUrl = 'https://openspyusa.github.io/prediction-story/',
+}) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext('2d');
+
+  const bgGrad = ctx.createLinearGradient(0, 0, 1200, 630);
+  bgGrad.addColorStop(0, '#080B12');
+  bgGrad.addColorStop(1, '#111829');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, 1200, 630);
+
+  drawRoundedRect(ctx, 24, 24, 1152, 582, 18, null, 'rgba(56, 189, 248, 0.3)');
+
+  ctx.fillStyle = '#F5B749';
+  ctx.font = '700 22px "JetBrains Mono", monospace';
+  ctx.fillText('YOU vs. PREDICTION MARKET', 56, 72);
+
+  ctx.fillStyle = '#EDE9DF';
+  ctx.font = '600 18px "Inter", "PingFang SC", sans-serif';
+  ctx.fillText(pickText(pack.manifest.title, lang), 56, 102);
+
+  // Archetype pill top right
+  drawRoundedRect(ctx, 840, 48, 304, 48, 24, 'rgba(245, 183, 73, 0.14)', 'rgba(245, 183, 73, 0.5)');
+  ctx.fillStyle = '#F5B749';
+  ctx.font = '700 15px "Inter", "PingFang SC", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(
+    `${pickText(comparison.archetype.label, lang)} · KL ${comparison.klBits.toFixed(2)} bits`,
+    992,
+    78
+  );
+  ctx.textAlign = 'left';
+
+  // Left card: Your #1 vs Market #1
+  drawRoundedRect(ctx, 56, 134, 520, 396, 16, 'rgba(20, 28, 44, 0.88)', 'rgba(245, 183, 73, 0.4)');
+
+  ctx.fillStyle = '#F5B749';
+  ctx.font = '700 14px "JetBrains Mono", monospace';
+  ctx.fillText(lang === 'zh' ? '你的首选未来' : 'YOUR #1 WORLD-LINE', 84, 174);
+
+  ctx.fillStyle = '#EDE9DF';
+  ctx.font = '700 32px "Noto Serif SC", Georgia, serif';
+  ctx.fillText(
+    `${userMultiverse.mainstreamWorld.code} · ${pickText(userMultiverse.mainstreamWorld.title, lang)}`,
+    84,
+    218
+  );
+
+  ctx.fillStyle = '#F5B749';
+  ctx.font = '700 54px "JetBrains Mono", monospace';
+  ctx.fillText(`${(userMultiverse.mainstreamWorld.probability * 100).toFixed(1)}%`, 84, 282);
+
+  ctx.fillStyle = '#66738A';
+  ctx.fillRect(84, 306, 464, 1);
+
+  ctx.fillStyle = '#9AA5B8';
+  ctx.font = '700 13px "JetBrains Mono", monospace';
+  ctx.fillText(lang === 'zh' ? '市场共识首选' : 'MARKET CONSENSUS #1', 84, 340);
+
+  ctx.fillStyle = '#CBD5E1';
+  ctx.font = '600 22px "Inter", "PingFang SC", sans-serif';
+  ctx.fillText(
+    `${marketMultiverse.mainstreamWorld.code} · ${pickText(marketMultiverse.mainstreamWorld.title, lang)} (${(
+      marketMultiverse.mainstreamWorld.probability * 100
+    ).toFixed(1)}%)`,
+    84,
+    376
+  );
+
+  if (comparison.biggestDriverGap) {
+    ctx.fillStyle = '#38BDF8';
+    ctx.font = '600 15px "Inter", "PingFang SC", sans-serif';
+    const gapText =
+      lang === 'zh'
+        ? `最大分歧押注：${comparison.biggestDriverGap.code} ${pickText(
+            comparison.biggestDriverGap.name,
+            'zh'
+          )} (${comparison.biggestDriverGap.delta >= 0 ? '+' : ''}${(
+            comparison.biggestDriverGap.delta * 100
+          ).toFixed(0)}%)`
+        : `Biggest Bet Gap: ${comparison.biggestDriverGap.code} ${pickText(
+            comparison.biggestDriverGap.name,
+            'en'
+          )} (${comparison.biggestDriverGap.delta >= 0 ? '+' : ''}${(
+            comparison.biggestDriverGap.delta * 100
+          ).toFixed(0)}%)`;
+    wrapCanvasText(ctx, gapText, 84, 434, 464, 24, 2);
+  }
+
+  // Right card: Side-by-side 6-world comparison bars (Amber=You, Slate=Market)
+  drawRoundedRect(ctx, 602, 134, 542, 396, 16, 'rgba(14, 19, 31, 0.9)', 'rgba(148, 163, 184, 0.22)');
+
+  ctx.fillStyle = '#9AA5B8';
+  ctx.font = '600 14px "JetBrains Mono", monospace';
+  ctx.fillText(
+    lang === 'zh' ? '琥珀 = 你的预测   ·   灰蓝 = 市场共识' : 'AMBER = YOU   ·   SLATE = MARKET',
+    630,
+    172
+  );
+
+  let ry = 212;
+  for (const w of userMultiverse.sortedLivingWorlds) {
+    const mProb = marketMultiverse.livingWorlds.find((mw) => mw.id === w.id)?.probability ?? 0;
+
+    ctx.fillStyle = '#EDE9DF';
+    ctx.font = '600 15px "Inter", "PingFang SC", sans-serif';
+    ctx.fillText(`${w.code} ${pickText(w.title, lang)}`, 630, ry);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#F5B749';
+    ctx.font = '700 14px "JetBrains Mono", monospace';
+    ctx.fillText(`${(w.probability * 100).toFixed(1)}%`, 1052, ry);
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '500 13px "JetBrains Mono", monospace';
+    ctx.fillText(`/ ${(mProb * 100).toFixed(1)}%`, 1116, ry);
+    ctx.textAlign = 'left';
+
+    // Two thin bars
+    drawRoundedRect(ctx, 630, ry + 7, 486, 6, 3, 'rgba(255,255,255,0.05)', null);
+    drawRoundedRect(ctx, 630, ry + 7, Math.max(6, 486 * w.probability), 6, 3, '#F5B749', null);
+    drawRoundedRect(ctx, 630, ry + 16, Math.max(6, 486 * mProb), 5, 2.5, '#64748B', null);
+    ry += 50;
+  }
+
+  ctx.fillStyle = '#66738A';
+  ctx.font = '500 14px "JetBrains Mono", monospace';
+  ctx.fillText(shareUrl.replace(/^https?:\/\//, '').slice(0, 74), 56, 578);
   ctx.textAlign = 'right';
   ctx.fillText('github.com/OpenSpyUSA/prediction-story', 1144, 578);
   ctx.textAlign = 'left';

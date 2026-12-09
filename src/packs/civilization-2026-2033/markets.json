@@ -5,6 +5,7 @@
     {
       "id": "M1_AGI_DISCOVERY",
       "code": "M1",
+      "liveApplyMode": "direct",
       "name": {
         "en": "Autonomous R&D Closed Loop",
         "zh": "自主科研闭环阈值"
@@ -47,6 +48,7 @@
     {
       "id": "M2_POWER_WALL",
       "code": "M2",
+      "liveApplyMode": "reference",
       "name": {
         "en": "Terrestrial Grid & Thermal Wall",
         "zh": "地面电力与散热硬墙"
@@ -88,6 +90,7 @@
     {
       "id": "M3_US_CN_SPLIT",
       "code": "M3",
+      "liveApplyMode": "reference",
       "name": {
         "en": "US–China Hard Compute Decoupling",
         "zh": "中美算力与供应硬脱钩"
@@ -129,6 +132,7 @@
     {
       "id": "M4_ORBITAL_REUSE",
       "code": "M4",
+      "liveApplyMode": "reference",
       "name": {
         "en": "Starship Full Reuse & Orbital Compute",
         "zh": "星舰全复用与离地算力"
@@ -170,6 +174,7 @@
     {
       "id": "M5_BIO_REGEN",
       "code": "M5",
+      "liveApplyMode": "reference",
       "name": {
         "en": "Immune-Evasive Bio-Regeneration at Scale",
         "zh": "再生医学免排异规模化"
@@ -211,6 +216,7 @@
     {
       "id": "M6_PUBLIC_COMPACT",
       "code": "M6",
+      "liveApplyMode": "reference",
       "name": {
         "en": "Compute Tax & Public Exit Compact",
         "zh": "自动化征税与公共退出契约"

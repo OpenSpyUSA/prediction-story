@@ -138,6 +138,7 @@ export async function probeMarketLive(market, env = process.env) {
   const baseResult = {
     id: market.id,
     code: market.code,
+    liveApplyMode: market.liveApplyMode || 'direct',
     snapshotProbability: market.snapshotProbability,
     liveProbability: null,
     effectiveProbability: market.snapshotProbability,
@@ -307,5 +308,29 @@ export async function fetchAllLiveMarkets(snapshotPath, env = process.env) {
     liveCount,
     totalCount: results.length,
     markets: results,
+  };
+}
+
+export async function fetchMultiPackLiveMarkets(packSnapshotMap, env = process.env) {
+  const entries = Object.entries(packSnapshotMap);
+  const settled = await Promise.all(
+    entries.map(async ([packId, snapshotPath]) => {
+      const report = await fetchAllLiveMarkets(snapshotPath, env);
+      return [packId, report];
+    })
+  );
+
+  const packs = Object.fromEntries(settled);
+  const firstPackId = entries[0]?.[0];
+  const defaultReport = firstPackId ? packs[firstPackId] : { markets: [] };
+  const liveCount = settled.reduce((acc, [, rep]) => acc + rep.liveCount, 0);
+  const totalCount = settled.reduce((acc, [, rep]) => acc + rep.totalCount, 0);
+
+  return {
+    fetchedAt: new Date().toISOString(),
+    packs,
+    markets: defaultReport.markets,
+    liveCount,
+    totalCount,
   };
 }

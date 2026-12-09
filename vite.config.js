@@ -2,15 +2,19 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchAllLiveMarkets } from './src/server/marketProxy.js';
+import { fetchMultiPackLiveMarkets } from './src/server/marketProxy.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SNAPSHOT_PATH = path.join(__dirname, 'src/packs/civilization-2026-2033/markets.json');
+const PACK_SNAPSHOTS = {
+  'civilization-2026-2033': path.join(__dirname, 'src/packs/civilization-2026-2033/markets.json'),
+  'us-macro-2028-2032': path.join(__dirname, 'src/packs/us-macro-2028-2032/markets.json'),
+  'silicon-strait-2027-2031': path.join(__dirname, 'src/packs/silicon-strait-2027-2031/markets.json'),
+};
 
 function attachMarketProxy(server) {
   server.middlewares.use('/api/markets/live', async (_req, res) => {
     try {
-      const payload = await fetchAllLiveMarkets(SNAPSHOT_PATH, process.env);
+      const payload = await fetchMultiPackLiveMarkets(PACK_SNAPSHOTS, process.env);
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       res.setHeader('Cache-Control', 'no-store');
