@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-09T07:49:58.185Z",
+  "fetchedAt": "2026-12-09T19:36:02.011Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-09T07:49:58.185Z",
+      "fetchedAt": "2026-12-09T19:36:02.011Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-09T07:49:58.097Z",
+      "fetchedAt": "2026-12-09T19:36:01.777Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-09T07:49:58.081Z",
+      "fetchedAt": "2026-12-09T19:36:01.839Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
@@ -252,8 +252,8 @@
           "code": "S5",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.356,
-          "liveProbability": 0.1185,
-          "effectiveProbability": 0.1185,
+          "liveProbability": 0.1148,
+          "effectiveProbability": 0.1148,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will China reinstate or enforce export restrictions on gallium after current suspension expires in Nov?",
