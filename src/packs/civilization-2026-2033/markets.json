@@ -25,10 +25,10 @@
       "polymarketSlug": null,
       "manifoldSlug": null,
       "manifoldSearch": {
-        "terms": ["AGI 2029", "AGI 2030", "general intelligence"],
-        "mustMatch": "(AGI|general intelligence|AI researcher).*(2028|2029|2030|2031)",
-        "excludeMatch": "(bubble|stock|before 2026|before 2027|Elon|Trump)",
-        "minBettors": 15,
+        "terms": ["AGI before 2030", "AGI 2029", "general intelligence 2030"],
+        "mustMatch": "(AGI|general intelligence).*(2028|2029|2030)",
+        "excludeMatch": "(bubble|stock|before 2026|before 2027|Elon|Trump|moon|Mars|2040|2050)",
+        "minBettors": 25,
         "searchInvert": false
       },
       "snapshotProbability": 0.58,
@@ -66,10 +66,10 @@
       "polymarketSlug": null,
       "manifoldSlug": null,
       "manifoldSearch": {
-        "terms": ["data center electricity", "AI power grid", "data center GW"],
-        "mustMatch": "(data center|AI|compute).*(electricity|power|grid|GW|energy|nuclear|watt)",
-        "excludeMatch": "(before 2026|2025)",
-        "minBettors": 10,
+        "terms": ["AI electricity grid", "data center power 2028", "data center electricity"],
+        "mustMatch": "(data center|AI|compute).*(electricity|power grid|grid|blackout|transformer)",
+        "excludeMatch": "(moon|Mars|orbit|space|bitcoin|crypto|before 2026|2032|2035|2040)",
+        "minBettors": 15,
         "searchInvert": false
       },
       "snapshotProbability": 0.638,
@@ -107,9 +107,9 @@
       "polymarketSlug": null,
       "manifoldSlug": null,
       "manifoldSearch": {
-        "terms": ["US China AI", "China AI chip", "China semiconductor"],
-        "mustMatch": "(China|Chinese).*(AI|AGI|chip|semiconductor|export|treaty|control|sanction)",
-        "excludeMatch": "(before 2026|2025)",
+        "terms": ["US China AGI treaty", "US China AI agreement"],
+        "mustMatch": "(US|United States).*China.*(AI|AGI).*(treaty|accord|ban|pause|decoupl)",
+        "excludeMatch": "(gallium|Nov|before 2026|2025)",
         "minBettors": 15,
         "searchInvert": false
       },
@@ -148,10 +148,10 @@
       "polymarketSlug": "will-starship-be-fully-reusable-before-2027",
       "manifoldSlug": null,
       "manifoldSearch": {
-        "terms": ["Starship orbital", "Starship reuse", "Starship refuel"],
-        "mustMatch": "Starship.*(orbit|refuel|reus|catch|Mars|Moon|2027|2028|2029)",
-        "excludeMatch": "(before 2026|2025)",
-        "minBettors": 15,
+        "terms": ["Starship orbital refueling", "Starship reuse 2027", "Starship catch"],
+        "mustMatch": "Starship.*(refuel|reus|orbit|catch)",
+        "excludeMatch": "(Mars|Moon|lunar|human|crew|people|before 2026|2025)",
+        "minBettors": 20,
         "searchInvert": false
       },
       "snapshotProbability": 0.339,
@@ -189,9 +189,9 @@
       "polymarketSlug": null,
       "manifoldSlug": null,
       "manifoldSearch": {
-        "terms": ["longevity 2030", "aging therapy", "stem cell"],
-        "mustMatch": "(longevity|aging|lifespan|organ|stem cell|regenerat|anti-aging)",
-        "excludeMatch": "(before 2026|2025)",
+        "terms": ["aging 2030", "longevity 2030", "organ replacement 2030"],
+        "mustMatch": "(longevity|aging|lifespan|organ|stem cell|regenerat).*(2027|2028|2029|2030|2032|2035)",
+        "excludeMatch": "(2040|2050|2100|mouse|mice|dog|before 2026|2025)",
         "minBettors": 15,
         "searchInvert": false
       },
@@ -230,9 +230,9 @@
       "polymarketSlug": null,
       "manifoldSlug": null,
       "manifoldSearch": {
-        "terms": ["AI regulation", "AI UBI", "AI tax"],
-        "mustMatch": "(AI|compute).*(regulat|UBI|tax|agency|treaty|law|bill|dividend|basic income)",
-        "excludeMatch": "(before 2026|2025)",
+        "terms": ["AI UBI 2030", "AI compute tax", "international AI agency"],
+        "mustMatch": "(UBI|basic income|compute tax|AI tax|IAEA|AI agency|AI treaty).*(2027|2028|2029|2030|pass|enact|establish)",
+        "excludeMatch": "(left/right|left be more|opinion|before 2026|2025)",
         "minBettors": 15,
         "searchInvert": false
       },
