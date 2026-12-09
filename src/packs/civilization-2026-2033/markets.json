@@ -1,0 +1,245 @@
+{
+  "generatedAt": "2026-12-08T18:55:00-08:00",
+  "lastSyncedAt": null,
+  "markets": [
+    {
+      "id": "M1_AGI_DISCOVERY",
+      "code": "M1",
+      "name": {
+        "en": "Autonomous R&D Closed Loop",
+        "zh": "自主科研闭环阈值"
+      },
+      "shortName": {
+        "en": "AI R&D Closed Loop",
+        "zh": "AI 自主科研闭环"
+      },
+      "platform": "Metaculus + Workbench",
+      "question": {
+        "en": "Before 2030, does AI cross the 'weakly general autonomous R&D' threshold—independently proposing theorems, molecules, or algorithms verified via real experiments or formal checkers?",
+        "zh": "2029 年底前 AI 是否跨越“弱通用自主科研闭环”门槛（独立提出定理/分子/算法并经真实实验或形式化工具闭环验证）？"
+      },
+      "url": "https://www.metaculus.com/questions/3479/",
+      "metaculusId": 3479,
+      "dateCutoff": "2029-12-31",
+      "invert": false,
+      "polymarketSlug": null,
+      "manifoldSlug": null,
+      "snapshotProbability": 0.58,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2029-12-31",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Metaculus #3479 (weakly general AI) & #5121 medians span late 2027 to 2030. AlphaEvolve, Aletheia, fusion RL control, and synchrotron beamline agents have achieved local loops, while cross-lab synthesis and cost reduction remain unverified (H02).",
+        "zh": "Metaculus #3479（弱通用 AI）与 #5121（通用 AI）中位数分布跨越 2027 末至 2030；AlphaEvolve、Aletheia、聚变 RL 实机控制与同步辐射实验代理已打通局部闭环，但全流程独立实验复现与合成成本仍待验证（H02）。"
+      },
+      "drivesWorlds": {
+        "en": "Root node of the causal DAG: directly raises conditional odds of M2 (grid bottleneck), M4 (orbital urgency), M5 (bio regen), and M6 (redistribution pressure).",
+        "zh": "因果 DAG 核心根节点：直接提升 M2（电力负载）、M4（离地迫切度）、M5（生物加速）与 M6（分配立法）条件概率。"
+      }
+    },
+    {
+      "id": "M2_POWER_WALL",
+      "code": "M2",
+      "name": {
+        "en": "Terrestrial Grid & Thermal Wall",
+        "zh": "地面电力与散热硬墙"
+      },
+      "shortName": {
+        "en": "Grid & Cooling Wall",
+        "zh": "电网与散热硬墙"
+      },
+      "platform": "Workbench + Metaculus",
+      "question": {
+        "en": "By end of 2028, are hyperscale AI and industrial expansions bottlenecked primarily by grid interconnection, transformer lead times, and cooling infrastructure rather than logic silicon?",
+        "zh": "2028 年底前，大型算力与工业扩张是否主要被电网接入、变压器交期与散热基础设施（而非芯片逻辑晶体管）卡死？"
+      },
+      "url": "https://www.metaculus.com/questions/15610/",
+      "metaculusId": 15610,
+      "invert": false,
+      "polymarketSlug": null,
+      "manifoldSlug": null,
+      "snapshotProbability": 0.638,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2028-12-31",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Tracks 10 large compute projects (Workbench H01), Blackstone/QTS grid interconnection queues, and Metaculus #15610/#39168 on AI reaching >10% of global electricity demand.",
+        "zh": "对应研究工作台 H01（10 个大型算力基建交付延期追踪）、Blackstone/QTS 数据中心并网排期约束，以及 Metaculus #15610/#39168 对全球数据中心电力占比的长期负荷观测。"
+      },
+      "drivesWorlds": {
+        "en": "Jointly with M1 determines entry into R2 (terrestrial bottleneck) vs. forcing capital toward orbital off-grid nodes (M4).",
+        "zh": "与 M1 共同决定进入 R2（地面硬墙）或倒逼离地节点 M4 概率。"
+      }
+    },
+    {
+      "id": "M3_US_CN_SPLIT",
+      "code": "M3",
+      "name": {
+        "en": "US–China Hard Compute Decoupling",
+        "zh": "中美算力与供应硬脱钩"
+      },
+      "shortName": {
+        "en": "US–CN Decoupling",
+        "zh": "中美双栈硬脱钩"
+      },
+      "platform": "Metaculus",
+      "question": {
+        "en": "Through 2030, do the US and China remain in hard decoupling without a binding, verifiable bilateral AGI limitation treaty (parallel compute, lithography, and material stacks)?",
+        "zh": "2030 年底前中美是否维持无约束性限制条约的硬脱钩状态（计算、光刻与关键材料双栈平行运行）？"
+      },
+      "url": "https://www.metaculus.com/questions/39149/",
+      "metaculusId": 39149,
+      "invert": true,
+      "polymarketSlug": null,
+      "manifoldSlug": null,
+      "snapshotProbability": 0.76,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2030-12-31",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Metaculus #39149 asks whether the US & China sign a formal verifiable AGI treaty by 2030 (~10% YES). The proxy automatically applies 1 - p inversion for decoupling odds, calibrated with critical mineral and ASML/TSMC supply-chain tracking (H03).",
+        "zh": "Metaculus #39149 原题为“2030 前美中签署正式可核查 AGI 限制条约”（市场预期 ~10% YES），系统自动按 1 - p 取反转化为硬脱钩持续压力，并结合工作台 H03 关键矿物与 ASML/TSMC 供应追踪校准。"
+      },
+      "drivesWorlds": {
+        "en": "Root node of the causal DAG: raises M2 supply friction and depresses M6 international audit/redistribution coordination.",
+        "zh": "因果 DAG 根节点：推高 M2 供应链摩擦、压低 M6 国际协调与公共契约通过率。"
+      }
+    },
+    {
+      "id": "M4_ORBITAL_REUSE",
+      "code": "M4",
+      "name": {
+        "en": "Starship Full Reuse & Orbital Compute",
+        "zh": "星舰全复用与离地算力"
+      },
+      "shortName": {
+        "en": "Starship & Orbital Power",
+        "zh": "高频复用与轨道节点"
+      },
+      "platform": "Polymarket + Metaculus",
+      "question": {
+        "en": "Before 2029, does Starship achieve rapid full reuse and in-orbit refueling sufficient to operate 100 MW-class solar/radiative compute arrays off-Earth?",
+        "zh": "2029 年前星舰能否跨越高频全复用与在轨加注门槛并跑通百兆瓦级太阳翼/辐射散热算力编队？"
+      },
+      "url": "https://www.metaculus.com/questions/41142/",
+      "metaculusId": 41142,
+      "invert": false,
+      "polymarketSlug": "will-starship-be-fully-reusable-before-2027",
+      "manifoldSlug": null,
+      "snapshotProbability": 0.339,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2029-12-31",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Anchored on Metaculus #41142 (Starship in-orbit propellant transfer, 792 forecasters) & Polymarket Starship reuse contracts. Physics check: at 1361 W/m² and 30% efficiency, 1 MW needs ~2,450 m² solar array plus ~766 m² radiator at 400 K.",
+        "zh": "锚定 Metaculus #41142（星舰在轨推进剂加注，792 位预测者）与 Polymarket Starship 全复用盘口；工作台 03 物理复算：近地 1361 W/m²（30% 效率）下 1 MW 需 ~2450 m² 电池翼，400 K 排 1 MW 热需 ~766 m² 辐射面积。"
+      },
+      "drivesWorlds": {
+        "en": "Determines whether AI compute can bypass terrestrial grid limits (M2) into R1 (Breakthrough Unbound).",
+        "zh": "决定在 M2 地面撞墙时能否依靠离地节点“穿墙”进入 R1。"
+      }
+    },
+    {
+      "id": "M5_BIO_REGEN",
+      "code": "M5",
+      "name": {
+        "en": "Immune-Evasive Bio-Regeneration at Scale",
+        "zh": "再生医学免排异规模化"
+      },
+      "shortName": {
+        "en": "Cell & Organ Regeneration",
+        "zh": "细胞与器官再生破壁"
+      },
+      "platform": "Metaculus + Workbench",
+      "question": {
+        "en": "Before 2030, do cell replacement, tissue engineering, or partial reprogramming cross both immunosuppression-free durability and GMP clinical batch consistency?",
+        "zh": "2030 年前细胞替代、组织工程或部分重编程能否跨过免终身免疫抑制与临床批次一致性门槛？"
+      },
+      "url": "https://www.metaculus.com/questions/3458/",
+      "metaculusId": 3458,
+      "invert": false,
+      "polymarketSlug": null,
+      "manifoldSlug": null,
+      "snapshotProbability": 0.42,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2030-12-31",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Metaculus #3458 tracks aging breakthroughs by 2030. Workbench 06 records 10/12 full-dose stem-cell islet recipients off exogenous insulin at 1 year (on immunosuppression), primate myocardium recovery, and a xenokidney failing at day 271.",
+        "zh": "Metaculus #3458 追踪 2030 前衰老研究文化级突破；工作台 06 记录国际胰岛 12 例全剂量中 10 例一年脱离外源胰岛素（仍需免疫抑制）、德国心肌猕猴功能证据、猪肾 271 天后失功。受 M1 科研闭环强因果拉动。"
+      },
+      "drivesWorlds": {
+        "en": "Strongly coupled with M1 (locking M5=YES raises P(M1)); drives W4 (Stratified Regeneration) when M6 is absent.",
+        "zh": "与 M1 强正相关（反向可推高 P(M1)）；在 M6 缺位时推升 W4（分层再生时代）。"
+      }
+    },
+    {
+      "id": "M6_PUBLIC_COMPACT",
+      "code": "M6",
+      "name": {
+        "en": "Compute Tax & Public Exit Compact",
+        "zh": "自动化征税与公共退出契约"
+      },
+      "shortName": {
+        "en": "Public Dividend & Audit",
+        "zh": "公共分配与退出契约"
+      },
+      "platform": "Polymarket + Metaculus",
+      "question": {
+        "en": "Following the 2028 election cycle, do major economies enact enforceable taxation/equity dividends on concentrated AI assets alongside auditable human exit rights?",
+        "zh": "2028 大选周期后，主要经济体能否建立对高集中自动化资产征税、发放公共分红并保留人类可审计退出权的新契约？"
+      },
+      "url": "https://www.metaculus.com/questions/19298/",
+      "metaculusId": 19298,
+      "invert": false,
+      "polymarketSlug": null,
+      "manifoldSlug": null,
+      "snapshotProbability": 0.362,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2030-06-30",
+      "resolved": null,
+      "researchBasis": {
+        "en": "Synthesizes Polymarket 2028 US election dynamics with Metaculus #19298 (IAEA-style AI oversight) and #8324. Acts as the institutional fork separating public compacts/verifiable enclaves (W2/W6) from private concessions/defaults (W1/W4/W5).",
+        "zh": "结合 Polymarket 2028 总统大选动态、Metaculus #19298（IAEA 式国际 AI 监管机构）与 #8324；在三个宏观物理态中分别决定分流向公共宪章/可审计飞地（W2/W6）或私人离岸/出清路径（W1/W4/W5）。"
+      },
+      "drivesWorlds": {
+        "en": "Primary institutional fork across the entire multiverse: splits W2 vs W1 and W6 vs W5.",
+        "zh": "全宇宙核心制度分水岭：决定 W2 vs W1、W6 vs W5。"
+      }
+    }
+  ],
+  "collapsedMarkets": [
+    {
+      "id": "M0_AGI_2026",
+      "code": "M0",
+      "name": {
+        "en": "OpenAI Announces AGI Before 2027",
+        "zh": "2027 年前 OpenAI 正式宣布 AGI"
+      },
+      "shortName": {
+        "en": "2026 AGI Miracle (Falsified)",
+        "zh": "2026 AGI 速胜（已证伪）"
+      },
+      "platform": "Polymarket",
+      "question": {
+        "en": "Will OpenAI officially announce it has achieved Artificial General Intelligence (AGI) before January 1, 2027?",
+        "zh": "OpenAI 是否在 2027 年 1 月 1 日之前正式宣布已实现通用人工智能（AGI）？"
+      },
+      "url": "https://polymarket.com/",
+      "polymarketSlug": "will-openai-announce-it-has-achieved-agi-before-2027",
+      "snapshotProbability": 0.0,
+      "peakProbability": 0.24,
+      "snapshotDate": "2026-12-08",
+      "resolutionDate": "2026-12-31",
+      "resolved": "NO",
+      "researchBasis": {
+        "en": "After trading as high as ~24% earlier in the cycle, Polymarket YES odds collapsed toward zero by December 2026. Preserved as collapsed timeline W0 so the multiverse retains empirical memory.",
+        "zh": "截至 2026 年 12 月，Polymarket 该合约 YES 价格长期坍缩至低个位数并趋近归零（历史交易期间曾一度触及 ~24%）。将其作为现实已经擦肩而过的“已坍缩平行宇宙 W0”归档保存。"
+      },
+      "drivesWorlds": {
+        "en": "W0 · 2026 AGI Miracle (Collapsed Timeline · 0%)",
+        "zh": "W0 · 2026 AGI 速胜（已坍缩归档 · 0%）"
+      }
+    }
+  ]
+}

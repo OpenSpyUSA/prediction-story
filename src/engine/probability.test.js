@@ -1,0 +1,155 @@
+import { describe, it, expect } from 'vitest';
+import {
+  DEFAULT_MARKET_PROBS,
+  PRESET_SCENARIOS,
+  computeMultiverse,
+} from './probability.js';
+import { DEFAULT_PACK } from '../packs/index.js';
+import {
+  applyInversion,
+  parseMetaculusProbability,
+  parsePolymarketPrice,
+} from '../server/marketProxy.js';
+
+const EVIDENCE_SENSORS = DEFAULT_PACK.evidenceSensors;
+
+describe('64-state Bayesian multiverse engine', () => {
+  it('conserves probability = 1.0 and strict tree conservation P(Ri) = sum(children)', () => {
+    const res = computeMultiverse({}, DEFAULT_MARKET_PROBS);
+    const worldSum = res.livingWorlds.reduce((acc, w) => acc + w.probability, 0);
+    const regimeSum = res.regimes.reduce((acc, r) => acc + r.probability, 0);
+
+    expect(worldSum).toBeCloseTo(1.0, 9);
+    expect(regimeSum).toBeCloseTo(1.0, 9);
+    expect(res.collapsedWorld.probability).toBe(0);
+
+    const wMap = Object.fromEntries(res.livingWorlds.map((w) => [w.id, w.probability]));
+    const rMap = Object.fromEntries(res.regimes.map((r) => [r.id, r.probability]));
+
+    expect(rMap.R1).toBeCloseTo(wMap.W1 + wMap.W2, 9);
+    expect(rMap.R2).toBeCloseTo(wMap.W3 + wMap.W4, 9);
+    expect(rMap.R3).toBeCloseTo(wMap.W5 + wMap.W6, 9);
+  });
+
+  it('performs forward Bayesian inference and dynamic collapse when M1 is locked YES', () => {
+    const baseline = computeMultiverse({}, DEFAULT_MARKET_PROBS);
+    const lockedM1 = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
+      locks: { M1_AGI_DISCOVERY: 1 },
+    });
+
+    // Forward DAG propagation: locking M1=1 raises M5 (bio regen) from ~42% to 55%
+    expect(lockedM1.inputs.M1_AGI_DISCOVERY).toBeCloseTo(1.0, 9);
+    expect(lockedM1.inputs.M5_BIO_REGEN).toBeGreaterThan(baseline.inputs.M5_BIO_REGEN + 0.1);
+    expect(lockedM1.inputs.M5_BIO_REGEN).toBeCloseTo(0.55, 2);
+
+    // W5 and W6 require ~M1, so both collapse dynamically to 0.0
+    const w5 = lockedM1.livingWorlds.find((w) => w.id === 'W5');
+    const w6 = lockedM1.livingWorlds.find((w) => w.id === 'W6');
+    expect(w5.probability).toBeCloseTo(0, 9);
+    expect(w6.probability).toBeCloseTo(0, 9);
+    expect(w5.dynamicallyCollapsed).toBe(true);
+    expect(w6.dynamicallyCollapsed).toBe(true);
+  });
+
+  it('performs backward Bayesian inference when M5=YES is locked', () => {
+    const baseline = computeMultiverse({}, DEFAULT_MARKET_PROBS);
+    const lockedM5 = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
+      locks: { M5_BIO_REGEN: 1 },
+    });
+
+    // Knowing bio regeneration succeeded raises posterior P(M1=YES) substantially (~58% -> ~76%)
+    expect(lockedM5.inputs.M1_AGI_DISCOVERY).toBeGreaterThan(
+      baseline.inputs.M1_AGI_DISCOVERY + 0.14
+    );
+  });
+
+  it('updates posterior probabilities via Bayes factors from 2027-2028 empirical sensors', () => {
+    const baseline = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
+      evidenceItems: EVIDENCE_SENSORS,
+      evidenceStates: {},
+    });
+
+    const confirmedE01 = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
+      evidenceItems: EVIDENCE_SENSORS,
+      evidenceStates: { E01: 'confirmed' },
+    });
+
+    const falsifiedE01 = computeMultiverse({}, DEFAULT_MARKET_PROBS, {
+      evidenceItems: EVIDENCE_SENSORS,
+      evidenceStates: { E01: 'falsified' },
+    });
+
+    expect(confirmedE01.inputs.M2_POWER_WALL).toBeGreaterThan(baseline.inputs.M2_POWER_WALL);
+    expect(falsifiedE01.inputs.M2_POWER_WALL).toBeLessThan(baseline.inputs.M2_POWER_WALL);
+  });
+
+  it('converges IPF What-If slider targets cleanly while preserving probability = 1.0', () => {
+    for (const preset of PRESET_SCENARIOS) {
+      const res = computeMultiverse(preset.id === 'baseline' ? {} : preset.probs, DEFAULT_MARKET_PROBS, {
+        locks: preset.locks || {},
+      });
+      const sum = res.livingWorlds.reduce((acc, w) => acc + w.probability, 0);
+      expect(sum).toBeCloseTo(1.0, 9);
+
+      if (preset.id !== 'baseline') {
+        for (const [marketId, target] of Object.entries(preset.probs)) {
+          if (preset.locks?.[marketId] === undefined) {
+            expect(res.inputs[marketId]).toBeCloseTo(target, 2);
+          }
+        }
+      }
+    }
+  });
+
+  it('computes valid mutual information sensitivity and 4 bounded joint forecasts', () => {
+    const res = computeMultiverse({}, DEFAULT_MARKET_PROBS);
+    expect(res.sensitivity.length).toBe(6);
+    for (const item of res.sensitivity) {
+      expect(item.mutualInfoBits).toBeGreaterThanOrEqual(0);
+      expect(item.mutualInfoBits).toBeLessThanOrEqual(res.entropyBits + 1e-9);
+    }
+
+    expect(res.jointForecasts.length).toBe(4);
+    for (const jf of res.jointForecasts) {
+      expect(jf.probability).toBeGreaterThanOrEqual(0);
+      expect(jf.probability).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
+describe('Market proxy parsers and inversion logic', () => {
+  it('inverts Metaculus #39149 treaty signing probability into decoupling probability', () => {
+    const treatyPayload = {
+      question: {
+        type: 'binary',
+        aggregations: {
+          recency_weighted: { latest: { centers: [0.1] } },
+        },
+      },
+    };
+    const raw = parseMetaculusProbability(treatyPayload);
+    expect(raw).toBeCloseTo(0.1, 4);
+    expect(applyInversion(raw, true)).toBeCloseTo(0.9, 4);
+  });
+
+  it('interpolates Metaculus date CDF up to dateCutoff and parses Polymarket prices', () => {
+    const datePayload = {
+      question: {
+        type: 'date',
+        scaling: { range_min: 1700000000, range_max: 2000000000 },
+        aggregations: {
+          recency_weighted: {
+            latest: { forecast_values: [0.0, 0.25, 0.5, 0.75, 1.0] },
+          },
+        },
+      },
+    };
+    const midProb = parseMetaculusProbability(datePayload, {
+      dateCutoff: new Date(1850000000 * 1000).toISOString(),
+    });
+    expect(midProb).toBeCloseTo(0.5, 3);
+
+    const polyPrice = parsePolymarketPrice([{ outcomePrices: '["0.31", "0.69"]' }]);
+    expect(polyPrice).toBeCloseTo(0.31, 4);
+  });
+});
