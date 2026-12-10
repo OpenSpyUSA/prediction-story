@@ -31,7 +31,7 @@ function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
   return currentY;
 }
 
-function drawRoundedRect(ctx, x, y, w, h, r, fill, stroke) {
+function drawRoundedRect(ctx, x, y, w, h, r, fill, stroke, lineWidth = 1.5) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
   if (fill) {
@@ -40,9 +40,58 @@ function drawRoundedRect(ctx, x, y, w, h, r, fill, stroke) {
   }
   if (stroke) {
     ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = lineWidth;
     ctx.stroke();
   }
+}
+
+function drawPolymarketHeader(ctx, title, subtitle, pillText, pillBg = '#EEF3FF', pillBorder = '#C7D7FE', pillColor = '#1652F0') {
+  ctx.fillStyle = '#F5F7FA';
+  ctx.fillRect(0, 0, 1200, 630);
+
+  // Subtle architectural dot grid
+  ctx.fillStyle = '#E2E8F0';
+  for (let gx = 36; gx < 1180; gx += 24) {
+    for (let gy = 36; gy < 600; gy += 24) {
+      ctx.beginPath();
+      ctx.arc(gx, gy, 1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // PS Blue Brand Mark
+  drawRoundedRect(ctx, 48, 42, 42, 42, 10, '#1652F0', null);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 18px "Inter", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('PS', 69, 69);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '800 24px "Inter", "PingFang SC", sans-serif';
+  ctx.fillText(title, 104, 64);
+
+  ctx.fillStyle = '#64748B';
+  ctx.font = '500 15px "Inter", "PingFang SC", sans-serif';
+  ctx.fillText(subtitle, 104, 88);
+
+  if (pillText) {
+    drawRoundedRect(ctx, 842, 44, 310, 40, 20, pillBg, pillBorder);
+    ctx.fillStyle = pillColor;
+    ctx.font = '700 13.5px "Inter", "PingFang SC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(pillText, 997, 69);
+    ctx.textAlign = 'left';
+  }
+}
+
+function drawFooter(ctx, shareUrl) {
+  ctx.fillStyle = '#64748B';
+  ctx.font = '600 13.5px "JetBrains Mono", monospace';
+  ctx.fillText(shareUrl.replace(/^https?:\/\//, '').slice(0, 74), 52, 594);
+  ctx.textAlign = 'right';
+  ctx.fillText('Prediction Story · github.com/OpenSpyUSA/prediction-story', 1148, 594);
+  ctx.textAlign = 'left';
 }
 
 export function renderForecastCardDataUrl({
@@ -59,158 +108,128 @@ export function renderForecastCardDataUrl({
   canvas.height = 630;
   const ctx = canvas.getContext('2d');
 
-  const bgGrad = ctx.createLinearGradient(0, 0, 1200, 630);
-  bgGrad.addColorStop(0, '#080B12');
-  bgGrad.addColorStop(0.55, '#0D1322');
-  bgGrad.addColorStop(1, '#090D16');
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, 1200, 630);
-
-  const glow1 = ctx.createRadialGradient(260, 180, 10, 260, 180, 420);
-  glow1.addColorStop(0, 'rgba(245, 183, 73, 0.14)');
-  glow1.addColorStop(1, 'rgba(245, 183, 73, 0)');
-  ctx.fillStyle = glow1;
-  ctx.fillRect(0, 0, 1200, 630);
-
-  const glow2 = ctx.createRadialGradient(950, 420, 10, 950, 420, 380);
-  glow2.addColorStop(0, 'rgba(56, 189, 248, 0.12)');
-  glow2.addColorStop(1, 'rgba(56, 189, 248, 0)');
-  ctx.fillStyle = glow2;
-  ctx.fillRect(0, 0, 1200, 630);
-
-  drawRoundedRect(ctx, 24, 24, 1152, 582, 18, null, 'rgba(148, 163, 184, 0.22)');
-
-  ctx.fillStyle = '#EDE9DF';
-  ctx.font = '700 26px "Inter", "PingFang SC", sans-serif';
-  ctx.fillText(`PREDICTION STORY · ${pickText(pack.manifest.shortTitle, lang)}`, 56, 76);
-
-  ctx.fillStyle = '#38BDF8';
-  ctx.font = '500 16px "Inter", "PingFang SC", sans-serif';
-  const slogan =
-    lang === 'zh'
-      ? '预测市场给出孤立赔率 · 我们用 64 态贝叶斯网络推演联合未来'
-      : 'Prediction markets give you isolated odds. We compute the joint 64-state future.';
-  ctx.fillText(slogan, 56, 106);
-
   const lockCount = Object.values(locks).filter((v) => v === 0 || v === 1).length;
   const evCount = Object.values(evidenceStates).filter((s) => s === 'confirmed' || s === 'falsified').length;
   const statusLabel =
     lockCount > 0 || evCount > 0
       ? lang === 'zh'
-        ? `已锁定 ${lockCount} 项事实 · ${evCount} 项实证`
+        ? `已锁定 ${lockCount} 项盘口 · ${evCount} 项实证`
         : `${lockCount} Locked · ${evCount} Sensors`
       : lang === 'zh'
-      ? '2026-12 贝叶斯基准'
-      : 'DEC 2026 BAYESIAN BASELINE';
-  drawRoundedRect(ctx, 854, 52, 290, 38, 19, 'rgba(56, 189, 248, 0.12)', 'rgba(56, 189, 248, 0.4)');
-  ctx.fillStyle = '#7DD3FC';
-  ctx.font = '600 14px "JetBrains Mono", monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText(statusLabel, 999, 76);
-  ctx.textAlign = 'left';
+      ? '实时预测市场联合推演'
+      : 'LIVE PARALLEL WORLD ODDS';
+
+  drawPolymarketHeader(
+    ctx,
+    `Prediction Story · ${pickText(pack.manifest.shortTitle, lang)}`,
+    lang === 'zh'
+      ? '预测市场给出孤立数字 · 我们推演平行世界'
+      : 'Prediction markets give isolated numbers. We compute parallel worlds.',
+    statusLabel
+  );
 
   const lead = multiverse.mainstreamWorld;
   const leadScenario = scenarios[lead.id];
-  drawRoundedRect(ctx, 56, 138, 595, 394, 16, 'rgba(20, 28, 44, 0.85)', 'rgba(245, 183, 73, 0.42)');
+  drawRoundedRect(ctx, 48, 114, 588, 444, 16, '#FFFFFF', '#DCE3EE', 1.5);
 
-  ctx.fillStyle = '#F5B749';
-  ctx.font = '700 15px "JetBrains Mono", monospace';
-  const leadTag = lang === 'zh' ? `#1 当前主世界线 · ${lead.code}` : `#1 LEAD WORLD-LINE · ${lead.code}`;
-  ctx.fillText(leadTag, 84, 178);
+  drawRoundedRect(ctx, 76, 142, 168, 28, 7, '#EEF3FF', null);
+  ctx.fillStyle = '#1652F0';
+  ctx.font = '700 13px "JetBrains Mono", monospace';
+  ctx.fillText(lang === 'zh' ? `#1 头号世界 · ${lead.code}` : `#1 LEAD WORLD · ${lead.code}`, 88, 161);
 
-  ctx.fillStyle = '#EDE9DF';
-  ctx.font = '700 36px "Noto Serif SC", "Songti SC", Georgia, serif';
-  ctx.fillText(pickText(lead.title, lang), 84, 228);
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '800 34px "Inter", "PingFang SC", sans-serif';
+  ctx.fillText(pickText(lead.title, lang), 76, 214);
 
-  ctx.fillStyle = '#F5B749';
-  ctx.font = '700 66px "JetBrains Mono", monospace';
-  ctx.fillText(`${(lead.probability * 100).toFixed(1)}%`, 84, 308);
+  ctx.fillStyle = '#1652F0';
+  ctx.font = '800 72px "Inter", sans-serif';
+  ctx.fillText(`${(lead.probability * 100).toFixed(1)}%`, 76, 294);
 
-  ctx.fillStyle = '#9AA5B8';
-  ctx.font = '500 14px "JetBrains Mono", monospace';
-  ctx.fillText(lead.equationNote, 84, 338);
+  if (Math.abs(lead.delta || 0) >= 0.005) {
+    const isPos = lead.delta >= 0;
+    drawRoundedRect(ctx, 315, 252, 116, 34, 8, isPos ? '#E7F8EE' : '#FDECEC', null);
+    ctx.fillStyle = isPos ? '#009938' : '#DC2626';
+    ctx.font = '700 16px "Inter", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${isPos ? '+' : ''}${(lead.delta * 100).toFixed(1)}%`, 373, 275);
+    ctx.textAlign = 'left';
+  }
 
-  ctx.fillStyle = '#D6DFED';
-  ctx.font = '400 18px "Inter", "PingFang SC", sans-serif';
-  wrapCanvasText(ctx, pickText(leadScenario.coreThesis, lang), 84, 378, 535, 28, 4);
+  ctx.fillStyle = '#475569';
+  ctx.font = '500 18px "Inter", "PingFang SC", sans-serif';
+  wrapCanvasText(ctx, pickText(leadScenario.coreThesis, lang), 76, 346, 530, 28, 4);
 
   const activeLockEntries = Object.entries(locks).filter(([, v]) => v === 0 || v === 1);
   if (activeLockEntries.length > 0) {
     const chipsText = activeLockEntries
-      .map(([id, v]) => `${pack.shortCodes[id]}=${v === 1 ? 'YES' : 'NO'}`)
+      .map(([id, v]) => `${pack.shortCodes[id]} = ${v === 1 ? 'YES' : 'NO'}`)
       .join('  ·  ');
-    ctx.fillStyle = '#34D399';
-    ctx.font = '600 14px "JetBrains Mono", monospace';
-    ctx.fillText(`Conditioned on: ${chipsText}`, 84, 510);
+    drawRoundedRect(ctx, 76, 496, 530, 36, 8, '#E7F8EE', '#B8EACB');
+    ctx.fillStyle = '#009938';
+    ctx.font = '700 13.5px "JetBrains Mono", monospace';
+    ctx.fillText(`Locked: ${chipsText}`, 90, 519);
   } else {
     const topDriver = multiverse.sensitivity?.[0];
     if (topDriver) {
-      ctx.fillStyle = '#38BDF8';
-      ctx.font = '500 14px "JetBrains Mono", monospace';
+      drawRoundedRect(ctx, 76, 496, 530, 36, 8, '#F8FAFC', '#E2E8F0');
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 13.5px "Inter", "PingFang SC", sans-serif';
       const driverMsg =
         lang === 'zh'
-          ? `最关键分叉杠杆: ${topDriver.code} ${pickText(topDriver.name, lang)} (I=${topDriver.mutualInfoBits.toFixed(2)} bits)`
-          : `Key Fork Driver: ${topDriver.code} ${pickText(topDriver.name, lang)} (I=${topDriver.mutualInfoBits.toFixed(2)} bits)`;
-      ctx.fillText(driverMsg, 84, 510);
+          ? `最关键盘口变量: ${topDriver.code} ${pickText(topDriver.name, lang)} (${topDriver.mutualInfoBits.toFixed(2)} bits)`
+          : `Top Market Driver: ${topDriver.code} ${pickText(topDriver.name, lang)} (${topDriver.mutualInfoBits.toFixed(2)} bits)`;
+      ctx.fillText(driverMsg, 90, 519);
     }
   }
 
-  drawRoundedRect(ctx, 675, 138, 469, 394, 16, 'rgba(14, 19, 31, 0.9)', 'rgba(148, 163, 184, 0.2)');
+  // Right card: 6-World Leaderboard
+  drawRoundedRect(ctx, 656, 114, 496, 444, 16, '#FFFFFF', '#DCE3EE', 1.5);
 
-  ctx.fillStyle = '#9AA5B8';
-  ctx.font = '600 15px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#64748B';
+  ctx.font = '700 13.5px "Inter", "PingFang SC", sans-serif';
   ctx.fillText(
-    lang === 'zh' ? '六大平行世界后验分布 (Σ=100%)' : '6-WORLD POSTERIOR DISTRIBUTION (Σ=100%)',
-    700,
-    176
+    lang === 'zh' ? '六大平行世界赔率分布 (100%)' : 'PARALLEL WORLD ODDS (100%)',
+    684,
+    152
   );
 
-  let rowY = 216;
+  let rowY = 194;
   for (const w of multiverse.sortedLivingWorlds) {
     const pct = (w.probability * 100).toFixed(1);
     const barColor = w.dynamicallyCollapsed
-      ? '#475569'
+      ? '#CBD5E1'
       : w.isMainstream
-      ? '#F5B749'
+      ? '#1652F0'
       : w.probability < 0.12
-      ? '#FB7185'
-      : '#38BDF8';
+      ? '#E53935'
+      : '#0284C7';
 
-    ctx.fillStyle = w.isMainstream ? '#F5B749' : '#EDE9DF';
-    ctx.font = '600 15px "Inter", "PingFang SC", sans-serif';
-    ctx.fillText(`${w.code}  ${pickText(w.title, lang)}`, 700, rowY);
+    ctx.fillStyle = '#0F172A';
+    ctx.font = w.isMainstream ? '700 15.5px "Inter", "PingFang SC", sans-serif' : '600 15px "Inter", "PingFang SC", sans-serif';
+    ctx.fillText(`${w.code}  ${pickText(w.title, lang)}`, 684, rowY);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = barColor;
-    ctx.font = '700 15px "JetBrains Mono", monospace';
-    ctx.fillText(`${pct}%`, 1118, rowY);
+    ctx.font = '800 15.5px "Inter", sans-serif';
+    ctx.fillText(`${pct}%`, 1124, rowY);
     ctx.textAlign = 'left';
 
-    drawRoundedRect(ctx, 700, rowY + 9, 418, 10, 5, 'rgba(255,255,255,0.06)', null);
+    drawRoundedRect(ctx, 684, rowY + 9, 440, 9, 4.5, '#EEF2F6', null);
     if (w.probability > 0.005) {
-      drawRoundedRect(ctx, 700, rowY + 9, Math.max(8, 418 * w.probability), 10, 5, barColor, null);
+      drawRoundedRect(ctx, 684, rowY + 9, Math.max(8, 440 * w.probability), 9, 4.5, barColor, null);
     }
-    rowY += 46;
+    rowY += 52;
   }
 
-  ctx.fillStyle = '#9AA5B8';
-  ctx.font = '500 13px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#64748B';
+  ctx.font = '600 13px "JetBrains Mono", monospace';
   ctx.fillText(
-    lang === 'zh'
-      ? `未来不确定性熵 H(W) = ${multiverse.entropyBits.toFixed(2)} / ${multiverse.maxEntropyBits.toFixed(2)} bits`
-      : `Future Entropy H(W) = ${multiverse.entropyBits.toFixed(2)} / ${multiverse.maxEntropyBits.toFixed(2)} bits`,
-    700,
-    510
+    `Entropy H(W) = ${multiverse.entropyBits.toFixed(2)} / ${multiverse.maxEntropyBits.toFixed(2)} bits`,
+    684,
+    532
   );
 
-  ctx.fillStyle = '#66738A';
-  ctx.font = '500 14px "JetBrains Mono", monospace';
-  ctx.fillText(shareUrl.replace(/^https?:\/\//, '').slice(0, 74), 56, 578);
-
-  ctx.textAlign = 'right';
-  ctx.fillText('github.com/OpenSpyUSA/prediction-story', 1144, 578);
-  ctx.textAlign = 'left';
-
+  drawFooter(ctx, shareUrl);
   return canvas.toDataURL('image/png');
 }
 
@@ -227,76 +246,55 @@ export function renderComparisonCardDataUrl({
   canvas.height = 630;
   const ctx = canvas.getContext('2d');
 
-  const bgGrad = ctx.createLinearGradient(0, 0, 1200, 630);
-  bgGrad.addColorStop(0, '#080B12');
-  bgGrad.addColorStop(1, '#111829');
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, 1200, 630);
-
-  drawRoundedRect(ctx, 24, 24, 1152, 582, 18, null, 'rgba(56, 189, 248, 0.3)');
-
-  ctx.fillStyle = '#F5B749';
-  ctx.font = '700 22px "JetBrains Mono", monospace';
-  ctx.fillText('YOU vs. PREDICTION MARKET', 56, 72);
-
-  ctx.fillStyle = '#EDE9DF';
-  ctx.font = '600 18px "Inter", "PingFang SC", sans-serif';
-  ctx.fillText(pickText(pack.manifest.title, lang), 56, 102);
-
-  // Archetype pill top right
-  drawRoundedRect(ctx, 840, 48, 304, 48, 24, 'rgba(245, 183, 73, 0.14)', 'rgba(245, 183, 73, 0.5)');
-  ctx.fillStyle = '#F5B749';
-  ctx.font = '700 15px "Inter", "PingFang SC", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(
-    `${pickText(comparison.archetype.label, lang)} · KL ${comparison.klBits.toFixed(2)} bits`,
-    992,
-    78
+  drawPolymarketHeader(
+    ctx,
+    'You vs. Prediction Market',
+    pickText(pack.manifest.title, lang),
+    `${pickText(comparison.archetype.label, lang)} · KL ${comparison.klBits.toFixed(2)} bits`
   );
-  ctx.textAlign = 'left';
 
-  // Left card: Your #1 vs Market #1
-  drawRoundedRect(ctx, 56, 134, 520, 396, 16, 'rgba(20, 28, 44, 0.88)', 'rgba(245, 183, 73, 0.4)');
+  drawRoundedRect(ctx, 48, 114, 524, 444, 16, '#FFFFFF', '#DCE3EE', 1.5);
 
-  ctx.fillStyle = '#F5B749';
-  ctx.font = '700 14px "JetBrains Mono", monospace';
-  ctx.fillText(lang === 'zh' ? '你的首选未来' : 'YOUR #1 WORLD-LINE', 84, 174);
+  ctx.fillStyle = '#1652F0';
+  ctx.font = '700 13px "JetBrains Mono", monospace';
+  ctx.fillText(lang === 'zh' ? '你的 #1 世界线' : 'YOUR #1 WORLD', 76, 154);
 
-  ctx.fillStyle = '#EDE9DF';
-  ctx.font = '700 32px "Noto Serif SC", Georgia, serif';
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '800 30px "Inter", "PingFang SC", sans-serif';
   ctx.fillText(
     `${userMultiverse.mainstreamWorld.code} · ${pickText(userMultiverse.mainstreamWorld.title, lang)}`,
-    84,
-    218
+    76,
+    196
   );
 
-  ctx.fillStyle = '#F5B749';
-  ctx.font = '700 54px "JetBrains Mono", monospace';
-  ctx.fillText(`${(userMultiverse.mainstreamWorld.probability * 100).toFixed(1)}%`, 84, 282);
+  ctx.fillStyle = '#1652F0';
+  ctx.font = '800 56px "Inter", sans-serif';
+  ctx.fillText(`${(userMultiverse.mainstreamWorld.probability * 100).toFixed(1)}%`, 76, 260);
 
-  ctx.fillStyle = '#66738A';
-  ctx.fillRect(84, 306, 464, 1);
+  ctx.fillStyle = '#E2E8F0';
+  ctx.fillRect(76, 288, 468, 1);
 
-  ctx.fillStyle = '#9AA5B8';
+  ctx.fillStyle = '#64748B';
   ctx.font = '700 13px "JetBrains Mono", monospace';
-  ctx.fillText(lang === 'zh' ? '市场共识首选' : 'MARKET CONSENSUS #1', 84, 340);
+  ctx.fillText(lang === 'zh' ? '市场共识 #1' : 'MARKET CONSENSUS #1', 76, 324);
 
-  ctx.fillStyle = '#CBD5E1';
-  ctx.font = '600 22px "Inter", "PingFang SC", sans-serif';
+  ctx.fillStyle = '#334155';
+  ctx.font = '700 22px "Inter", "PingFang SC", sans-serif';
   ctx.fillText(
     `${marketMultiverse.mainstreamWorld.code} · ${pickText(marketMultiverse.mainstreamWorld.title, lang)} (${(
       marketMultiverse.mainstreamWorld.probability * 100
     ).toFixed(1)}%)`,
-    84,
-    376
+    76,
+    360
   );
 
   if (comparison.biggestDriverGap) {
-    ctx.fillStyle = '#38BDF8';
+    drawRoundedRect(ctx, 76, 412, 468, 76, 10, '#F8FAFC', '#E2E8F0');
+    ctx.fillStyle = '#0F172A';
     ctx.font = '600 15px "Inter", "PingFang SC", sans-serif';
     const gapText =
       lang === 'zh'
-        ? `最大分歧押注：${comparison.biggestDriverGap.code} ${pickText(
+        ? `最大分歧盘口：${comparison.biggestDriverGap.code} ${pickText(
             comparison.biggestDriverGap.name,
             'zh'
           )} (${comparison.biggestDriverGap.delta >= 0 ? '+' : ''}${(
@@ -308,52 +306,44 @@ export function renderComparisonCardDataUrl({
           )} (${comparison.biggestDriverGap.delta >= 0 ? '+' : ''}${(
             comparison.biggestDriverGap.delta * 100
           ).toFixed(0)}%)`;
-    wrapCanvasText(ctx, gapText, 84, 434, 464, 24, 2);
+    wrapCanvasText(ctx, gapText, 92, 444, 436, 22, 2);
   }
 
-  // Right card: Side-by-side 6-world comparison bars (Amber=You, Slate=Market)
-  drawRoundedRect(ctx, 602, 134, 542, 396, 16, 'rgba(14, 19, 31, 0.9)', 'rgba(148, 163, 184, 0.22)');
+  drawRoundedRect(ctx, 592, 114, 560, 444, 16, '#FFFFFF', '#DCE3EE', 1.5);
 
-  ctx.fillStyle = '#9AA5B8';
-  ctx.font = '600 14px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#64748B';
+  ctx.font = '700 13px "JetBrains Mono", monospace';
   ctx.fillText(
-    lang === 'zh' ? '琥珀 = 你的预测   ·   灰蓝 = 市场共识' : 'AMBER = YOU   ·   SLATE = MARKET',
-    630,
-    172
+    lang === 'zh' ? '蓝色 = 你的预测   ·   灰色 = 市场共识' : 'BLUE = YOU   ·   SLATE = MARKET',
+    622,
+    152
   );
 
-  let ry = 212;
+  let ry = 194;
   for (const w of userMultiverse.sortedLivingWorlds) {
     const mProb = marketMultiverse.livingWorlds.find((mw) => mw.id === w.id)?.probability ?? 0;
 
-    ctx.fillStyle = '#EDE9DF';
+    ctx.fillStyle = '#0F172A';
     ctx.font = '600 15px "Inter", "PingFang SC", sans-serif';
-    ctx.fillText(`${w.code} ${pickText(w.title, lang)}`, 630, ry);
+    ctx.fillText(`${w.code} ${pickText(w.title, lang)}`, 622, ry);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#F5B749';
-    ctx.font = '700 14px "JetBrains Mono", monospace';
-    ctx.fillText(`${(w.probability * 100).toFixed(1)}%`, 1052, ry);
+    ctx.fillStyle = '#1652F0';
+    ctx.font = '800 14px "Inter", sans-serif';
+    ctx.fillText(`${(w.probability * 100).toFixed(1)}%`, 1054, ry);
 
-    ctx.fillStyle = '#94A3B8';
-    ctx.font = '500 13px "JetBrains Mono", monospace';
-    ctx.fillText(`/ ${(mProb * 100).toFixed(1)}%`, 1116, ry);
+    ctx.fillStyle = '#64748B';
+    ctx.font = '600 13px "Inter", sans-serif';
+    ctx.fillText(`/ ${(mProb * 100).toFixed(1)}%`, 1122, ry);
     ctx.textAlign = 'left';
 
-    // Two thin bars
-    drawRoundedRect(ctx, 630, ry + 7, 486, 6, 3, 'rgba(255,255,255,0.05)', null);
-    drawRoundedRect(ctx, 630, ry + 7, Math.max(6, 486 * w.probability), 6, 3, '#F5B749', null);
-    drawRoundedRect(ctx, 630, ry + 16, Math.max(6, 486 * mProb), 5, 2.5, '#64748B', null);
-    ry += 50;
+    drawRoundedRect(ctx, 622, ry + 8, 500, 6, 3, '#EEF2F6', null);
+    drawRoundedRect(ctx, 622, ry + 8, Math.max(6, 500 * w.probability), 6, 3, '#1652F0', null);
+    drawRoundedRect(ctx, 622, ry + 17, Math.max(6, 500 * mProb), 5, 2.5, '#94A3B8', null);
+    ry += 56;
   }
 
-  ctx.fillStyle = '#66738A';
-  ctx.font = '500 14px "JetBrains Mono", monospace';
-  ctx.fillText(shareUrl.replace(/^https?:\/\//, '').slice(0, 74), 56, 578);
-  ctx.textAlign = 'right';
-  ctx.fillText('github.com/OpenSpyUSA/prediction-story', 1144, 578);
-  ctx.textAlign = 'left';
-
+  drawFooter(ctx, shareUrl);
   return canvas.toDataURL('image/png');
 }
 
@@ -372,152 +362,127 @@ export function renderThreeWayCardDataUrl({
   canvas.height = 630;
   const ctx = canvas.getContext('2d');
 
-  const bgGrad = ctx.createLinearGradient(0, 0, 1200, 630);
-  bgGrad.addColorStop(0, '#080B12');
-  bgGrad.addColorStop(1, '#12182B');
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, 1200, 630);
-
-  drawRoundedRect(ctx, 24, 24, 1152, 582, 18, null, 'rgba(167, 139, 250, 0.35)');
-
-  ctx.fillStyle = '#F5B749';
-  ctx.font = '700 21px "JetBrains Mono", monospace';
-  ctx.fillText(`YOU vs. ${friendName.toUpperCase()} vs. MARKET`, 56, 72);
-
-  ctx.fillStyle = '#EDE9DF';
-  ctx.font = '600 17px "Inter", "PingFang SC", sans-serif';
-  ctx.fillText(pickText(pack.manifest.title, lang), 56, 102);
-
-  drawRoundedRect(ctx, 818, 48, 326, 48, 24, 'rgba(167, 139, 250, 0.14)', 'rgba(167, 139, 250, 0.5)');
-  ctx.fillStyle = '#C4B5FD';
-  ctx.font = '700 14px "Inter", "PingFang SC", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(
+  drawPolymarketHeader(
+    ctx,
+    `You vs. ${friendName} vs. Market`,
+    pickText(pack.manifest.title, lang),
     `${pickText(threeWay.headToHeadArchetype, lang)} · KL ${threeWay.klUserFriend.toFixed(2)} bits`,
-    981,
-    77
+    '#F3EEFF',
+    '#D8B4FE',
+    '#7C3AED'
   );
-  ctx.textAlign = 'left';
 
-  // Left box: 3 Lead Cards
-  drawRoundedRect(ctx, 56, 134, 520, 396, 16, 'rgba(20, 28, 44, 0.88)', 'rgba(245, 183, 73, 0.35)');
+  drawRoundedRect(ctx, 48, 114, 524, 444, 16, '#FFFFFF', '#DCE3EE', 1.5);
 
-  ctx.fillStyle = '#F5B749';
+  ctx.fillStyle = '#1652F0';
   ctx.font = '700 13px "JetBrains Mono", monospace';
-  ctx.fillText(lang === 'zh' ? '你的首选' : 'YOUR #1 WORLD', 82, 170);
-  ctx.fillStyle = '#EDE9DF';
-  ctx.font = '700 24px "Noto Serif SC", Georgia, serif';
+  ctx.fillText(lang === 'zh' ? '你的首选' : 'YOUR #1 WORLD', 76, 152);
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '800 23px "Inter", "PingFang SC", sans-serif';
   ctx.fillText(
     `${userMultiverse.mainstreamWorld.code} ${pickText(userMultiverse.mainstreamWorld.title, lang)} · ${(
       userMultiverse.mainstreamWorld.probability * 100
     ).toFixed(1)}%`,
-    82,
-    204
+    76,
+    186
   );
 
-  ctx.fillStyle = '#A78BFA';
+  ctx.fillStyle = '#7C3AED';
   ctx.font = '700 13px "JetBrains Mono", monospace';
-  ctx.fillText(`${friendName} #1`, 82, 248);
-  ctx.fillStyle = '#E2D9F3';
-  ctx.font = '700 22px "Noto Serif SC", Georgia, serif';
+  ctx.fillText(`${friendName} #1`, 76, 234);
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '800 22px "Inter", "PingFang SC", sans-serif';
   ctx.fillText(
     `${friendMultiverse.mainstreamWorld.code} ${pickText(friendMultiverse.mainstreamWorld.title, lang)} · ${(
       friendMultiverse.mainstreamWorld.probability * 100
     ).toFixed(1)}%`,
-    82,
-    280
+    76,
+    266
   );
 
-  ctx.fillStyle = '#94A3B8';
+  ctx.fillStyle = '#64748B';
   ctx.font = '700 13px "JetBrains Mono", monospace';
-  ctx.fillText(lang === 'zh' ? '市场共识 #1' : 'MARKET CONSENSUS #1', 82, 324);
-  ctx.fillStyle = '#CBD5E1';
-  ctx.font = '600 19px "Inter", "PingFang SC", sans-serif';
+  ctx.fillText(lang === 'zh' ? '市场共识 #1' : 'MARKET CONSENSUS #1', 76, 314);
+  ctx.fillStyle = '#334155';
+  ctx.font = '700 19px "Inter", "PingFang SC", sans-serif';
   ctx.fillText(
     `${marketMultiverse.mainstreamWorld.code} ${pickText(marketMultiverse.mainstreamWorld.title, lang)} · ${(
       marketMultiverse.mainstreamWorld.probability * 100
     ).toFixed(1)}%`,
-    82,
-    354
+    76,
+    344
   );
 
-  ctx.fillStyle = 'rgba(255,255,255,0.12)';
-  ctx.fillRect(82, 382, 468, 1);
+  ctx.fillStyle = '#E2E8F0';
+  ctx.fillRect(76, 372, 468, 1);
 
   if (threeWay.friendGap) {
-    ctx.fillStyle = '#38BDF8';
+    ctx.fillStyle = '#0F172A';
     ctx.font = '600 15px "Inter", "PingFang SC", sans-serif';
     const gapMsg =
       lang === 'zh'
-        ? `你们分歧最大分叉：${threeWay.friendGap.code} ${pickText(threeWay.friendGap.name, 'zh')} (${
+        ? `最大分歧：${threeWay.friendGap.code} ${pickText(threeWay.friendGap.name, 'zh')} (${
             threeWay.friendGap.delta >= 0 ? '+' : ''
           }${(threeWay.friendGap.delta * 100).toFixed(0)}%)`
         : `Biggest Split vs ${friendName}: ${threeWay.friendGap.code} ${pickText(
             threeWay.friendGap.name,
             'en'
           )} (${threeWay.friendGap.delta >= 0 ? '+' : ''}${(threeWay.friendGap.delta * 100).toFixed(0)}%)`;
-    wrapCanvasText(ctx, gapMsg, 82, 416, 468, 22, 2);
+    wrapCanvasText(ctx, gapMsg, 76, 408, 468, 22, 2);
   }
 
-  ctx.fillStyle = '#34D399';
-  ctx.font = '600 14px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#009938';
+  ctx.font = '700 13.5px "JetBrains Mono", monospace';
   const closerMsg =
     threeWay.closerToMarket === 'user'
       ? lang === 'zh'
-        ? `市场一致性：你更贴近市场 (KL ${threeWay.userVsMarket.klBits.toFixed(2)} vs ${threeWay.friendVsMarket.klBits.toFixed(2)})`
-        : `Market Proximity: You are closer (KL ${threeWay.userVsMarket.klBits.toFixed(2)} vs ${threeWay.friendVsMarket.klBits.toFixed(2)})`
+        ? `市场贴近度：你更接近市场 (KL ${threeWay.userVsMarket.klBits.toFixed(2)} vs ${threeWay.friendVsMarket.klBits.toFixed(2)})`
+        : `Closer to Market: You (KL ${threeWay.userVsMarket.klBits.toFixed(2)} vs ${threeWay.friendVsMarket.klBits.toFixed(2)})`
       : lang === 'zh'
-      ? `市场一致性：${friendName} 更贴近市场 (KL ${threeWay.friendVsMarket.klBits.toFixed(2)} vs ${threeWay.userVsMarket.klBits.toFixed(2)})`
-      : `Market Proximity: ${friendName} is closer (KL ${threeWay.friendVsMarket.klBits.toFixed(2)} vs ${threeWay.userVsMarket.klBits.toFixed(2)})`;
-  ctx.fillText(closerMsg, 82, 496);
+      ? `市场贴近度：${friendName} 更接近市场 (KL ${threeWay.friendVsMarket.klBits.toFixed(2)} vs ${threeWay.userVsMarket.klBits.toFixed(2)})`
+      : `Closer to Market: ${friendName} (KL ${threeWay.friendVsMarket.klBits.toFixed(2)} vs ${threeWay.userVsMarket.klBits.toFixed(2)})`;
+  ctx.fillText(closerMsg, 76, 514);
 
-  // Right card: 3-bar comparison
-  drawRoundedRect(ctx, 602, 134, 542, 396, 16, 'rgba(14, 19, 31, 0.9)', 'rgba(148, 163, 184, 0.22)');
+  drawRoundedRect(ctx, 592, 114, 560, 444, 16, '#FFFFFF', '#DCE3EE', 1.5);
 
-  ctx.fillStyle = '#9AA5B8';
-  ctx.font = '600 13px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#64748B';
+  ctx.font = '700 13px "JetBrains Mono", monospace';
   ctx.fillText(
     lang === 'zh'
-      ? `琥珀=你 · 紫=${friendName} · 灰=市场`
-      : `AMBER=YOU · VIOLET=${friendName.toUpperCase()} · SLATE=MKT`,
-    628,
-    170
+      ? `蓝=你 · 紫=${friendName} · 灰=市场`
+      : `BLUE=YOU · VIOLET=${friendName.toUpperCase()} · SLATE=MKT`,
+    622,
+    152
   );
 
-  let ry = 208;
+  let ry = 192;
   for (const w of userMultiverse.sortedLivingWorlds) {
     const fProb = friendMultiverse.livingWorlds.find((fw) => fw.id === w.id)?.probability ?? 0;
     const mProb = marketMultiverse.livingWorlds.find((mw) => mw.id === w.id)?.probability ?? 0;
 
-    ctx.fillStyle = '#EDE9DF';
-    ctx.font = '600 14px "Inter", "PingFang SC", sans-serif';
-    ctx.fillText(`${w.code} ${pickText(w.title, lang)}`, 628, ry);
+    ctx.fillStyle = '#0F172A';
+    ctx.font = '600 14.5px "Inter", "PingFang SC", sans-serif';
+    ctx.fillText(`${w.code} ${pickText(w.title, lang)}`, 622, ry);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#F5B749';
-    ctx.font = '700 13px "JetBrains Mono", monospace';
-    ctx.fillText(`${(w.probability * 100).toFixed(0)}%`, 988, ry);
+    ctx.fillStyle = '#1652F0';
+    ctx.font = '800 13px "Inter", sans-serif';
+    ctx.fillText(`${(w.probability * 100).toFixed(0)}%`, 992, ry);
 
-    ctx.fillStyle = '#A78BFA';
-    ctx.fillText(`/ ${(fProb * 100).toFixed(0)}%`, 1054, ry);
+    ctx.fillStyle = '#7C3AED';
+    ctx.fillText(`/ ${(fProb * 100).toFixed(0)}%`, 1058, ry);
 
-    ctx.fillStyle = '#94A3B8';
-    ctx.fillText(`/ ${(mProb * 100).toFixed(0)}%`, 1118, ry);
+    ctx.fillStyle = '#64748B';
+    ctx.fillText(`/ ${(mProb * 100).toFixed(0)}%`, 1122, ry);
     ctx.textAlign = 'left';
 
-    drawRoundedRect(ctx, 628, ry + 6, 488, 5, 2.5, 'rgba(255,255,255,0.05)', null);
-    drawRoundedRect(ctx, 628, ry + 6, Math.max(5, 488 * w.probability), 5, 2.5, '#F5B749', null);
-    drawRoundedRect(ctx, 628, ry + 13, Math.max(5, 488 * fProb), 5, 2.5, '#A78BFA', null);
-    drawRoundedRect(ctx, 628, ry + 20, Math.max(5, 488 * mProb), 4, 2, '#64748B', null);
-    ry += 52;
+    drawRoundedRect(ctx, 622, ry + 7, 500, 5, 2.5, '#EEF2F6', null);
+    drawRoundedRect(ctx, 622, ry + 7, Math.max(5, 500 * w.probability), 5, 2.5, '#1652F0', null);
+    drawRoundedRect(ctx, 622, ry + 14, Math.max(5, 500 * fProb), 5, 2.5, '#7C3AED', null);
+    drawRoundedRect(ctx, 622, ry + 21, Math.max(5, 500 * mProb), 4, 2, '#94A3B8', null);
+    ry += 56;
   }
 
-  ctx.fillStyle = '#66738A';
-  ctx.font = '500 14px "JetBrains Mono", monospace';
-  ctx.fillText(shareUrl.replace(/^https?:\/\//, '').slice(0, 74), 56, 578);
-  ctx.textAlign = 'right';
-  ctx.fillText('github.com/OpenSpyUSA/prediction-story', 1144, 578);
-  ctx.textAlign = 'left';
-
+  drawFooter(ctx, shareUrl);
   return canvas.toDataURL('image/png');
 }

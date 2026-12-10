@@ -287,7 +287,7 @@ export const JOINT_FORECAST_DEFS = [
 export const PRESET_SCENARIOS = [
   {
     id: 'baseline',
-    name: { en: 'Market Consensus', zh: '市场共识基准' },
+    name: { en: 'Consensus', zh: '市场共识' },
     subtitle: {
       en: '86% peaceful Strait, yet >50% Silicon Cold War',
       zh: '86% 海峡无热战，却演化出过半概率的芯片消耗战',
@@ -297,7 +297,7 @@ export const PRESET_SCENARIOS = [
   },
   {
     id: 'strait_blockade',
-    name: { en: 'What if Strait shipping freezes?', zh: '若台海航运遭遇封锁检疫？' },
+    name: { en: 'Strait Blockade', zh: '台海航运封锁' },
     subtitle: {
       en: 'Lock S1=YES → Immediate Arizona/Kumamoto buffer test',
       zh: '锁定 S1=YES → 检验美日海外 2nm 产能救火极限',
@@ -307,7 +307,7 @@ export const PRESET_SCENARIOS = [
   },
   {
     id: 'cn_breakthrough',
-    name: { en: 'What if China cracks indigenous <5nm?', zh: '若全面断供下本土光刻破局？' },
+    name: { en: 'Indigenous <5nm', zh: '断供·本土破局' },
     subtitle: {
       en: 'Lock S1=NO, S2=YES, S4=YES → Two Silicon Stacks',
       zh: '锁定无热战 + 全面断供 + 本土良率跑通 → 平行双栈',
@@ -317,7 +317,7 @@ export const PRESET_SCENARIOS = [
   },
   {
     id: 'guardrail_detente',
-    name: { en: 'What if quad-hub fabs defuse risk?', zh: '若多极晶圆产能分散化解单岛风险？' },
+    name: { en: 'Quad-Hub Peace', zh: '多极产能均衡' },
     subtitle: {
       en: 'Lock S1=NO, S3=YES, S4=NO → Multi-polar peace',
       zh: '锁定海外扩产达标且未全面断供 → 四角稳态均衡',

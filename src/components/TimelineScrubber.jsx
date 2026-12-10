@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Clock, Play, Pause, RotateCcw } from 'lucide-react';
 import { pickText } from '../i18n/ui.js';
 
-const LINE_COLORS = ['#F5B749', '#38BDF8', '#34D399'];
+const LINE_COLORS = ['#1652F0', '#00A83E', '#7C3AED'];
 
 export default function TimelineScrubber({
   lang,
@@ -103,11 +103,11 @@ export default function TimelineScrubber({
     <div className="timeline-scrubber-card" aria-label="Multiverse Time-Collapse Scrubber">
       <div className="scrubber-head">
         <div className="scrubber-title-group">
-          <Clock size={14} color="#38BDF8" />
+          <Clock size={14} color="var(--poly-blue)" />
           <span className="scrubber-title">
             {lang === 'zh'
-              ? '历史概率演变 × 未来时间坍缩滑块'
-              : 'Probability Evolution & Time-Collapse Scrubber'}
+              ? '历史走势 × 到期坍缩推演'
+              : 'Odds History & Resolution Timeline'}
           </span>
           <span className={`badge ${modeClass}`}>
             {modeTag} · {activePoint.date}
@@ -156,7 +156,7 @@ export default function TimelineScrubber({
               width={svgW - padX - toX(nowIdx) + 8}
               height={usableH + 8}
               rx="6"
-              fill="rgba(245, 183, 73, 0.045)"
+              fill="var(--poly-blue-soft)"
             />
           )}
 
@@ -170,7 +170,7 @@ export default function TimelineScrubber({
                 y1={y}
                 x2={svgW - padX}
                 y2={y}
-                stroke="rgba(148, 163, 184, 0.12)"
+                stroke="var(--border-subtle)"
                 strokeDasharray="2 4"
               />
             );
@@ -183,7 +183,8 @@ export default function TimelineScrubber({
               y1={padY - 6}
               x2={toX(nowIdx)}
               y2={svgH - padY + 4}
-              stroke="rgba(52, 211, 153, 0.38)"
+              stroke="var(--yes-solid)"
+              strokeOpacity="0.45"
               strokeDasharray="3 3"
             />
           )}
@@ -225,7 +226,7 @@ export default function TimelineScrubber({
             y1={padY - 6}
             x2={toX(activeIdx)}
             y2={svgH - padY + 4}
-            stroke="#EDE9DF"
+            stroke="var(--poly-blue)"
             strokeWidth="1.5"
           />
 
@@ -247,8 +248,8 @@ export default function TimelineScrubber({
                   cx={toX(i)}
                   cy={yDot}
                   r={isActive ? 5.2 : 3.4}
-                  fill={isActive ? '#F5B749' : '#0E131F'}
-                  stroke="#F5B749"
+                  fill={isActive ? 'var(--poly-blue)' : 'var(--svg-card-bg)'}
+                  stroke="var(--poly-blue)"
                   strokeWidth="1.8"
                 />
               </g>

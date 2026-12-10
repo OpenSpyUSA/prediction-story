@@ -2,20 +2,22 @@ import React, { useMemo, useState, useCallback, useEffect } from 'react';
 import { PACKS, PACK_MAP, DEFAULT_PACK } from './packs/index.js';
 import { getPackDefaultProbs, computeMultiverse } from './engine/probability.js';
 import { buildTimelineCatalog } from './engine/timeline.js';
-import { detectInitialLang } from './i18n/ui.js';
 import { decodeStateFromQuery } from './utils/urlState.js';
 import Header from './components/Header.jsx';
 import PackBar from './components/PackBar.jsx';
 import MultiverseMap from './components/MultiverseMap.jsx';
 import WhatIfPanel from './components/WhatIfPanel.jsx';
+import TimelineScrubber from './components/TimelineScrubber.jsx';
 import ScenarioDossier from './components/ScenarioDossier.jsx';
 import ActorTrajectories from './components/ActorTrajectories.jsx';
 import EvidenceAndAudit from './components/EvidenceAndAudit.jsx';
 import ShareModal from './components/ShareModal.jsx';
 import YouVsMarketModal from './components/YouVsMarketModal.jsx';
+import { pickText, t, detectInitialLang } from './i18n/ui.js';
 
 const EVIDENCE_STORAGE_KEY = 'predictionstory_evidence_v3';
 const LANG_STORAGE_KEY = 'predictionstory_lang';
+const THEME_STORAGE_KEY = 'predictionstory_theme';
 
 function buildPackDict(fn) {
   return Object.fromEntries(PACKS.map((p) => [p.manifest.id, fn(p)]));
@@ -69,8 +71,25 @@ function loadInitialAppState() {
     return base.mainstreamWorld.id;
   });
 
+  let initialTheme = 'light';
+  if (typeof window !== 'undefined') {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qTheme = params.get('theme');
+      const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (qTheme === 'dark' || qTheme === 'light') {
+        initialTheme = qTheme;
+      } else if (savedTheme === 'dark' || savedTheme === 'light') {
+        initialTheme = savedTheme;
+      }
+    } catch {
+      // ignore
+    }
+  }
+
   return {
     lang: urlState.lang || detectInitialLang(),
+    theme: initialTheme,
     activePackId: initialPackId,
     activeTab: urlState.activeTab || 'map',
     selectedWorldByPack,
@@ -86,6 +105,7 @@ export default function App() {
   const initial = useMemo(() => loadInitialAppState(), []);
 
   const [lang, setLang] = useState(initial.lang);
+  const [theme, setTheme] = useState(initial.theme);
   const [activePackId, setActivePackId] = useState(initial.activePackId);
   const [baselineByPack, setBaselineByPack] = useState(() =>
     buildPackDict(() => ({}))
@@ -134,6 +154,15 @@ export default function App() {
       // ignore
     }
   }, [lang]);
+
+  useEffect(() => {
+    try {
+      document.documentElement.dataset.theme = theme;
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
 
   useEffect(() => {
     try {
@@ -275,10 +304,13 @@ export default function App() {
         }
       }
 
-      if (!payload) {
+      if (!payload || !(payload.liveCount > 0)) {
         const staticRes = await fetch('./markets-live.json', { cache: 'no-store' });
         if (staticRes.ok) {
-          payload = await staticRes.json();
+          const staticJson = await staticRes.json();
+          if (!payload || (staticJson?.liveCount ?? 0) >= (payload?.liveCount ?? 0)) {
+            payload = staticJson;
+          }
         }
       }
 
@@ -542,14 +574,17 @@ export default function App() {
     }
   }, []);
 
+  const topDriver = displayMultiverse.sensitivity?.[0];
+
   return (
     <div className="app-shell">
       <Header
         lang={lang}
         onToggleLang={setLang}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         activeTab={activeTab}
         onSelectTab={setActiveTab}
-        mainstreamWorld={displayMultiverse.mainstreamWorld}
         activeEvidenceCount={activeEvidenceCount}
         isModified={isModified}
         isSyncing={isSyncing}
@@ -557,51 +592,85 @@ export default function App() {
         onRefreshLive={refreshLiveMarkets}
         onResetWhatIf={handleResetAll}
         onOpenShare={() => setShowShareModal(true)}
+        onOpenDuel={handleOpenFreshDuel}
+      />
+
+      <PackBar
+        lang={lang}
+        activePackId={activePackId}
+        onSelectPack={handleSelectPack}
+        presets={activePack.presets}
+        locks={locks}
+        whatIfTargets={whatIfTargets}
+        multiverse={displayMultiverse}
+        onApplyPreset={handleApplyPreset}
+        showPresets={activeTab === 'map'}
       />
 
       <main className="main-content">
-        <PackBar
-          lang={lang}
-          activePackId={activePackId}
-          onSelectPack={handleSelectPack}
-          onOpenDuel={handleOpenFreshDuel}
-        />
-
         {activeTab === 'map' && (
-          <div className="map-workspace">
-            <MultiverseMap
-              lang={lang}
-              pack={activePack}
-              multiverse={displayMultiverse}
-              selectedWorldId={selectedWorldId}
-              onSelectWorld={setSelectedWorldId}
-              onOpenStory={handleOpenDossier}
-              isModified={isModified}
-              activeLocksCount={activeLocksCount}
-              activeEvidenceCount={activeEvidenceCount}
-              locks={locks}
-              whatIfTargets={whatIfTargets}
-              evidenceStates={evidenceStates}
-              hasCustomCpt={hasCustomCpt}
-              timelineCatalog={timelineCatalog}
-              selectedStepId={selectedStepId}
-              onSelectStep={handleSelectTimelineStep}
-            />
-            <WhatIfPanel
-              lang={lang}
-              pack={activePack}
-              marketsMeta={activePack.marketsSnapshot.markets}
-              whatIfTargets={whatIfTargets}
-              locks={locks}
-              liveDiagnostics={liveDiagnostics}
-              multiverse={displayMultiverse}
-              selectedWorldId={selectedWorldId}
-              onChangeProb={handleChangeProb}
-              onToggleLock={handleToggleLock}
-              onApplyPreset={handleApplyPreset}
-              onSelectWorld={setSelectedWorldId}
-            />
-          </div>
+          <>
+            <div className="map-workspace">
+              <MultiverseMap
+                lang={lang}
+                pack={activePack}
+                multiverse={displayMultiverse}
+                selectedWorldId={selectedWorldId}
+                onSelectWorld={setSelectedWorldId}
+                onOpenStory={handleOpenDossier}
+                locks={locks}
+                whatIfTargets={whatIfTargets}
+                evidenceStates={evidenceStates}
+                hasCustomCpt={hasCustomCpt}
+              />
+              <WhatIfPanel
+                lang={lang}
+                marketsMeta={activePack.marketsSnapshot.markets}
+                whatIfTargets={whatIfTargets}
+                locks={locks}
+                liveDiagnostics={liveDiagnostics}
+                multiverse={displayMultiverse}
+                onChangeProb={handleChangeProb}
+                onToggleLock={handleToggleLock}
+              />
+            </div>
+
+            <div className="below-fold-grid">
+              <TimelineScrubber
+                lang={lang}
+                pack={activePack}
+                timelineCatalog={timelineCatalog}
+                selectedStepId={selectedStepId}
+                onSelectStep={handleSelectTimelineStep}
+              />
+
+              <div className="joint-strip">
+                <div className="joint-strip-head">
+                  <span>{t(lang, 'jointStripTitle')}</span>
+                  {topDriver && (
+                    <span className="top-driver-pill">
+                      {t(lang, 'topDriverPrefix')}{' '}
+                      <strong>
+                        {topDriver.code} {pickText(topDriver.name, lang)}
+                      </strong>{' '}
+                      ({topDriver.mutualInfoBits.toFixed(2)} bits)
+                    </span>
+                  )}
+                </div>
+                <div className="joint-grid">
+                  {displayMultiverse.jointForecasts.map((jf) => (
+                    <div key={jf.id} className="joint-card" title={pickText(jf.note, lang)}>
+                      <div className="joint-top">
+                        <span className="joint-formula">{jf.formula}</span>
+                        <span className="joint-pct">{(jf.probability * 100).toFixed(1)}%</span>
+                      </div>
+                      <div className="joint-label">{pickText(jf.label, lang)}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </>
         )}
 
         {activeTab === 'dossier' && (

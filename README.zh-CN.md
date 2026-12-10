@@ -2,15 +2,15 @@
 
 > **Prediction Markets 给你孤立的数字；Prediction Story 算出它们交织而成的平行世界。**
 
-[![Live Demo](https://img.shields.io/badge/在线体验-GitHub_Pages-38BDF8?style=for-the-badge)](https://openspyusa.github.io/prediction-story/?lang=zh)
-[![GitHub Stars](https://img.shields.io/github/stars/OpenSpyUSA/prediction-story?style=for-the-badge&color=F5B749)](https://github.com/OpenSpyUSA/prediction-story/stargazers)
-[![License: MIT](https://img.shields.io/badge/License-MIT-34D399?style=for-the-badge)](./LICENSE)
+[![Live Demo](https://img.shields.io/badge/在线体验-GitHub_Pages-1652F0?style=for-the-badge)](https://openspyusa.github.io/prediction-story/?lang=zh)
+[![GitHub Stars](https://img.shields.io/github/stars/OpenSpyUSA/prediction-story?style=for-the-badge&color=00A83E)](https://github.com/OpenSpyUSA/prediction-story/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=for-the-badge)](./LICENSE)
 
 **[English](./README.md) · [简体中文](./README.zh-CN.md) · [贡献新推演包](./CONTRIBUTING.md) · [全球传播素材包](./LAUNCH_KIT.md)**
 
 ---
 
-![Prediction Story 观测星图](docs/assets/preview-en.png)
+![Prediction Story 平行世界盘口](docs/assets/preview-zh.png)
 
 ## 分岔悖论（The Bifurcation Paradox）：为什么单看预测市场会看错未来？
 
@@ -28,9 +28,9 @@
 
 ## 核心特性
 
-1. **首屏免滚动观测星图 + 悖论/因果冲击波头条**
-   - 首屏完整收纳三大主题切换、**分岔悖论 / 因果冲击波实时简报**、带流动光粒子与全链路悬停溯源的 **64 态平行星图**、以及当前选中世界的**未来文献摘要与一键精读入口**。
-   - **纯正 Judea-Pearl 前向因果传播**：当根节点实盘（如 `M1`）实时变动时，下游子节点严格遵循 `CAUSAL_CPT` 精确贝叶斯传递，无静态快照锚死失真。
+1. **Polymarket 级极简平行世界盘口（默认清爽亮白 + 一键切换暗色模式）**
+   - 首屏去繁就简：只保留顶部分类与情景胶囊、**一句话分岔悖论 / 因果联动判定**、**平行世界分岔图**、以及右侧 **6 张红绿 `Yes / No` 驱动事件盘口卡片**，点开任意世界再展开深度纪实与未来文献切片。
+   - **纯正 Judea-Pearl 前向与反向因果传播**：点击任意盘口 `Yes` 或 `No` 即刻触发正反向贝叶斯推断与涨跌幅（`Δ`）联动。
 
 2. **历史坍缩回放 × 按合约到期日结算的时间滑块（`src/engine/timeline.js`）**
    - 向左回溯 `2025-11 → NOW`：看曾达 `24.0%` 的 `W0 2026 AGI 速胜`（及 `38.0%` 的 `W0 2026 硬着陆衰退`）如何随月份一步步坍缩归零；

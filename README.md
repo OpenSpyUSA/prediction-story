@@ -2,15 +2,15 @@
 
 > **Prediction markets give you isolated odds. Prediction Story computes the joint future.**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38BDF8?style=for-the-badge)](https://openspyusa.github.io/prediction-story/)
-[![GitHub Stars](https://img.shields.io/github/stars/OpenSpyUSA/prediction-story?style=for-the-badge&color=F5B749)](https://github.com/OpenSpyUSA/prediction-story/stargazers)
-[![License: MIT](https://img.shields.io/badge/License-MIT-34D399?style=for-the-badge)](./LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-1652F0?style=for-the-badge)](https://openspyusa.github.io/prediction-story/)
+[![GitHub Stars](https://img.shields.io/github/stars/OpenSpyUSA/prediction-story?style=for-the-badge&color=00A83E)](https://github.com/OpenSpyUSA/prediction-story/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=for-the-badge)](./LICENSE)
 
 **[English](./README.md) · [简体中文](./README.zh-CN.md) · [Contributing a Story Pack](./CONTRIBUTING.md) · [Launch Kit](./LAUNCH_KIT.md)**
 
 ---
 
-![Prediction Story Observatory Star-Map](docs/assets/preview-en.png)
+![Prediction Story Parallel World Markets](docs/assets/preview-en.png)
 
 ## The Bifurcation Paradox: Why Isolated Odds Mislead You
 
@@ -38,9 +38,9 @@ Lock `M1 → YES` on the console and watch `W5` collapse to `0.0%` instantaneous
 
 ## Core Capabilities
 
-1. **Observatory Star-Map + Date-Gated Time-Collapse Scrubber (`src/engine/timeline.js`)**
-   - Replay how falsified 2026 branches (`W0 2026 AGI Miracle` peaking at `24.0%`, `W0 2026 Hard Landing` at `38.0%`) decayed to `0.0%` by December 2026, or step through **Date-Gated MAP Resolution Gates** (`2028 Gate → 2029 Gate → 2031 Resolved`) where variables settle chronologically by their real `resolutionDate` via exact Bayesian conditioning.
-   - Luminous probability particles flow along astronomical Bezier curves proportional to branch weight; hovering any node illuminates its full causal lineage.
+1. **Polymarket-Style Parallel World Map & Yes/No Conditioning (`Light` + `Dark` Modes)**
+   - Crisp light-first market UI with 1-click `Yes` / `No` contract conditioning pills, instant `Δ` causal shockwave badges, full causal lineage hover illumination, and 1-click Slate-Navy Dark Mode toggle.
+   - Replay how falsified 2026 branches (`W0 2026 AGI Miracle` peaking at `24.0%`, `W0 2026 Hard Landing` at `38.0%`) decayed to `0.0%` by December 2026, or step through **Date-Gated MAP Resolution Gates** (`2028 Gate → 2029 Gate → 2031 Resolved`) where variables settle chronologically by their real `resolutionDate` via exact Bayesian conditioning (`src/engine/timeline.js`).
 
 2. **Three Built-In Real-World Story Packs (`src/packs/`)**
    - **Pack 1 — AI, Energy, Space & Bio-Regeneration (`2026–2033`)**: Tracks compute scaling, HV transformer walls, US–China tech decoupling, Starship orbital arrays, immune-evasive cell/organ regeneration, and automated-capital compacts (`W0`–`W6`).

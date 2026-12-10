@@ -110,7 +110,7 @@ export default function CausalDagGraph({
                 markerHeight="6"
                 orient="auto-start-reverse"
               >
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--poly-blue)" />
               </marker>
             </defs>
 
@@ -125,7 +125,7 @@ export default function CausalDagGraph({
                   y1={p1.y}
                   x2={p2.x - 84}
                   y2={p2.y}
-                  stroke={isRelated ? '#38BDF8' : 'rgba(148,163,184,0.35)'}
+                  stroke={isRelated ? 'var(--poly-blue)' : 'var(--svg-edge-idle)'}
                   strokeWidth={isRelated ? 2.2 : 1.3}
                   markerEnd="url(#dag-arrow)"
                 />
@@ -152,17 +152,17 @@ export default function CausalDagGraph({
                     width="156"
                     height="50"
                     rx="9"
-                    fill={isSel ? '#1A253B' : '#0E1422'}
-                    stroke={isCustomized ? '#F5B749' : isSel ? '#38BDF8' : 'rgba(148,163,184,0.4)'}
+                    fill={isSel ? 'var(--svg-card-active-bg)' : 'var(--svg-card-bg)'}
+                    stroke={isCustomized ? 'var(--yes-solid)' : isSel ? 'var(--poly-blue)' : 'var(--svg-card-border)'}
                     strokeWidth={isSel ? 2.2 : 1.2}
                   />
-                  <text x="-66" y="-5" fill="#38BDF8" fontSize="11" fontWeight="700" fontFamily="monospace">
+                  <text x="-66" y="-5" fill="var(--poly-blue)" fontSize="11" fontWeight="700" fontFamily="var(--font-mono)">
                     {node.code}
                   </text>
-                  <text x="66" y="-5" textAnchor="end" fill="#EDE9DF" fontSize="12" fontWeight="700" fontFamily="monospace">
+                  <text x="66" y="-5" textAnchor="end" fill="var(--text-primary)" fontSize="12" fontWeight="800">
                     {(post * 100).toFixed(0)}%
                   </text>
-                  <text x="0" y="14" textAnchor="middle" fill="#B6C1D4" fontSize="9.5">
+                  <text x="0" y="14" textAnchor="middle" fill="var(--text-secondary)" fontSize="9.5" fontWeight="600">
                     {labelText}
                   </text>
                 </g>

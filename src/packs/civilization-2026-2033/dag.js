@@ -287,7 +287,7 @@ export const JOINT_FORECAST_DEFS = [
 export const PRESET_SCENARIOS = [
   {
     id: 'baseline',
-    name: { en: 'Market Consensus', zh: '市场共识基准' },
+    name: { en: 'Consensus', zh: '市场共识' },
     subtitle: {
       en: 'Live synced priors · see the Bifurcation Paradox',
       zh: '当前市场先验 · 呈现 55% 突破率下的“分岔悖论”',
@@ -297,7 +297,7 @@ export const PRESET_SCENARIOS = [
   },
   {
     id: 'grid_crunch',
-    name: { en: 'What if AGI hits, but grids choke?', zh: '若 AI 突破，但地面电网锁死？' },
+    name: { en: 'AGI + Grid Wall', zh: 'AI破壁·电网锁死' },
     subtitle: {
       en: 'Lock M1=YES, M2=YES, M4=NO → Switchboard War',
       zh: '锁定 M1=YES, M2=YES, M4=NO → 配电盘战争爆发',
@@ -311,7 +311,7 @@ export const PRESET_SCENARIOS = [
   },
   {
     id: 'orbital_leap',
-    name: { en: 'What if Starship cracks orbital power?', zh: '若星舰跑通轨道离岸算力？' },
+    name: { en: 'Orbital Power', zh: '星舰离岸算力' },
     subtitle: {
       en: 'Lock M1=YES & M4=YES → LEO bypasses Earth grids',
       zh: '锁定 M1=YES & M4=YES → 百兆瓦算力迁入近地轨道',
@@ -326,7 +326,7 @@ export const PRESET_SCENARIOS = [
   },
   {
     id: 'capex_winter',
-    name: { en: 'What if AI scaling stalls pre-2030?', zh: '若 2030 前自主科研闭环落空？' },
+    name: { en: 'AI Stalls', zh: '2030前落空' },
     subtitle: {
       en: 'Lock M1=NO → W1–W4 collapse; $600B debt reprices',
       zh: '锁定 M1=NO → 四条突破支线归零，算力长约重估',

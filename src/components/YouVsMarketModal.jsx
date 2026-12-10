@@ -179,7 +179,7 @@ export default function YouVsMarketModal({
         <div className="modal-head">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Swords size={18} color="#F5B749" />
+              <Swords size={18} color="var(--poly-blue)" />
               <h2 style={{ margin: 0, fontSize: '1.15rem' }}>
                 {incomingChallenge
                   ? lang === 'zh'
@@ -209,7 +209,7 @@ export default function YouVsMarketModal({
           <>
             {incomingChallenge && (
               <div className="challenge-blind-banner">
-                <Users size={15} color="#A78BFA" />
+                <Users size={15} color="var(--poly-blue)" />
                 <span>
                   {lang === 'zh'
                     ? `${incomingChallenge.name} 向你发起了平行世界盲测挑战！TA 的 6 项概率已在后台锁定加密隐藏，提交你的答案即可生成「你 vs ${incomingChallenge.name} vs 市场」三方战报。`
@@ -296,7 +296,7 @@ export default function YouVsMarketModal({
             {threeWay && incomingChallenge ? (
               <div className="duel-verdict-banner duel-verdict-3way">
                 <div className="duel-side">
-                  <span className="duel-side-tag" style={{ color: '#F5B749' }}>
+                  <span className="duel-side-tag" style={{ color: 'var(--poly-blue)' }}>
                     {lang === 'zh' ? '你的 #1 主世界线' : 'YOUR #1 WORLD'}
                   </span>
                   <strong>
@@ -309,14 +309,14 @@ export default function YouVsMarketModal({
                   <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                     {lang === 'zh' ? `你 vs ${incomingChallenge.name} 分歧` : `KL(YOU || ${incomingChallenge.name.toUpperCase()})`}
                   </span>
-                  <strong style={{ fontFamily: 'var(--font-mono)', fontSize: '1.1rem', color: '#C4B5FD' }}>
+                  <strong style={{ fontFamily: 'var(--font-mono)', fontSize: '1.1rem', color: 'var(--poly-blue)' }}>
                     {threeWay.klUserFriend.toFixed(2)} bits
                   </strong>
                   <span className="badge badge-whatif">{pickText(threeWay.headToHeadArchetype, lang)}</span>
                 </div>
 
                 <div className="duel-side">
-                  <span className="duel-side-tag" style={{ color: '#A78BFA' }}>
+                  <span className="duel-side-tag" style={{ color: '#7C3AED' }}>
                     {incomingChallenge.name} #1
                   </span>
                   <strong>
@@ -326,7 +326,7 @@ export default function YouVsMarketModal({
                 </div>
 
                 <div className="duel-side" style={{ textAlign: 'right' }}>
-                  <span className="duel-side-tag" style={{ color: '#9AA5B8' }}>
+                  <span className="duel-side-tag" style={{ color: 'var(--text-muted)' }}>
                     {lang === 'zh' ? '市场共识 #1' : 'MARKET #1'}
                   </span>
                   <strong>
@@ -338,7 +338,7 @@ export default function YouVsMarketModal({
             ) : (
               <div className="duel-verdict-banner">
                 <div className="duel-side">
-                  <span className="duel-side-tag" style={{ color: '#F5B749' }}>
+                  <span className="duel-side-tag" style={{ color: 'var(--poly-blue)' }}>
                     {lang === 'zh' ? '你的 #1 主世界线' : 'YOUR #1 WORLD'}
                   </span>
                   <strong>
@@ -351,14 +351,14 @@ export default function YouVsMarketModal({
                   <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                     {lang === 'zh' ? 'KL 分歧度' : 'KL DIVERGENCE'}
                   </span>
-                  <strong style={{ fontFamily: 'var(--font-mono)', fontSize: '1.15rem', color: '#38BDF8' }}>
+                  <strong style={{ fontFamily: 'var(--font-mono)', fontSize: '1.15rem', color: 'var(--poly-blue)' }}>
                     {comparison.klBits.toFixed(2)} bits
                   </strong>
                   <span className="badge badge-whatif">{pickText(comparison.archetype.label, lang)}</span>
                 </div>
 
                 <div className="duel-side" style={{ textAlign: 'right' }}>
-                  <span className="duel-side-tag" style={{ color: '#9AA5B8' }}>
+                  <span className="duel-side-tag" style={{ color: 'var(--text-muted)' }}>
                     {lang === 'zh' ? '市场共识 #1' : 'MARKET CONSENSUS #1'}
                   </span>
                   <strong>
@@ -408,7 +408,7 @@ export default function YouVsMarketModal({
             {/* Viral Friend Blind-Challenge Generator Bar */}
             <div className="challenge-invite-bar">
               <div className="challenge-invite-label">
-                <Users size={14} color="#A78BFA" />
+                <Users size={14} color="var(--poly-blue)" />
                 <span>
                   {lang === 'zh'
                     ? '向好友发起同题盲测挑战（隐去你的赔率直到对方交卷）'
@@ -485,7 +485,7 @@ export default function YouVsMarketModal({
                   onClose();
                 }}
               >
-                <span>{lang === 'zh' ? '将我的模型应用到星图' : 'Apply to Star-Map'}</span>
+                <span>{lang === 'zh' ? '应用到平行世界盘口' : 'Apply to Markets & Map'}</span>
                 <ArrowRight size={14} />
               </button>
             </div>

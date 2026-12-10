@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Sun,
-  Moon,
   ArrowRight,
   Building2,
   GitFork,
@@ -27,7 +25,6 @@ export default function ScenarioDossier({
   onApplyCounterfactual,
   onSetEvidence,
 }) {
-  const [paperTheme, setPaperTheme] = useState(false);
   const [copiedMode, setCopiedMode] = useState(null);
 
   const scenarios = pack?.scenarios || {};
@@ -91,10 +88,10 @@ export default function ScenarioDossier({
                   className="world-nav-prob"
                   style={{
                     color: w.collapsed
-                      ? '#94A3B8'
+                      ? 'var(--text-muted)'
                       : w.isMainstream
-                      ? '#F5B749'
-                      : '#38BDF8',
+                      ? 'var(--poly-blue)'
+                      : 'var(--accent-market)',
                   }}
                 >
                   {(w.probability * 100).toFixed(1)}%
@@ -106,7 +103,7 @@ export default function ScenarioDossier({
         })}
       </aside>
 
-      <article className={`story-article ${paperTheme ? 'paper-theme' : ''}`}>
+      <article className="story-article">
         <div className="story-topbar">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
             <span className={`badge badge-${world.tier}`}>
@@ -114,15 +111,6 @@ export default function ScenarioDossier({
             </span>
             <span className="badge badge-snapshot">{world.equationNote}</span>
           </div>
-
-          <button
-            type="button"
-            className="btn-ghost"
-            onClick={() => setPaperTheme((prev) => !prev)}
-          >
-            {paperTheme ? <Moon size={14} /> : <Sun size={14} />}
-            <span>{paperTheme ? t(lang, 'themeToDark') : t(lang, 'themeToPaper')}</span>
-          </button>
         </div>
 
         <h1 className="story-title">{pickText(scenario.title, lang)}</h1>

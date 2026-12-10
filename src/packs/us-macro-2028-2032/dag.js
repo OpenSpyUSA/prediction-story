@@ -291,7 +291,7 @@ export const JOINT_FORECAST_DEFS = [
 export const PRESET_SCENARIOS = [
   {
     id: 'baseline',
-    name: { en: 'Market Consensus', zh: '市场共识基准' },
+    name: { en: 'Consensus', zh: '市场共识' },
     subtitle: {
       en: '48% AI job shock × 52% sticky tariff inflation',
       zh: '48% 白领替代冲击 × 52% 粘性关税通胀基准',
@@ -301,7 +301,7 @@ export const PRESET_SCENARIOS = [
   },
   {
     id: 'bond_vigilantes',
-    name: { en: 'What if 10Y yields break 5.5%?', zh: '若 10 年期美债冲破 5.5%？' },
+    name: { en: '10Y Yield >5.5%', zh: '美债冲破5.5%' },
     subtitle: {
       en: 'Lock P3=YES → Bond vigilantes force Fed dilemma',
       zh: '锁定 P3=YES → 债市罢买逼宫美联储与财政部',
@@ -311,7 +311,7 @@ export const PRESET_SCENARIOS = [
   },
   {
     id: 'ai_new_deal',
-    name: { en: 'What if AI layoffs force a New Deal?', zh: '若白领失业潮倒逼算力税新政？' },
+    name: { en: 'AI Tax New Deal', zh: '失业潮·资本税' },
     subtitle: {
       en: 'Lock P1=YES & P4=YES → Compute dividend compact',
       zh: '锁定 P1=YES & P4=YES → 2028 改写资本征税契约',
@@ -321,7 +321,7 @@ export const PRESET_SCENARIOS = [
   },
   {
     id: 'soft_landing',
-    name: { en: 'What if AI lifts productivity softly?', zh: '若 AI 温和增效且通胀回落？' },
+    name: { en: 'Soft Landing', zh: '温和软着陆' },
     subtitle: {
       en: 'Lock P1=NO, P2=NO, P3=NO → Disinflation boom',
       zh: '锁定无失业潮、无粘性通胀与无美债危机 → 软着陆',
