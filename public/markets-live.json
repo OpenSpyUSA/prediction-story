@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-09T19:36:02.011Z",
+  "fetchedAt": "2026-12-10T11:54:31.057Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-09T19:36:02.011Z",
+      "fetchedAt": "2026-12-10T11:54:31.057Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-09T19:36:01.777Z",
+      "fetchedAt": "2026-12-10T11:54:30.647Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -160,8 +160,8 @@
           "code": "P5",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.485,
-          "liveProbability": 0.1597,
-          "effectiveProbability": 0.1597,
+          "liveProbability": 0.1544,
+          "effectiveProbability": 0.1544,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will the Fed change its 2% inflation target before the end of Trump’s term?",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-09T19:36:01.839Z",
+      "fetchedAt": "2026-12-10T11:54:30.760Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
