@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-11T22:36:35.109Z",
+  "fetchedAt": "2026-12-12T12:49:39.153Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-11T22:36:35.109Z",
+      "fetchedAt": "2026-12-12T12:49:39.153Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-11T22:36:34.787Z",
+      "fetchedAt": "2026-12-12T12:49:39.145Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -104,8 +104,8 @@
           "code": "P1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.48,
-          "liveProbability": 0.3134,
-          "effectiveProbability": 0.3134,
+          "liveProbability": 0.32,
+          "effectiveProbability": 0.32,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?",
@@ -146,8 +146,8 @@
           "code": "P4",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.444,
-          "liveProbability": 0.1211,
-          "effectiveProbability": 0.1211,
+          "liveProbability": 0.1206,
+          "effectiveProbability": 0.1206,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will JD Vance win the 2028 US Presidential Election?",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-11T22:36:34.839Z",
+      "fetchedAt": "2026-12-12T12:49:39.115Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
@@ -196,14 +196,14 @@
           "code": "S1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.14,
-          "liveProbability": 0.1107,
-          "effectiveProbability": 0.1107,
+          "liveProbability": 0.1096,
+          "effectiveProbability": 0.1096,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will China attempt to invade Taiwan by the end of 2027?",
           "matchedUrl": "https://manifold.markets/MarlonK/will-china-attempt-to-invade-taiwan",
-          "bettors": 600,
-          "note": "Manifold Live Search (600 traders): Will China attempt to invade Taiwan by the end of 2027?"
+          "bettors": 601,
+          "note": "Manifold Live Search (601 traders): Will China attempt to invade Taiwan by the end of 2027?"
         },
         {
           "id": "S2_CN_LITHO",
@@ -252,8 +252,8 @@
           "code": "S5",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.356,
-          "liveProbability": 0.1078,
-          "effectiveProbability": 0.1078,
+          "liveProbability": 0.1045,
+          "effectiveProbability": 0.1045,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will China reinstate or enforce export restrictions on gallium after current suspension expires in Nov?",
