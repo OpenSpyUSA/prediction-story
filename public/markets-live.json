@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-12T12:49:39.153Z",
+  "fetchedAt": "2026-12-13T07:10:42.427Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-12T12:49:39.153Z",
+      "fetchedAt": "2026-12-13T07:10:42.399Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-12T12:49:39.145Z",
+      "fetchedAt": "2026-12-13T07:10:42.363Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -104,8 +104,8 @@
           "code": "P1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.48,
-          "liveProbability": 0.32,
-          "effectiveProbability": 0.32,
+          "liveProbability": 0.3127,
+          "effectiveProbability": 0.3127,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?",
@@ -146,8 +146,8 @@
           "code": "P4",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.444,
-          "liveProbability": 0.1206,
-          "effectiveProbability": 0.1206,
+          "liveProbability": 0.119,
+          "effectiveProbability": 0.119,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will JD Vance win the 2028 US Presidential Election?",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-12T12:49:39.115Z",
+      "fetchedAt": "2026-12-13T07:10:42.427Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
