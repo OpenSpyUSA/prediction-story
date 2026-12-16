@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-15T17:26:07.983Z",
+  "fetchedAt": "2026-12-16T08:14:13.301Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-15T17:26:07.983Z",
+      "fetchedAt": "2026-12-16T08:14:13.301Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -12,14 +12,14 @@
           "code": "M1",
           "liveApplyMode": "direct",
           "snapshotProbability": 0.58,
-          "liveProbability": 0.57,
-          "effectiveProbability": 0.57,
+          "liveProbability": 0.589,
+          "effectiveProbability": 0.589,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will we get AGI before 2030?",
           "matchedUrl": "https://manifold.markets/RemNi/will-we-get-agi-before-2030",
-          "bettors": 357,
-          "note": "Manifold Live Search (357 traders): Will we get AGI before 2030?"
+          "bettors": 358,
+          "note": "Manifold Live Search (358 traders): Will we get AGI before 2030?"
         },
         {
           "id": "M2_POWER_WALL",
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-15T17:26:07.710Z",
+      "fetchedAt": "2026-12-16T08:14:13.084Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -104,8 +104,8 @@
           "code": "P1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.48,
-          "liveProbability": 0.3273,
-          "effectiveProbability": 0.3273,
+          "liveProbability": 0.3189,
+          "effectiveProbability": 0.3189,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-15T17:26:07.737Z",
+      "fetchedAt": "2026-12-16T08:14:13.074Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
@@ -284,14 +284,14 @@
       "code": "M1",
       "liveApplyMode": "direct",
       "snapshotProbability": 0.58,
-      "liveProbability": 0.57,
-      "effectiveProbability": 0.57,
+      "liveProbability": 0.589,
+      "effectiveProbability": 0.589,
       "status": "live",
       "sourceUsed": "Manifold Live Search",
       "matchedQuestion": "Will we get AGI before 2030?",
       "matchedUrl": "https://manifold.markets/RemNi/will-we-get-agi-before-2030",
-      "bettors": 357,
-      "note": "Manifold Live Search (357 traders): Will we get AGI before 2030?"
+      "bettors": 358,
+      "note": "Manifold Live Search (358 traders): Will we get AGI before 2030?"
     },
     {
       "id": "M2_POWER_WALL",
