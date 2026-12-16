@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:14:13.301Z",
+  "updatedAt": "2026-12-16T20:31:03.061Z",
   "packs": {
     "civilization-2026-2033": [
       {
@@ -90,7 +90,7 @@
         "date": "2026-12-16",
         "liveCount": 3,
         "marginals": {
-          "M1_AGI_DISCOVERY": 0.589,
+          "M1_AGI_DISCOVERY": 0.6126,
           "M2_POWER_WALL": 0.638,
           "M3_US_CN_SPLIT": 0.76,
           "M4_ORBITAL_REUSE": 0.339,
