@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-18T11:43:35.646Z",
+  "fetchedAt": "2026-12-18T17:01:51.172Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-18T11:43:35.646Z",
+      "fetchedAt": "2026-12-18T17:01:51.172Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-18T11:43:35.442Z",
+      "fetchedAt": "2026-12-18T17:01:50.616Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -104,8 +104,8 @@
           "code": "P1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.48,
-          "liveProbability": 0.3259,
-          "effectiveProbability": 0.3259,
+          "liveProbability": 0.3347,
+          "effectiveProbability": 0.3347,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-18T11:43:35.440Z",
+      "fetchedAt": "2026-12-18T17:01:50.656Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
