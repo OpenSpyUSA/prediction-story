@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-19T16:12:20.473Z",
+  "fetchedAt": "2026-12-19T20:40:34.309Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-19T16:12:20.473Z",
+      "fetchedAt": "2026-12-19T20:40:34.309Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-19T16:12:20.387Z",
+      "fetchedAt": "2026-12-19T20:40:34.044Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-19T16:12:20.394Z",
+      "fetchedAt": "2026-12-19T20:40:34.199Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
@@ -196,14 +196,14 @@
           "code": "S1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.14,
-          "liveProbability": 0.1096,
-          "effectiveProbability": 0.1096,
+          "liveProbability": 0.115,
+          "effectiveProbability": 0.115,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will China attempt to invade Taiwan by the end of 2027?",
           "matchedUrl": "https://manifold.markets/MarlonK/will-china-attempt-to-invade-taiwan",
-          "bettors": 601,
-          "note": "Manifold Live Search (601 traders): Will China attempt to invade Taiwan by the end of 2027?"
+          "bettors": 602,
+          "note": "Manifold Live Search (602 traders): Will China attempt to invade Taiwan by the end of 2027?"
         },
         {
           "id": "S2_CN_LITHO",
@@ -252,8 +252,8 @@
           "code": "S5",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.356,
-          "liveProbability": 0.078,
-          "effectiveProbability": 0.078,
+          "liveProbability": 0.083,
+          "effectiveProbability": 0.083,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will China reinstate or enforce export restrictions on gallium after current suspension expires in Nov?",
