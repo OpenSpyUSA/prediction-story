@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-20T20:51:56.789Z",
+  "fetchedAt": "2026-12-21T02:57:30.801Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-20T20:51:56.789Z",
+      "fetchedAt": "2026-12-21T02:57:30.800Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-20T20:51:56.626Z",
+      "fetchedAt": "2026-12-21T02:57:30.715Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -152,8 +152,8 @@
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will JD Vance win the 2028 US Presidential Election?",
           "matchedUrl": "https://manifold.markets/LarsDoucet/will-jd-vance-win-the-2028-us-presi",
-          "bettors": 407,
-          "note": "Manifold Live Search (407 traders): Will JD Vance win the 2028 US Presidential Election?"
+          "bettors": 408,
+          "note": "Manifold Live Search (408 traders): Will JD Vance win the 2028 US Presidential Election?"
         },
         {
           "id": "P5_FED_PIVOT",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-20T20:51:56.660Z",
+      "fetchedAt": "2026-12-21T02:57:30.767Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
