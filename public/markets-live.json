@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-22T13:07:21.477Z",
+  "fetchedAt": "2026-12-22T22:36:47.730Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-22T13:07:21.433Z",
+      "fetchedAt": "2026-12-22T22:36:47.729Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-22T13:07:21.460Z",
+      "fetchedAt": "2026-12-22T22:36:47.478Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -146,14 +146,14 @@
           "code": "P4",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.444,
-          "liveProbability": 0.1125,
-          "effectiveProbability": 0.1125,
+          "liveProbability": 0.1124,
+          "effectiveProbability": 0.1124,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will JD Vance win the 2028 US Presidential Election?",
           "matchedUrl": "https://manifold.markets/LarsDoucet/will-jd-vance-win-the-2028-us-presi",
-          "bettors": 409,
-          "note": "Manifold Live Search (409 traders): Will JD Vance win the 2028 US Presidential Election?"
+          "bettors": 410,
+          "note": "Manifold Live Search (410 traders): Will JD Vance win the 2028 US Presidential Election?"
         },
         {
           "id": "P5_FED_PIVOT",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-22T13:07:21.477Z",
+      "fetchedAt": "2026-12-22T22:36:47.682Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
@@ -196,14 +196,14 @@
           "code": "S1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.14,
-          "liveProbability": 0.115,
-          "effectiveProbability": 0.115,
+          "liveProbability": 0.1148,
+          "effectiveProbability": 0.1148,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will China attempt to invade Taiwan by the end of 2027?",
           "matchedUrl": "https://manifold.markets/MarlonK/will-china-attempt-to-invade-taiwan",
-          "bettors": 602,
-          "note": "Manifold Live Search (602 traders): Will China attempt to invade Taiwan by the end of 2027?"
+          "bettors": 603,
+          "note": "Manifold Live Search (603 traders): Will China attempt to invade Taiwan by the end of 2027?"
         },
         {
           "id": "S2_CN_LITHO",
