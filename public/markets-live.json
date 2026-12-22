@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-21T23:53:17.478Z",
+  "fetchedAt": "2026-12-22T04:42:56.304Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-21T23:53:17.478Z",
+      "fetchedAt": "2026-12-22T04:42:56.304Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -33,7 +33,7 @@
           "matchedQuestion": null,
           "matchedUrl": null,
           "bettors": null,
-          "note": "Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
+          "note": "Metaculus API: timeout; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
         },
         {
           "id": "M3_US_CN_SPLIT",
@@ -61,7 +61,7 @@
           "matchedQuestion": null,
           "matchedUrl": null,
           "bettors": null,
-          "note": "Polymarket Gamma: No active outcome price; Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
+          "note": "Polymarket Gamma: No active outcome price; Metaculus API: timeout; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
         },
         {
           "id": "M5_BIO_REGEN",
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-21T23:53:17.326Z",
+      "fetchedAt": "2026-12-22T04:42:51.809Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -146,8 +146,8 @@
           "code": "P4",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.444,
-          "liveProbability": 0.1189,
-          "effectiveProbability": 0.1189,
+          "liveProbability": 0.1188,
+          "effectiveProbability": 0.1188,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will JD Vance win the 2028 US Presidential Election?",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-21T23:53:17.451Z",
+      "fetchedAt": "2026-12-22T04:42:51.924Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
@@ -252,14 +252,14 @@
           "code": "S5",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.356,
-          "liveProbability": 0.0508,
-          "effectiveProbability": 0.0508,
+          "liveProbability": 0.0506,
+          "effectiveProbability": 0.0506,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will China reinstate or enforce export restrictions on gallium after current suspension expires in Nov?",
           "matchedUrl": "https://manifold.markets/MikhailTal/will-china-reinstate-or-enforce-exp",
-          "bettors": 49,
-          "note": "Manifold Live Search (49 traders): Will China reinstate or enforce export restrictions on gallium after current suspension expires in Nov?"
+          "bettors": 51,
+          "note": "Manifold Live Search (51 traders): Will China reinstate or enforce export restrictions on gallium after current suspension expires in Nov?"
         },
         {
           "id": "S6_DETERRENCE_PACT",
@@ -305,7 +305,7 @@
       "matchedQuestion": null,
       "matchedUrl": null,
       "bettors": null,
-      "note": "Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
+      "note": "Metaculus API: timeout; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
     },
     {
       "id": "M3_US_CN_SPLIT",
@@ -333,7 +333,7 @@
       "matchedQuestion": null,
       "matchedUrl": null,
       "bettors": null,
-      "note": "Polymarket Gamma: No active outcome price; Metaculus API: No anonymous CP; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
+      "note": "Polymarket Gamma: No active outcome price; Metaculus API: timeout; Manifold Live Search: No matching open binary contract above bettor threshold → snapshot fallback"
     },
     {
       "id": "M5_BIO_REGEN",
