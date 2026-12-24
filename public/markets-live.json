@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-24T03:57:42.542Z",
+  "fetchedAt": "2026-12-24T12:54:53.758Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-24T03:57:42.541Z",
+      "fetchedAt": "2026-12-24T12:54:53.758Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-24T03:57:42.224Z",
+      "fetchedAt": "2026-12-24T12:54:53.474Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -104,8 +104,8 @@
           "code": "P1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.48,
-          "liveProbability": 0.3452,
-          "effectiveProbability": 0.3452,
+          "liveProbability": 0.3417,
+          "effectiveProbability": 0.3417,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-24T03:57:42.232Z",
+      "fetchedAt": "2026-12-24T12:54:53.474Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
@@ -252,8 +252,8 @@
           "code": "S5",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.356,
-          "liveProbability": 0.0432,
-          "effectiveProbability": 0.0432,
+          "liveProbability": 0.0399,
+          "effectiveProbability": 0.0399,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will China reinstate or enforce export restrictions on gallium after current suspension expires in Nov?",
