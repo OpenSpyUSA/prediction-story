@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-26T03:41:22.805Z",
+  "fetchedAt": "2026-12-26T12:03:41.670Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-26T03:41:22.805Z",
+      "fetchedAt": "2026-12-26T12:03:41.670Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-26T03:41:22.586Z",
+      "fetchedAt": "2026-12-26T12:03:41.373Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -146,8 +146,8 @@
           "code": "P4",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.444,
-          "liveProbability": 0.1124,
-          "effectiveProbability": 0.1124,
+          "liveProbability": 0.104,
+          "effectiveProbability": 0.104,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will JD Vance win the 2028 US Presidential Election?",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-26T03:41:22.675Z",
+      "fetchedAt": "2026-12-26T12:03:41.421Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
