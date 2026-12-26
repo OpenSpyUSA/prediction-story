@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-25T22:16:29.950Z",
+  "fetchedAt": "2026-12-26T03:41:22.805Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-25T22:16:29.949Z",
+      "fetchedAt": "2026-12-26T03:41:22.805Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -12,8 +12,8 @@
           "code": "M1",
           "liveApplyMode": "direct",
           "snapshotProbability": 0.58,
-          "liveProbability": 0.5586,
-          "effectiveProbability": 0.5586,
+          "liveProbability": 0.5673,
+          "effectiveProbability": 0.5673,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will we get AGI before 2030?",
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-25T22:16:29.717Z",
+      "fetchedAt": "2026-12-26T03:41:22.586Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -104,14 +104,14 @@
           "code": "P1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.48,
-          "liveProbability": 0.3484,
-          "effectiveProbability": 0.3484,
+          "liveProbability": 0.3354,
+          "effectiveProbability": 0.3354,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?",
           "matchedUrl": "https://manifold.markets/ScottAlexander/by-2028-will-there-be-a-visible-bre",
-          "bettors": 678,
-          "note": "Manifold Live Search (678 traders): By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?"
+          "bettors": 679,
+          "note": "Manifold Live Search (679 traders): By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?"
         },
         {
           "id": "P2_TARIFF_INFLATION",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-25T22:16:29.894Z",
+      "fetchedAt": "2026-12-26T03:41:22.675Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
@@ -284,8 +284,8 @@
       "code": "M1",
       "liveApplyMode": "direct",
       "snapshotProbability": 0.58,
-      "liveProbability": 0.5586,
-      "effectiveProbability": 0.5586,
+      "liveProbability": 0.5673,
+      "effectiveProbability": 0.5673,
       "status": "live",
       "sourceUsed": "Manifold Live Search",
       "matchedQuestion": "Will we get AGI before 2030?",
