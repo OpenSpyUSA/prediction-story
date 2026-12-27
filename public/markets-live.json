@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-26T21:11:36.983Z",
+  "fetchedAt": "2026-12-27T03:14:20.548Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-26T21:11:36.983Z",
+      "fetchedAt": "2026-12-27T03:14:20.548Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-26T21:11:35.493Z",
+      "fetchedAt": "2026-12-27T03:14:20.397Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-26T21:11:35.527Z",
+      "fetchedAt": "2026-12-27T03:14:20.484Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
@@ -196,8 +196,8 @@
           "code": "S1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.14,
-          "liveProbability": 0.1055,
-          "effectiveProbability": 0.1055,
+          "liveProbability": 0.1108,
+          "effectiveProbability": 0.1108,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will China attempt to invade Taiwan by the end of 2027?",
@@ -210,14 +210,14 @@
           "code": "S2",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.42,
-          "liveProbability": 0.4657,
-          "effectiveProbability": 0.4657,
+          "liveProbability": 0.4134,
+          "effectiveProbability": 0.4134,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will China have a commercial, domestically-built EUV machine by the end of 2027?",
           "matchedUrl": "https://manifold.markets/Bayesian/will-china-have-a-commercial-domest-nvqiexpl6a",
-          "bettors": 14,
-          "note": "Manifold Live Search (14 traders): Will China have a commercial, domestically-built EUV machine by the end of 2027?"
+          "bettors": 15,
+          "note": "Manifold Live Search (15 traders): Will China have a commercial, domestically-built EUV machine by the end of 2027?"
         },
         {
           "id": "S3_NON_TW_FABS",
