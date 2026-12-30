@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-29T22:55:18.028Z",
+  "fetchedAt": "2026-12-30T03:59:11.506Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2026-12-29T22:55:18.028Z",
+      "fetchedAt": "2026-12-30T03:59:11.506Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,9 +94,9 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2026-12-29T22:55:17.666Z",
+      "fetchedAt": "2026-12-30T03:59:11.184Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
-      "liveCount": 4,
+      "liveCount": 5,
       "totalCount": 6,
       "markets": [
         {
@@ -160,14 +160,14 @@
           "code": "P5",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.485,
-          "liveProbability": null,
-          "effectiveProbability": 0.485,
-          "status": "snapshot",
-          "sourceUsed": "local-snapshot",
-          "matchedQuestion": null,
-          "matchedUrl": null,
-          "bettors": null,
-          "note": "Manifold Live Search: Manifold search unreachable or empty → snapshot fallback"
+          "liveProbability": 0.1544,
+          "effectiveProbability": 0.1544,
+          "status": "live",
+          "sourceUsed": "Manifold Live Search",
+          "matchedQuestion": "Will the Fed change its 2% inflation target before the end of Trump’s term?",
+          "matchedUrl": "https://manifold.markets/Tyler31/will-the-fed-change-its-2-inflation",
+          "bettors": 50,
+          "note": "Manifold Live Search (50 traders): Will the Fed change its 2% inflation target before the end of Trump’s term?"
         },
         {
           "id": "P6_CAPITAL_TAX",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2026-12-29T22:55:17.959Z",
+      "fetchedAt": "2026-12-30T03:59:11.258Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
@@ -364,6 +364,6 @@
       "note": "Manifold Live Search (36 traders): Will universal basic income be introduced in the U.S. by 2030?"
     }
   ],
-  "liveCount": 11,
+  "liveCount": 12,
   "totalCount": 18
 }
