@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2027-01-01T14:06:29.441Z",
+  "fetchedAt": "2027-01-01T22:58:43.196Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2027-01-01T14:06:29.440Z",
+      "fetchedAt": "2027-01-01T22:58:43.196Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2027-01-01T14:06:29.258Z",
+      "fetchedAt": "2027-01-01T22:58:43.121Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -104,14 +104,14 @@
           "code": "P1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.48,
-          "liveProbability": 0.3328,
-          "effectiveProbability": 0.3328,
+          "liveProbability": 0.3399,
+          "effectiveProbability": 0.3399,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?",
           "matchedUrl": "https://manifold.markets/ScottAlexander/by-2028-will-there-be-a-visible-bre",
-          "bettors": 680,
-          "note": "Manifold Live Search (680 traders): By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?"
+          "bettors": 682,
+          "note": "Manifold Live Search (682 traders): By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?"
         },
         {
           "id": "P2_TARIFF_INFLATION",
@@ -152,8 +152,8 @@
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will JD Vance win the 2028 US Presidential Election?",
           "matchedUrl": "https://manifold.markets/LarsDoucet/will-jd-vance-win-the-2028-us-presi",
-          "bettors": 411,
-          "note": "Manifold Live Search (411 traders): Will JD Vance win the 2028 US Presidential Election?"
+          "bettors": 412,
+          "note": "Manifold Live Search (412 traders): Will JD Vance win the 2028 US Presidential Election?"
         },
         {
           "id": "P5_FED_PIVOT",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2027-01-01T14:06:29.300Z",
+      "fetchedAt": "2027-01-01T22:58:43.122Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
