@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2027-01-02T03:56:29.585Z",
+  "fetchedAt": "2027-01-02T12:45:01.529Z",
   "packs": {
     "civilization-2026-2033": {
-      "fetchedAt": "2027-01-02T03:56:29.585Z",
+      "fetchedAt": "2027-01-02T12:45:01.528Z",
       "snapshotDate": "2026-12-08T18:55:00-08:00",
       "liveCount": 3,
       "totalCount": 6,
@@ -94,7 +94,7 @@
       ]
     },
     "us-macro-2028-2032": {
-      "fetchedAt": "2027-01-02T03:56:29.447Z",
+      "fetchedAt": "2027-01-02T12:45:01.248Z",
       "snapshotDate": "2026-12-08T22:05:00-08:00",
       "liveCount": 5,
       "totalCount": 6,
@@ -104,8 +104,8 @@
           "code": "P1",
           "liveApplyMode": "reference",
           "snapshotProbability": 0.48,
-          "liveProbability": 0.3322,
-          "effectiveProbability": 0.3322,
+          "liveProbability": 0.3455,
+          "effectiveProbability": 0.3455,
           "status": "live",
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "By 2028, will there be a visible break in trend line on US GDP, GDP per capita, unemployment, or productivity, which most economists attribute directly to the effects of AI?",
@@ -152,8 +152,8 @@
           "sourceUsed": "Manifold Live Search",
           "matchedQuestion": "Will JD Vance win the 2028 US Presidential Election?",
           "matchedUrl": "https://manifold.markets/LarsDoucet/will-jd-vance-win-the-2028-us-presi",
-          "bettors": 413,
-          "note": "Manifold Live Search (413 traders): Will JD Vance win the 2028 US Presidential Election?"
+          "bettors": 414,
+          "note": "Manifold Live Search (414 traders): Will JD Vance win the 2028 US Presidential Election?"
         },
         {
           "id": "P5_FED_PIVOT",
@@ -186,7 +186,7 @@
       ]
     },
     "silicon-strait-2027-2031": {
-      "fetchedAt": "2027-01-02T03:56:29.452Z",
+      "fetchedAt": "2027-01-02T12:45:01.353Z",
       "snapshotDate": "2026-12-08T22:08:00-08:00",
       "liveCount": 4,
       "totalCount": 6,
